@@ -42,7 +42,7 @@ Time Complexity : O(2^N)
 Aux Space Req. : O(2^N)
 */
 
-void f(int index, vector<int> &arr, vector<int> &currSubseq, vector<vector<int>> &ans)
+void generateSubsequences(int index, vector<int> &arr, vector<int> &currSubseq, vector<vector<int>> &ans)
 {
     // step 1: Push the subseq of size = index in the ans
     ans.push_back(currSubseq);
@@ -56,7 +56,7 @@ void f(int index, vector<int> &arr, vector<int> &currSubseq, vector<vector<int>>
         currSubseq.push_back(arr[i]);
 
         // step 3: Move ahead to find other unique subsequences
-        f(i + 1, arr, currSubseq, ans);
+        generateSubsequences(i + 1, arr, currSubseq, ans);
 
         // step 4: While backtracking , remove the picked up element in step 2 to generate other
         // subsequences
@@ -73,15 +73,14 @@ vector<vector<int>> getUniqueSubsets(vector<int> &arr)
     sort(arr.begin(), arr.end());
 
     // Call the function
-
-    f(0, arr, currSubseq, ans);
+    generateSubsequences(0, arr, currSubseq, ans);
 
     return ans;
 }
 
 int main()
 {
-    vector<int> arr = {1, 2, 3, 2, 3, 2};
+    vector<int> arr = {1, 2, 3, 2};
 
     cout << "Array : ";
     display(arr);
