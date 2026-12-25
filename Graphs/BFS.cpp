@@ -25,7 +25,7 @@ void display(vector<vector<int>> &adjacencyList)
     }
 }
 
-vector<int> bfs(int startNode, vector<vector<int>> &adjacencyList)
+vector<int> bfs1(int startNode, vector<vector<int>> &adjacencyList)
 {
     vector<int> traversal;
     int n = adjacencyList.size();
@@ -55,20 +55,72 @@ vector<int> bfs(int startNode, vector<vector<int>> &adjacencyList)
     return traversal;
 }
 
+vector<vector<int>> listToMatrix(const vector<vector<int>> &adjacencyList)
+{
+    // Initialize n x n matrix with 0s
+    int n = adjacencyList.size();
+    vector<vector<int>> adjacencyMatrix(n, vector<int>(n, 0));
+
+    // Populate the matrix
+    for (int u = 0; u < n; ++u)
+    {
+        for (int v : adjacencyList[u])
+        {
+            adjacencyMatrix[u][v] = 1;
+        }
+    }
+
+    return adjacencyMatrix;
+}
+
+vector<int> bfs2(int startNode, vector<vector<int>> &adjacencyMatrix)
+{
+    vector<int> traversal;
+    int n = adjacencyMatrix.size();
+    vector<int> visited(n, 0);
+
+    queue<int> q;
+    q.push(startNode);
+    visited[startNode] = 1; // Mark visited when pushing
+
+    while (!q.empty())
+    {
+        int node = q.front();
+        q.pop();
+        traversal.push_back(node);
+
+        // Only scan the row for the current 'node'
+        for (int neighbor = 0; neighbor < n; neighbor++)
+        {
+            if (adjacencyMatrix[node][neighbor] == 1 && !visited[neighbor])
+            {
+                visited[neighbor] = 1; // Mark visited immediately
+                q.push(neighbor);
+            }
+        }
+    }
+    return traversal;
+}
+
 int main()
 {
-    int nodes = 5;
+    vector<vector<int>> adjacencyList = {{}, {2, 4}, {1, 3, 4}, {2, 5}, {1, 2, 5}, {3, 4}};
 
-    // vector<vector<int>> adjacencyList = {{}, {2, 4}, {1, 3, 4}, {2, 5}, {1, 2, 5}, {3, 4}};
+    int n = adjacencyList.size();
 
-    nodes = 7;
-    vector<vector<int>> adjacencyList = {{}, {2, 3}, {4, 5}, {6, 7}, {}, {}, {}, {}};
+    vector<vector<int>> adjacencyMatrix = listToMatrix(adjacencyList);
 
     int startNode = 1;
-    vector<int> traversal = bfs(startNode, adjacencyList);
 
-    cout << "BFS Traversal : ";
-    display(traversal);
+    vector<int> traversal1 = bfs1(startNode, adjacencyList);
+
+    cout << "BFS Traversal Using Adjacency List   : ";
+    display(traversal1);
+
+    vector<int> traversal2 = bfs2(startNode, adjacencyMatrix);
+
+    cout << "BFS Traversal Using Adjacency Matrix : ";
+    display(traversal2);
 
     return 0;
 }
