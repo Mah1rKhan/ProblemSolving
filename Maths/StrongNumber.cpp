@@ -1,27 +1,22 @@
 /*
-Problem Name : Strong Number
-Problem Description : Given a positive integer number, check whether the number is a strong number
-or not
+Problem Description : Given a positive integer N, check whether N is a strong number. A number is called a strong number if the sum of the factorials of its decimal digits equals the number itself.
 
-Definition : A number can be said as a strong number if the sum of factorials of its digits equals the
-number itself
+for ex.
+N = 145 (digits: 1, 4, 5; factorials: 1! + 4! + 5! = 1 + 24 + 120 = 145)
 
-for ex.: 145 is a strong number
-its digits are 1, 4 and 5
-their factorials are 1 , 24 and 120 respectively
-the sum of the factorials = 1 + 24 + 120 = 145
+true (145 is a Strong Number)
+
+Note : 0 is not a strong number (0! = 1 != 0) and returns false. Assumes non-negative integer input (N >= 0); negative inputs produce negative remainders on % 10 and cause out-of-bounds table access.
 */
 
 #include <iostream>
 using namespace std;
 
 /*
-Intuition : Find the digits by continuously taking modulus with 10 and dividing by 10 after taking
-modulus, find the factorials of the digits and add them into a sum variable
-If sum == original number , return true, otherwise return false
-
-Time Complexity : O(Log_10(N))
-Aux. Space Req. : O(1)
+Algorithm Used : Digit Extraction with Precomputed Factorial Lookup (0! to 9!)
+Time Complexity : O(log10(N)), where N is the input integer (one iteration per decimal digit)
+Aux. Space Req. : O(1) (uses a fixed 10-element factorial lookup table)
+Note : Returns false for n == 0. Assumes n >= 0; passing a negative integer makes n % 10 negative, resulting in out-of-bounds access on the factorial lookup vector.
 */
 bool isStrongNumber(int n)
 {

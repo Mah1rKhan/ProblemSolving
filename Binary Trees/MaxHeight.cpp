@@ -1,3 +1,17 @@
+/*
+Problem Description : Given the root of a binary tree, find its maximum height (depth), defined as the number of nodes along the longest path from the root node down to a leaf node.
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+3
+
+Note : Height is measured in number of nodes (a single-node tree has height 1). If the tree is empty (root == nullptr), returns 0.
+*/
 #include <iostream>
 using namespace std;
 
@@ -17,8 +31,10 @@ public:
 };
 
 /*
-Intuition : Height of tree with 1 node (root node) is 1
-we can use recurrence relation maxHeight = 1 + maxHeight(left tree , right tree)
+Algorithm Used : Recursive Depth First Search (Postorder DFS)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
+Note : Returns 0 if root is nullptr.
 */
 
 int getMaxHeight(TreeNode *root)

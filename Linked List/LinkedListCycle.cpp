@@ -1,10 +1,13 @@
 /*
-Problem Name : Linked List Cycle
-Problem Description : Given the head of a linked list , return true if there is a cycle in
-the Linked List , otherwise return false
+Problem Description : Given the head of a singly linked list, determine whether the list contains a cycle (a node whose next pointer points back to an earlier node in the list, including itself). Return true if a cycle exists, or false otherwise.
 
+for ex.
+list = 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 4 (node 7 points back to node 4)
+
+output = true (LL have a cycle)
+
+Note : Returns false for an empty list (nullptr) or a single node with next == nullptr. Cycle detection checks node memory addresses (not node values), so duplicate values alone do not create a cycle. Does not modify the list.
 */
-
 #include <iostream>
 #include <unordered_map>
 using namespace std;
@@ -40,16 +43,11 @@ public:
 // }
 
 /*
-Intuition : Store every node in a data structure (with exact memory address)
-Whenever we see that any node already exists in the data structure (with same memory address)
-we find that there is a loop in the list
-
-Algorithm Used : Brute Force
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
-
+Algorithm Used : Hash Map (Visited Node Address Tracking)
+Time Complexity : O(N) on average (O(N^2) worst case due to unordered_map hash collisions), where N is the number of nodes in the linked list
+Aux. Space Req. : O(N), for storing visited node pointers in the hash map
+Note : Compares node pointers rather than node values, so duplicate data values are handled safely. Returns false if head is nullptr.
 */
-
 bool checkCycle1(ListNode *head)
 {
     if (head == nullptr)
@@ -73,17 +71,11 @@ bool checkCycle1(ListNode *head)
 }
 
 /*
-Intuition : Use two pointer approach , if there is a loop in LL , the distance bw slow and fast
-Nodes is d , with every iteration , this d decreases as slow moves 1 step , fast moves 2 steps
-when d == 0 , slow and fast pointer overlap , which means there is a loop
-
-if there is no loop , either fast reaches nullptr or fast->next reaches nullptr
-
-Algorithm Used : Optimal
-Time Complexity : ~ O(N)
+Algorithm Used : Floyd's Cycle Detection (Slow and Fast Pointers / Tortoise and Hare)
+Time Complexity : O(N), where N is the number of nodes in the linked list
 Aux. Space Req. : O(1)
+Note : Does not modify the linked list. Returns false if head is nullptr or has only one node without a self-loop.
 */
-
 bool checkCycle2(ListNode *head)
 {
     if (head == nullptr)

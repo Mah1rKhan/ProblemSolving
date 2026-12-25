@@ -1,26 +1,22 @@
 /*
+Problem Description : Given two positive integers M and N, find their Greatest Common Divisor (GCD), also known as the Highest Common Factor (HCF) — the largest positive integer that divides both M and N without leaving a remainder.
 
-Problem Name : GCD of two numbers
-Problem Description : Given two positive numbers M and N. Calculate the GCD of M and N
+for ex.
+M = 12, N = 18
 
-GCD : Greatest Common Divisor (also known as HCF - Highest Common Factor)
-GCD of two numbers is the largest possible number which divides the both numbers perfectly
+GCD : 6
 
-Problem Link : https://www.geeksforgeeks.org/problems/gcd-of-two-numbers3459/1
-
+Note : Assumes M and N are positive integers (> 0). Zero and negative inputs behave differently across the implementations.
 */
 
 #include <iostream>
 using namespace std;
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(min(M, N))
-   Auxiliary Space Requirement : O(1)
-   Intuition : The GCD lies between 1 and min(M,N), check for each value in this range in
-   descending order. First value that divides both M and N is the GCD
-
+Algorithm Used : Brute Force (Descending Linear Search)
+Time Complexity : O(min(M, N))
+Aux. Space Req. : O(1)
+Note : Assumes both m and n are positive integers (> 0). If either input is <= 0, the loop does not execute and the function returns 1 (incorrect when one input is 0 and the other is > 1, or when inputs are negative).
 */
 int gcd1(int m, int n)
 {
@@ -35,24 +31,10 @@ int gcd1(int m, int n)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(log[min(M, N)])
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use Euclidean Algorithm to find the GCD
-
-   Euclidean Algorithm says :
-   Let a and b be two integers such that a≥b>0. By the Division Algorithm,
-   there exist unique integers q and r satisfying
-    a=bq+rwhere 0≤r<
-    Then,
-    gcd(a,b)=gcd(b,r)
-    This process is repeated recursively until the remainder becomes 0. If at some step,
-    rn = 0
-    then the GCD is the last nonzero remainder:
-    gcd(a,b)=rn−1
-​
-
+Algorithm Used : Euclidean Algorithm (Iterative)
+Time Complexity : O(log(min(M, N)))
+Aux. Space Req. : O(1)
+Note : Correctly handles m = 0 or n = 0 (returns the non-zero value, or 0 if both are 0). If inputs are negative, C++ modulo preserves the sign of the dividend, so the result may be negative.
 */
 int gcd2(int m, int n)
 {

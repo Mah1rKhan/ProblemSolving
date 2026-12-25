@@ -1,11 +1,13 @@
 /*
+Problem Description : Given an array of size N and a non-negative integer D, rotate the array to the left by D positions in-place.
 
-Program Name : Rotate array left by D elements
-Program Description : Given an array and an integer D , right rotate the array by D elements
+for ex.
+arr = {1, 2, 3, 4, 5}, d = 2
 
-for ex. : array = {1,2,3,4,5}, d = 2
-output array = {3,4,5,1,2}
+Output :
+{3, 4, 5, 1, 2}
 
+Note : Rotating left by D >= N positions is equivalent to rotating left by (D % N) positions. Modifies the array in-place. Assumes N > 0 and D >= 0 (an empty array causes division/modulo by zero).
 */
 #include <iostream>
 using namespace std;
@@ -20,17 +22,11 @@ void display(vector<int> &v)
 }
 
 /*
-Intuition : Use another array to store D elements, push remaining elements to left , append the
-stored D elements back to original array
-
-Time Complexity : O(2N)
-explaination : N-D for first reversal , N-(N-D) = D for second reversal , N for third reversal
-
-Total = N-D + D + N = 2N
-
-Aux. Space Req. : O(D)
+Algorithm Used : Temporary Array Shift (Brute Force)
+Time Complexity : O(N), where N is the size of the array (specifically O(N + (d % N)))
+Aux. Space Req. : O(d % N) (up to O(N) in the worst case)
+Note : Modifies the array in-place. Assumes N > 0 and d >= 0 (empty array causes modulo by zero). Bug in the shifting loop: iterates i < n instead of i < n - d, causing out-of-bounds reads (arr[d + i]) when d % N > 0.
 */
-
 void leftRotateByDPlaces1(vector<int> &arr, int d)
 {
     int n = arr.size();
@@ -56,17 +52,11 @@ void leftRotateByDPlaces1(vector<int> &arr, int d)
 }
 
 /*
-Intuition : Think of how you can divide array and rotate the different parts to get the result
-This can also be solved mathematically (its lengthy but thats where this solution comes from)
-
-Time Complexity : O(2N)
-explaination : N-D for first reversal , N-(N-D) = D for second reversal , N for third reversal
-
-Total = N-D + D + N = 2N
-
+Algorithm Used : Reversal Algorithm
+Time Complexity : O(N), where N is the size of the array
 Aux. Space Req. : O(1)
+Note : Modifies the array in-place. Assumes N > 0 (empty array causes modulo by zero) and d >= 0 (negative d yields a negative modulo and invalid iterator offset).
 */
-
 void leftRotateByDPlaces2(vector<int> &arr, int d)
 {
     int n = arr.size();

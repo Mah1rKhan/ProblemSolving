@@ -1,13 +1,13 @@
 /*
+Problem Description : Given an array `piles` where each element is the number of bananas in a pile, and an integer `hours`, find the minimum integer eating speed (bananas per hour) so that Koko can eat all the bananas within `hours` hours. Each hour, Koko chooses one pile and eats up to her eating speed from it; if a pile has fewer bananas, she finishes it and waits until the next hour to move to another pile.
 
-Program Name : Koko Eating Bananas
-Program Description : Given array Piles and hours, every element of Piles is a Pile
-calculate the minimum eating speed that all bananas can be eaten in 
-less or equal hours
+for ex.
+piles = [3, 6, 7, 11], hours = 8
 
-Note : Koko can eat bananas in fixed time intervals and fixed piles only
-and cannot jump to next pile until the interval is over
+4
+(At speed 4, hours needed = ceil(3/4) + ceil(6/4) + ceil(7/4) + ceil(11/4) = 1 + 2 + 2 + 3 = 8)
 
+Note : Koko can eat from at most one pile per hour. Assumes a non-empty array of positive pile sizes (`piles[i] >= 1`) and `hours >= piles.size()` (if `hours < piles.size()`, finishing all piles is impossible).
 */
 
 
@@ -38,16 +38,11 @@ int totalHours(vector<int> &piles, int hourly)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N * max(piles)), N = piles.size()
-   Auxiliary Space Requirement : O(1)
-   Intuition : The maximum bananas can be eaten is max of piles, and minimum banana can be eaten
-   is 1. Start from 1 to max(piles) and calculate required hours for each, if at any point
-   the required time is less than or equal to given hours , we find the minimum eating speed
-
+Algorithm Used : Brute Force (Linear Search on Answer)
+Time Complexity : O(N * M), where N = piles.size() and M = max(piles)
+Aux. Space Req. : O(1)
+Note : Accesses piles[0] without checking for an empty array. Assumes positive pile sizes (`piles[i] >= 1`); returns -1 if no speed up to max(piles) suffices (e.g., when hours < N). totalHours accumulates in int, which can overflow for very large piles.
 */
-
 int minEatingSpeed(vector<int> &piles, int hours)
 {
     int maxEle = piles[0];
@@ -74,14 +69,11 @@ int minEatingSpeed(vector<int> &piles, int hours)
 
 
 /*
-
-1. Algorithm Used : Optimal, Binary Search
-   Time Complexity : O(N * log(max)), N = piles.size(), max = max(piles);
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use binary search to narrow down the eating speed
-
+Algorithm Used : Binary Search on Answer
+Time Complexity : O(N * log M), where N = piles.size() and M = max(piles)
+Aux. Space Req. : O(1)
+Note : Accesses piles[0] without checking for an empty array. Bug in this implementation: returning `mid` immediately when `reqTime == hours` can return a larger speed than the minimum when multiple speeds give the exact same `hours` (e.g., piles = [15], hours = 3 returns 6 instead of 5). Also returns max(piles) + 1 instead of -1 when impossible (hours < N), `mid = (low + high) / 2` can overflow int, and totalHours can overflow int.
 */
-
 int minEatingSpeed2(vector<int> &piles, int hours)
 {
     int n = piles.size();

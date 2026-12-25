@@ -1,9 +1,17 @@
 /*
-Problem Name : Find all the nodes at distance k from the target node
-Problem Description : Given root of a binary tree, an integer k , and a node target
-Find all the nodes which are at k distance from current node
+Problem Description : Given the root of a binary tree, a target node in the tree, and an integer k, find all node values that are at distance k from the target node (moving either downward to children or upward to parents).
 
-It is given that the target node always exists in the tree
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+target = 7, k = 2
+
+6 1
+
+Note : Assumes root and target are non-null and target exists in the tree. Output order is not guaranteed (depends on BFS traversal order). If k = 0, returns the target node's value; if k < 0 or no nodes exist at distance k, returns an empty list.
 */
 #include <iostream>
 #include <unordered_map>
@@ -55,15 +63,10 @@ void markParents(TreeNode *root, unordered_map<TreeNode *, TreeNode *> &parentTr
 }
 
 /*
-Intuition : Firstly mark parent pointers and store them in a map so we can move in upward direction also
-Now use outward traversal from target node
-Traverse outwards (up , left , right from target node) and keep storing the nodes in queue
-When we reach k distance , the nodes in queue are the required nodes
-
-Time Complexity : O(2N) at worst case
-Aux. Space Req. : O(3N)
-N : for parent tracker, N : for visited tracker , N : for queue
-
+Algorithm Used : Breadth First Search (BFS) with Parent Pointers
+Time Complexity : O(N) on average, where N is the number of nodes in the tree (O(N^2) worst case due to unordered_map hash collisions)
+Aux. Space Req. : O(N) (parentTracker map, visited map, and BFS queue)
+Note : Fails (null pointer dereference) if root or target is nullptr.
 */
 
 vector<int> getKDistanceNodes(TreeNode *root, TreeNode *target, int k)

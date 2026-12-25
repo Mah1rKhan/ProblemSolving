@@ -1,7 +1,12 @@
 /*
-Problem Name : Check Subsequences Sum
-Problem Description : Given an array of integers and an integer value K, return true if there exists a
-subsequence (subset) of array whose sum is equal to K , otherwise return false
+Problem Description : Given an array of integers and a target integer K, return true if there exists a subsequence (subset) of the array whose elements sum to K, and false otherwise.
+
+for ex.
+arr = [1, 2, 4, 8, 16], K = 14
+
+true (subsequence [2, 4, 8] has sum 2 + 4 + 8 = 14)
+
+Note : Considers the empty subsequence (sum = 0), so K = 0 returns true even for an empty array or an array of strictly positive numbers. Supports negative numbers, zeros, duplicate elements, and unsorted arrays.
 */
 
 #include <iostream>
@@ -48,6 +53,12 @@ bool check(int ind, vector<int> &arr, int sum, int k)
     return false;
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick Subsequence Search)
+Time Complexity : O(2^N) in the worst case, where N is the size of arr (stops early once a valid subsequence is found)
+Aux. Space Req. : O(N) for the recursion call stack
+Note : Evaluates the empty subsequence as well (returns true whenever k == 0). Intermediate sum uses 32-bit int, so large array elements whose subset sum exceeds INT_MAX or falls below INT_MIN can overflow.
+*/
 bool checkSubsequenceSum(vector<int> &arr, int k)
 {
     int sum = 0;

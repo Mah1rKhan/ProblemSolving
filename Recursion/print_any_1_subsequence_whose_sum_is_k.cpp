@@ -1,7 +1,23 @@
+/*
+Problem Description : Given an array of integers and a target integer k, find and print any one subsequence of the array whose elements sum to k, returning true if such a subsequence exists and false otherwise.
+
+for ex.
+arr = [1, 2, 3, 4, 2], k = 4
+
+1 3
+
+Note : Stops searching as soon as the first valid subsequence (in pick-before-not-pick order) is found and printed. Does not prune on sum > k, so it supports positive, zero, negative, and duplicate elements. If k == 0 and no non-empty subsequence summing to 0 is picked first, the empty subsequence matches and prints a blank line (returning true); if no subsequence sums to k, prints nothing and returns false. Caller should pass ind = 0, an empty subArr, and sum = 0.
+*/
 #include <iostream>
 #include <vector>
 using namespace std;
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick Early-Exit Search)
+Time Complexity : O(2^N) in the worst case, where N = size (stops early as soon as one valid subsequence is found and printed in O(N) time)
+Aux. Space Req. : O(N) for the recursion call stack and the subArr vector
+Note : Mutates subArr during traversal; returns immediately upon finding a match without popping the matched elements from subArr, whereas returning false restores subArr to empty. Uses 32-bit int for sum, which may overflow if subset sums exceed INT_MAX or fall below INT_MIN.
+*/
 bool printF(int ind, int arr[], int size, vector<int> &subArr, int sum, int k)
 {
     if(ind == size)

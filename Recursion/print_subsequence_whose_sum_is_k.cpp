@@ -1,7 +1,24 @@
+/*
+Problem Description : Given an array of integers and a target integer k, find and print all subsequences of the array whose elements sum to k.
+
+for ex.
+arr = [1, 2, 1], k = 2
+
+1 1
+2
+
+Note : Explores all 2^N pick/not-pick combinations without pruning, so it works with positive, zero, and negative numbers. Does not deduplicate duplicate input values (elements at different indices are treated as distinct choices). If k == 0, the empty subsequence matches and prints a blank line; if no subsequence sums to k, prints nothing. Caller should pass ind = 0, an empty subArr, and sum = 0.
+*/
 #include <iostream>
 #include <vector>
 using namespace std;
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick)
+Time Complexity : O(N * 2^N) in the worst case, where N = size (visits all 2^N leaves, and up to 2^N matching subsequences can each take O(N) time to print)
+Aux. Space Req. : O(N) for the recursion call stack and the subArr vector
+Note : Does not prune when sum > k, so it handles negative numbers and zeros accurately at the cost of always traversing all 2^N combinations. Uses 32-bit int for sum, which may overflow if subset sums exceed INT_MAX or fall below INT_MIN.
+*/
 void printF(int ind, int arr[], int size, vector<int> &subArr, int sum, int k)
 {
     if(ind == size)

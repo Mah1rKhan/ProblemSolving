@@ -1,8 +1,24 @@
 /*
-Problem Name : Check Identical Trees
-Problem Descriptuon : Given roots of two trees
-return true if both the trees are identical (in terms of values and their arrangements) otherwise
-return false
+Problem Description : Given the roots of two binary trees, return true if both trees are identical (have the same structure and the same node values at every position), and false otherwise.
+
+for ex.
+Tree 1 :
+        1
+       / \
+      2   3
+     / \
+    4   5
+
+Tree 2 :
+        1
+       / \
+      2   3
+     / \
+    4   5
+
+true (Both the trees are identical to each other)
+
+Note : Two empty trees (both roots are nullptr) are considered identical and return true. If only one tree is empty, they are not identical and return false.
 */
 #include <iostream>
 using namespace std;
@@ -23,13 +39,10 @@ public:
 };
 
 /*
-Intuition : We can use any traversal (in order / pre order / post order) on both trees simultaneously
-to check for equality of nodes and equality of their arrangement
-
-Identical trees have same traversal , non identical trees do not have same traversal
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
+Algorithm Used : Simultaneous Recursive Preorder Traversal (DFS)
+Time Complexity : O(min(N1, N2)), where N1 and N2 are the number of nodes in the two trees (stops early on the first mismatch; O(N) when both trees are identical with N nodes)
+Aux. Space Req. : O(min(H1, H2)) for the recursion call stack, where H1 and H2 are the heights of the two trees (O(log N) for balanced trees, O(N) worst case for skewed trees)
+Note : Returns true if both root1 and root2 are nullptr.
 */
 
 bool isIdentical(TreeNode *root1, TreeNode *root2)

@@ -1,11 +1,12 @@
 /*
+Problem Description : Given the head of a singly linked list containing only 0s, 1s, and 2s, sort the linked list in ascending order and return the head of the sorted list.
 
-Problem Name : Sort a Linked List which contains 0s, 1s and 2s only
-Problem Description : Given a singly Linked List which contain 0s, 1s and 2s only in any order
-Sort the linked list and return the new head
+for ex.
+List : 1 -> 2 -> 0 -> 0 -> 0 -> 1 -> 2 -> 0 -> 1 -> 1 -> 0 -> 2 -> NULL
 
-Problem Link : https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1
+Sorted List : 0 -> 0 -> 0 -> 0 -> 0 -> 1 -> 1 -> 1 -> 1 -> 2 -> 2 -> 2 -> NULL
 
+Note : Assumes all node values are 0, 1, or 2 (any other value falls into the 2s branch). Handles empty lists and single-node lists. segregate1 overwrites node data values, whereas segregate2 re-links node pointers (with a bug when no 1s are present).
 */
 
 #include <iostream>
@@ -59,12 +60,10 @@ ListNode *arrToLinkedList(vector<int> &arr)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(2N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Keep count of 0s, 1s and 2s.
-   In second iteration assign the values to nodes in respective order for respective count times
+Algorithm Used : Brute Force (Frequency Counting and Two-Pass Overwrite)
+Time Complexity : O(N), where N is the number of nodes in the linked list (two linear passes)
+Aux. Space Req. : O(1)
+Note : Overwrites node data values in-place rather than re-linking pointers. Assumes all node values are 0, 1, or 2 (any value other than 0 or 1 is counted and overwritten as 2).
 */
 
 ListNode *segregate1(ListNode *head)
@@ -121,13 +120,10 @@ ListNode *segregate1(ListNode *head)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : link all zeroes to zero pointer , 1s to one pointer , 2s to two pointer
-   Link all last node of zeroes to head of 1s , link last node of 1s to head of 2s
-   Make last node of 2s nullptr
+Algorithm Used : Three-List Partitioning (Dummy Head Pointer Manipulation)
+Time Complexity : O(N), where N is the number of nodes in the linked list (single pass)
+Aux. Space Req. : O(1) (uses three dummy ListNode allocations and constant pointer variables; dummy nodes are not freed)
+Note : Re-links node pointers in-place while preserving relative order within each value group. Assumes values are 0, 1, or 2 (other values go into the 2s list). Caveat: because zero->next = oneHead->next is assigned before one->next = twoHead->next, if the list has no 1s, all 2s are dropped from the returned list.
 */
 
 ListNode *segregate2(ListNode *head)

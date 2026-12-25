@@ -1,22 +1,23 @@
 /*
-Problem Name : Find GCD/HCF of two given numbers
-Problem Description : Given two integers M and N, find the GCD (Greatest Common Divisor)/ HCF
-(Highest Common Factor) of the two given integers
+Problem Description : Given two integers M and N, find their Greatest Common Divisor (GCD), also known as the Highest Common Factor (HCF) — the largest positive integer that divides both M and N without leaving a remainder.
+
+for ex.
+M = 12, N = 18
+
+GCD : 6
+
+Note : Correctly handles M = 0 or N = 0 (returns the non-zero number, or 0 if both are 0). If either input is negative, C++ modulo (%) preserves the sign of the dividend, so the returned result may be negative.
 */
 
 #include <iostream>
 using namespace std;
 
 /*
-Intuition : Use Euclidean algorithm to find GCD
-GCD(a, b) = GCD(a-b, b) where a >= b
-GCD(a, b) = GCD(a, b-a) where b >= a
-until one of the numbers become zero, the other number is GCD
-
-Time Complexity : O(log(min(m, n)))
+Algorithm Used : Euclidean Algorithm (Iterative)
+Time Complexity : O(log(min(M, N))) for positive M and N (O(1) if either input is 0)
 Aux. Space Req. : O(1)
+Note : Handles m = 0 or n = 0 (returns the other value, or 0 if both are 0). For negative inputs, C++ % preserves the sign of the dividend, so the returned value may be negative.
 */
-
 int gcd(int m, int n)
 {
     while (n != 0)

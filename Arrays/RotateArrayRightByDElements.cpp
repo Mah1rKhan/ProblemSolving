@@ -1,11 +1,13 @@
 /*
+Problem Description : Given an array of size N and a non-negative integer D, rotate the array to the right by D positions in-place.
 
-Program Name : Rotate array right by D elements
-Program Description : Given an array and an integer D , right rotate the array by D elements
+for ex.
+arr = {1, 2, 3, 4, 5}, d = 2
 
-for ex. : array = {1,2,3,4,5}, d = 2
-output array = {4,5,1,2,3}
+Output :
+{4, 5, 1, 2, 3}
 
+Note : Rotating right by D >= N positions is equivalent to rotating right by (D % N) positions. Modifies the array in-place. Assumes N > 0 and D >= 0 (an empty array causes division/modulo by zero).
 */
 
 #include <iostream>
@@ -21,17 +23,11 @@ void display(vector<int> &v)
 }
 
 /*
-Intuition : Think of how you can divide array and rotate the different parts to get the result
-This can also be solved mathematically (its lengthy but thats where this solution comes from)
-
-Time Complexity : O(2N)
-explaination : N-D for first reversal , N-(N-D) = D for second reversal , N for third reversal
-
-Total = N-D + D + N = 2N
-
+Algorithm Used : Reversal Algorithm
+Time Complexity : O(N), where N is the size of the array
 Aux. Space Req. : O(1)
+Note : Modifies the array in-place. Assumes N > 0 (empty array causes modulo by zero) and d >= 0 (negative d yields a negative modulo, causing n - d > n and out-of-bounds iterator arithmetic).
 */
-
 void rightRotateByDPlaces(vector<int> &arr, int d)
 {
     int n = arr.size();

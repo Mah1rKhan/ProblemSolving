@@ -1,10 +1,12 @@
 /*
+Problem Description : Given an integer array, find the contiguous subarray that has the largest product and return that product.
 
-Program Name : Maximum Product Subarray
-Program Description : Given an integer array nums, find a subarray that
-has the largest product, and return the product.
-Note that the product of an array with a single element is the value of that element.
+for ex.
+arr = {2, 3, -2, 4}
 
+Maximum Product = 6
+
+Note : A subarray is a contiguous part of the array, and a single element counts as a subarray whose product is the element itself. Elements may be positive, negative, or zero; intermediate products use 32-bit int (so large products may overflow), and an empty array is not supported.
 */
 
 #include <iostream>
@@ -20,10 +22,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^3)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Try all the possible combinations and check
+Algorithm Used : Brute Force (Three Nested Loops)
+Time Complexity : O(N^3), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Returns INT_MIN for an empty array; uses 32-bit int for products, which may overflow on large inputs.
 */
 
 int maxProduct1(vector<int> &arr)
@@ -52,10 +54,10 @@ int maxProduct1(vector<int> &arr)
 }
 
 /*
-2. Algorithm Used : Better
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Same as brute force but without re-iterating for product
+Algorithm Used : Better Approach (Two Nested Loops / Running Product)
+Time Complexity : O(N^2), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Accesses arr[0] directly (unsafe for an empty array) and only updates maxProduct inside the inner loop (j = i + 1), so single-element subarrays for i > 0 are not compared against maxProduct; uses 32-bit int, which may overflow.
 */
 
 int maxProduct2(vector<int> &arr)
@@ -80,11 +82,10 @@ int maxProduct2(vector<int> &arr)
 }
 
 /*
-3. Algorithm Used : Optimal
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use two pointer product approach (prefix and suffix), in case of zero
-   reset the prefix or suffix to 1
+Algorithm Used : Optimal (Prefix and Suffix Product Scan)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Resets prefix or suffix to 1 upon encountering 0; returns INT_MIN for an empty array and uses 32-bit int, which may overflow on large inputs.
 */
 
 int maxProduct3(vector<int> &arr)

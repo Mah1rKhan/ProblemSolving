@@ -1,8 +1,18 @@
 /*
-Problem Name : Set Matrix Zeroes
-Problem Description : Given a 2-D array consisting of M rows of N integers.
-If any element in matrix is zero , set all the elements in its row to zero and set
-all elements in its col to zero
+Problem Description : Given an M x N integer matrix, if any element is 0, set its entire row and column to 0 in-place.
+
+for ex.
+matrix :
+1 1 1
+1 0 1
+1 1 1
+
+after setting zeroes :
+1 0 1
+0 0 0
+1 0 1
+
+Note : The matrix is modified in-place. All functions assume a non-empty matrix (M >= 1 and N >= 1) since arr[0].size() is accessed directly. Additionally, setMatrixZeroes1 uses -1 as a temporary marker and will fail if -1 is present in the input matrix.
 */
 
 #include <iostream>
@@ -46,6 +56,12 @@ void setColumnZeroes(vector<vector<int>> &arr, int j)
         }
     }
 }
+/*
+Algorithm Used : Brute Force (Mark Affected Rows and Columns with -1)
+Time Complexity : O(M * N * (M + N)) where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1)
+Note : Fails if the input matrix contains -1, since -1 is used as a temporary marker. Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
+*/
 void setMatrixZeroes1(vector<vector<int>> &arr)
 {
     int n = arr.size();
@@ -84,6 +100,12 @@ void display2(vector<int> &arr)
     cout << endl;
 }
 
+/*
+Algorithm Used : Better (Row and Column Marker Arrays)
+Time Complexity : O(M * N) where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(M + N)
+Note : Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
+*/
 void setMatrixZeroes2(vector<vector<int>> &arr)
 {
     int m = arr.size();
@@ -114,6 +136,12 @@ void setMatrixZeroes2(vector<vector<int>> &arr)
         }
     }
 }
+/*
+Algorithm Used : Optimal (In-Place First Row and First Column Markers)
+Time Complexity : O(M * N) where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1)
+Note : Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
+*/
 void setMatrixZeroes3(vector<vector<int>> &arr)
 {
     int m = arr.size();

@@ -1,7 +1,13 @@
 /*
-Problem Name : Move Zeroes to end
-Problem Description : Given an array of zeroes and positive integers , move all the zeroes to end
-without changing the order of positive integers
+Problem Description : Given an integer array, move all zeroes to the end of the array in-place while preserving the relative order of all non-zero elements.
+
+for ex.
+arr = {1, 2, 0, 0, 2, 0, 3}
+
+output :
+1 2 2 3 0 0 0
+
+Note : Modifies the array in-place. Preserves relative order of non-zero elements (supports both positive and negative non-zero integers).
 */
 #include <iostream>
 using namespace std;
@@ -16,14 +22,10 @@ void display(vector<int> &v)
 }
 
 /*
-Intuition : Use a temporary array to store the positive elements in order
-Push the positive elements first in the original array , then push the remaining number of zeroes
-
-Time Complexity : O(2N)
-N for first traversal , N-x for second traversal , N-(N-x) = x for third traversal
-total = 2N
-
-Aux. Space Req. : O(N) in worst case
+Algorithm Used : Temporary Array (Two-Pass Copy)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(N) (in the worst case when there are no zeroes)
+Note : Modifies the array in-place.
 */
 
 void moveZeroesToEnd1(vector<int> &arr)
@@ -48,11 +50,10 @@ void moveZeroesToEnd1(vector<int> &arr)
 }
 
 /*
-Intuition : Use two pointer approach, one pointer pointing to first zero, second pointer for traversal
-whenever we find non zero element , we swap with values at first pointer and second pointer
-
-Time Complexity : O(N)
+Algorithm Used : Two Pointers (In-Place Swap)
+Time Complexity : O(N), where N is the size of the array
 Aux. Space Req. : O(1)
+Note : Modifies the array in-place. Requires at least one 0 in a non-empty array; if no 0 is present, j stays -1 and swap(arr[i], arr[j]) accesses arr[-1] out of bounds.
 */
 
 void moveZeroesToEnd2(vector<int> &arr)

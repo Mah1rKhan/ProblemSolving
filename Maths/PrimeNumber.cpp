@@ -1,14 +1,21 @@
 /*
-Problem Name : Check Prime Number
-Problem Description : Given a positive integer number, check whether the number is prime or not
+Problem Description : Given an integer N, check whether N is a prime number (an integer greater than 1 whose only positive divisors are 1 and itself).
+
+for ex.
+N = 127
+
+true (127 is a Prime Number)
+
+Note : Integers less than 2 (including 0, 1, and negative numbers) are not prime and return false. When N is composite, the function also prints the first factor pair found to standard output.
 */
 #include <iostream>
 using namespace std;
 
 /*
-Intuition : Check for divisibility rule in range [2, sqrt(n)], if n is divisible by any number in this
-range, return false
-Otherwise return true
+Algorithm Used : Trial Division up to sqrt(N)
+Time Complexity : O(sqrt(N)), where N is the input integer
+Aux. Space Req. : O(1)
+Note : Returns false for n < 2. Has a side effect of printing the first discovered factor pair (i and n / i) to cout when n is composite. For very large n near INT_MAX (n > 2,147,395,600), i * i can cause signed 32-bit integer overflow.
 */
 bool isPrime(int n)
 {

@@ -1,7 +1,18 @@
 /*
-Level order traversal
-Print elements level wise, from topmost level to the bottom most level
+Problem Description : Given the root of a binary tree, return its level order traversal (the node values at each level from left to right, ordered from top level to bottom level).
 
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+1
+2 3
+4 5 6 7
+
+Note : If the tree is empty (root == nullptr), returns an empty 2D list.
 */
 #include <iostream>
 using namespace std;
@@ -36,11 +47,10 @@ void display(vector<vector<int>> &levels)
 
 
 /*
-Intuition : Use a queue to store nodes of a particular level from left to right, pop from front to get
-level order
-
-Time Complexity : O(N)
-Aux. Space Req : O(no. of leaf nodes)
+Algorithm Used : Breadth First Search (BFS) / Level Order Traversal using Queue
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited and processed once)
+Aux. Space Req. : O(N) in the worst case for the queue (holds at most one level, up to (N + 1) / 2 nodes in a balanced tree), plus O(N) for the returned 2D vector
+Note : Returns an empty vector if root is nullptr.
 */
 vector<vector<int>> levelOrderTraversal(TreeNode *root)
 {

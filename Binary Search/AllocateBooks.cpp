@@ -1,16 +1,13 @@
 /*
+Problem Description : Given an array representing the number of pages in each book and an integer representing the number of students, distribute all books among the students so that the maximum number of pages assigned to any student is minimized. Each student must receive at least one book, books cannot be split, and each student must be assigned contiguous books in the given order. Return -1 if allocation is not possible.
 
-Program Name : Allocate Books
-Program Description : Given an array representing no. of pages in ith book
-integer student : no. of students among which we have to distribute all books
-The books must be assigned in order only and in complete form.
-Each student must be assigned at least one book
-It may be possible that there are more books than students. In that case some
-students might be assigned more than one book.
-Our goal is to distribute the books in such a way that
-the student who gets the most pages has as few pages as possible.
+for ex.
+arr = [12, 34, 67, 90], students = 2
 
+Minimum of maximum pages : 113
+(Allocating [12, 34, 67] and [90] gives max pages = 113, which is the smallest possible)
 
+Note : Allocation is impossible (returns -1) when students > number of books. Assumes a non-empty array of positive page counts and students >= 1.
 */
 
 #include <iostream>
@@ -47,17 +44,11 @@ int countStudents(vector<int> &arr, int pages)
 }
 
 /*
-
-1. Algorithm Used : Brute Force (Linear Search)
-   Time Complexity : O([sum(arr) - max(arr)]*N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : The range of pages for a student is max(arr) <= pages <= sum(arr)
-   We check that if it is possible to give all students pages less than or equal to
-   every number in range. The first answer we find where it is possible is the minimum
-   pages
-
+Algorithm Used : Brute Force (Linear Search on Answer)
+Time Complexity : O((S - M + 1) * N), where N = arr.size(), M = max(arr), and S = sum(arr)
+Aux. Space Req. : O(1)
+Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes positive page counts without int sum overflow and students >= 1.
 */
-
 int minPages1(vector<int> &arr, int students)
 {
     int maxEle = arr[0];
@@ -89,15 +80,11 @@ int minPages1(vector<int> &arr, int students)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(log[sum(arr) - max(arr)]*N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : The solution is similar to brute force but we use binary search
-   to narrow down the range.
-
+Algorithm Used : Binary Search on Answer
+Time Complexity : O(N * log(S - M + 1)), where N = arr.size(), M = max(arr), and S = sum(arr)
+Aux. Space Req. : O(1)
+Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes students >= 1 (if students <= 0, returns sum + 1 instead of -1) and positive page counts without int sum overflow.
 */
-
 int minPages2(vector<int> &arr, int students)
 {
     int maxEle = arr[0];

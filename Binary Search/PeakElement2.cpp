@@ -1,14 +1,14 @@
 /*
+Problem Description : Given an M x N 2D matrix where no two adjacent elements (top, left, bottom, right) are equal and all elements outside the matrix are treated as -1, find any peak element and return its 0-based {row, col} coordinates. A peak element is strictly greater than all four of its adjacent neighbors.
 
-Program Name : Peak Element 2
-Program Description : Given a 2D matrix of size MxN. In which no two adjacent elements are same
-Meaning element in top , left , right and bottom are not equal to current element
-And All elements outside the matrix are -1s
-Find any one peak element in the matrix and return its {row , col}
+for ex.
+matrix = [[1, 2, 1],
+          [2, 4, 3],
+          [1, 7, 6]]
 
-A peak element in matrix is such that its greater than all its adjacent elements (top , left
-, right and bottom)
+Peak element coordinates : 2 1
 
+Note : Uses 0-based indexing. Assumes the matrix is non-empty, no two 4-directionally adjacent elements are equal, and matrix values are greater than -1 (since out-of-bounds cells are treated as -1). Returns {-1, -1} if no peak element exists.
 */
 
 #include <iostream>
@@ -28,14 +28,11 @@ void display(vector<vector<int>> &matrix)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(M * N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Traverse through all elements and check for the peak element condition
-
+Algorithm Used : Brute Force (Full Matrix Traversal)
+Time Complexity : O(M * N), where M = number of rows, N = number of columns
+Aux. Space Req. : O(1)
+Note : Assumes matrix is non-empty (M >= 1, N >= 1). Out-of-bounds neighbors default to -1, so any boundary element <= -1 cannot be recognized as a peak. Returns {-1, -1} if no element satisfies the peak condition.
 */
-
 vector<int> peakElement2D1(vector<vector<int>> &matrix)
 {
     int m = matrix.size();
@@ -94,22 +91,11 @@ int getMaxEleRow(vector<vector<int>> &matrix, int col)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(N log [M])
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use binary search on cols (or rows as per choice). Find the max element in that col
-   (or row). This fulfills the condition of greater than top and bottom (or left and right).
-   After this check for other two remaining adjacent elements. If condition is fulfilled we find the peak
-   element.
-
-   If curr element is less than left element than there is chance of a peak element in the left half
-   Else peak element is in right half.
-
-   Same can be done for top and bottom elements if we use rows for binary search
-
+Algorithm Used : Binary Search on Columns
+Time Complexity : O(M * log N), where M = number of rows, N = number of columns
+Aux. Space Req. : O(1)
+Note : Assumes matrix is non-empty (M >= 1, N >= 1) and no two 4-directionally adjacent elements are equal. Out-of-bounds left/right neighbors default to -1, so boundary elements <= -1 will not be treated as peaks. Returns {-1, -1} if no peak element is found.
 */
-
 vector<int> peakElement2D2(vector<vector<int>> &matrix)
 {
     int m = matrix.size();

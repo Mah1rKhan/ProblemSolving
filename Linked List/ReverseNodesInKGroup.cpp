@@ -1,15 +1,12 @@
 /*
-Problem Name : Reverse Nodes in K group sizes
-Problem Description : Given a singly LL , and a value K , reverse the nodes in groups of size k
-return the modified LL
+Problem Description : Given the head of a singly linked list and an integer K, reverse the nodes of the list in groups of size K and return the head of the modified list. If the remaining nodes at the end form a group smaller than K, leave them in their original order.
 
-Ex. given LL
-1->2->3->4->5->6->7->8->NULL , K = 3
+for ex.
+List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> NULL, K = 3
 
-Modified LL
+Modified List : 3 -> 2 -> 1 -> 6 -> 5 -> 4 -> 7 -> 8 -> NULL
 
-3->2->1->6->5->4->7->8->NULL
-
+Note : Modifies the linked list in-place by re-linking node pointers. If the list is empty, has a single node, or K == 1, returns head unchanged. Assumes K >= 1 (if K <= 0, returns head unchanged).
 */
 
 #include <iostream>
@@ -99,22 +96,10 @@ ListNode *getKthNode(ListNode *head, int k)
 }
 
 /*
-Intuition : Follow the following steps
-1. Get kth node
-2. Set kth node->next = nullptr
-3. Reverse from curr node till kth node
-
-Store appropriate pointers for modified connections
-
-Algorithm Used : Optimal
-Time Complexity : O(2N)
-
-N/k * k = N for get Kth node
-N/k * k = N for reverseLL
-
-total = 2N
-
+Algorithm Used : Iterative K-Group Reversal (In-Place Pointer Manipulation)
+Time Complexity : O(N), where N is the number of nodes in the linked list (each node is visited at most twice: once to locate the Kth node and once during group reversal)
 Aux. Space Req. : O(1)
+Note : Reverses each complete group of size K in-place by updating next pointers and leaves any trailing group of fewer than K nodes unchanged. Returns head unchanged when k == 1, k <= 0, or the list has fewer than 2 nodes.
 */
 
 ListNode *reverseNodesInKGroups(ListNode *head, int k)

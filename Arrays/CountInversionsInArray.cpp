@@ -1,10 +1,14 @@
 /*
+Problem Description : Given an integer array, count the total number of inversions in the array.
+An inversion is a pair of indices (i, j) such that i < j and arr[i] > arr[j].
 
-Program Name : Count Inversions
-Program Description : Find count of all inversions in a given array
+for ex.
+arr = [5, 3, 2, 4, 1]
 
-An inversion is a pair (a[i],a[j]) where i < j and a[i] > a[j]
+No. of Inversions : 8
+(Pairs are (5,3), (5,2), (5,4), (5,1), (3,2), (3,1), (2,1), (4,1))
 
+Note : Equal elements (arr[i] == arr[j]) do not count as an inversion. A sorted (non-decreasing) array has 0 inversions, a strictly decreasing array of length N has N*(N-1)/2 inversions, and arrays of size 0 or 1 have 0 inversions.
 */
 
 #include <iostream>
@@ -20,10 +24,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use nested loops to find all the reverse pairs , increase count as per condition
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(N^2), where N is the size of arr
+Aux. Space Req. : O(1)
+Note : Uses int for count, which can overflow for large arrays if the inversion count exceeds INT_MAX.
 */
 
 int countInversions1(vector<int> &arr)
@@ -46,18 +50,16 @@ int countInversions1(vector<int> &arr)
 }
 
 
-/*
-2. Algorithm Used : Optimal
-   Time Complexity : O(N log N)
-   Auxiliary Space Requirement : O(N) (if we dont want to alter original array then O(2N))
-   Intuition : Use merge sort concept , apply 2 pointer approach while merging
-   to get this optimal solution, we need sorted arrays , we can integrate this concept in merge sort
-*/
-
 int merge(vector<int> &arr, int low, int mid, int high);
 int mS(vector<int> &arr, int low, int high);
 int mergeSort(vector<int> &arr);
 
+/*
+Algorithm Used : Divide and Conquer (Merge Sort)
+Time Complexity : O(N log N), where N is the size of arr
+Aux. Space Req. : O(N) for the copied array, temporary merge vector, and O(log N) recursion stack
+Note : Copies arr before sorting so the original input array is not modified. Uses int for count, which can overflow for large arrays if the inversion count exceeds INT_MAX.
+*/
 int countInversions2(vector<int> &arr)
 {
     vector<int> copyArr(arr.begin(), arr.end());

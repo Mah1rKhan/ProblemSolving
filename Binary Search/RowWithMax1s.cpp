@@ -1,13 +1,15 @@
 /*
+Problem Description : Given an M x N 2D matrix containing only 0s and 1s where each row is sorted in non-decreasing order, find and return the 0-based index of the row with the maximum number of 1s.
 
-Program Name : Row with maximum 1s
-Program Description : Given a 2D matrix , every row of matrix is sorted and have 0s and 1s only
-Find the row with maximum number of 1s present (0 based indexing)
+for ex.
+matrix = [[0, 0, 1, 1, 1],
+          [0, 0, 0, 1, 1],
+          [0, 1, 1, 1, 1],
+          [0, 0, 1, 1, 1]]
 
-Note : In case of multiple rows have maximum number of 1s, return the row with lowest index which
-contain maximum number of 1s
+The row with max 1s is : 2
 
-
+Note : Uses 0-based indexing. Assumes the matrix is non-empty and every row is sorted and contains only 0s and 1s. If multiple rows tie for the maximum number of 1s, return the lowest row index.
 */
 
 #include <iostream>
@@ -26,14 +28,11 @@ void display(vector<vector<int>> &matrix)
 }
 
 /*
-
-1. Algorithm Used : Brute force
-   Time Complexity : O(n*m)
-   Auxiliary Space Requirement : O(1)
-   Intuition : count 1s for every row , and keep updating max and index together
-
+Algorithm Used : Linear Scan per Row
+Time Complexity : O(M * N), where M = number of rows, N = number of columns
+Aux. Space Req. : O(1)
+Note : Assumes matrix is non-empty (accesses matrix[0]) and each row is sorted with only 0s and 1s (computes `n - j` on the first 1). Ties are broken by keeping the lowest row index. If no row contains any 1, returns 0 instead of -1.
 */
-
 int rowWithMaxOnes1(vector<vector<int>> &matrix)
 {
     int m = matrix.size();
@@ -64,16 +63,11 @@ int rowWithMaxOnes1(vector<vector<int>> &matrix)
 }
 
 /*
-
-2. Algorithm Used : Better/Optimal
-   Time Complexity : O(M * log N), M = no. of rows, N = no. of cols.
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use upper bound for 0 , lower bound for 1 or binary search for first occurence of 1
-   Here I used upper bound for 0
-   Upper bound for 0 gives number of zeroes in that row, number of 1s = no. of zeroes - no. of cols.
-
+Algorithm Used : Binary Search per Row (STL upper_bound)
+Time Complexity : O(M * log N), where M = number of rows, N = number of columns
+Aux. Space Req. : O(1)
+Note : Assumes matrix is non-empty (accesses matrix[0]) and each row is sorted in non-decreasing order with only 0s and 1s. Uses `upper_bound` for 0 to count 1s as `n - upperBound`. Ties are broken by keeping the lowest row index. If no row contains any 1, returns 0 instead of -1.
 */
-
 int rowWithMaxOnes2(vector<vector<int>> &matrix)
 {
     int m = matrix.size();

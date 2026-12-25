@@ -1,3 +1,14 @@
+/*
+Problem Description : Given a sorted array where every element appears exactly twice except for one element that appears only once, find and return that single element.
+
+for ex.
+arr = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6]
+
+Single Element : 5
+
+Note : Assumes the array is non-empty, sorted, and contains an odd number of elements with exactly one unique element and all others appearing in pairs.
+*/
+
 #include <iostream>
 using namespace std;
 
@@ -10,6 +21,12 @@ void display(vector<int> &arr)
     cout << endl;
 }
 
+/*
+Algorithm Used : Binary Search (Index Parity)
+Time Complexity : O(log N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Fails on an empty array (N == 0). Requires the array to be sorted with every element appearing twice except one. Uses (low + high) / 2, which may overflow for extremely large arrays.
+*/
 int singleElement(vector<int> &arr)
 {
     int n = arr.size();

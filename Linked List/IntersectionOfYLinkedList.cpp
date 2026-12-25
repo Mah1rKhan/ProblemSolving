@@ -1,9 +1,14 @@
 /*
-Problem Name : Intersection in Y shaped Linked List
-Problem Description : Given two linked lists connected like a Y shape, find the first common node of
-the both linked lists (find the intersection)
+Problem Description : Given the heads of two singly linked lists that may merge in a Y-shape, find and return the first common (intersection) node where both lists meet.
 
-Note : If there is no intersection , return nullptr
+for ex.
+List 1 : 1 -> 2 -> 3 -> 4 \
+                           5 -> 6 -> 7
+List 2 :    10 -> 20 -> 30 /
+
+Output : Node with data 5 (remaining list: 5 6 7)
+
+Note : Intersection is determined by node reference (memory address), not by node data. Returns nullptr if either list is empty or if there is no intersection. Assumes both linked lists are acyclic.
 */
 
 #include <iostream>
@@ -41,16 +46,11 @@ void display(ListNode *head)
 }
 
 /*
-Intuition : Store the Pointer and value of one linked list in an unordered map
-When traveresing the second linked list , keep on checking in map for matching condition
-When we find match , we find the intersection node
-
-Algorithm Used : Brute Force
-Time Complexity : O(N1) + O(N2) , N1 = no. of nodes in first LL , N2 = no. of nodes in second LL
-Aux. Space Req. : O(N1) or O(N2)
-
+Algorithm Used : Hash Map (Visited Node Address Lookup)
+Time Complexity : O(N1 + N2) on average (O(N1^2 + N1 * N2) worst case due to hash collisions), where N1 and N2 are the lengths of the two lists
+Aux. Space Req. : O(N1) for storing all nodes of the first list in unordered_map
+Note : Returns nullptr if either list is empty or if no intersection exists. Assumes both lists are acyclic.
 */
-
 ListNode *findIntersectionNode1(ListNode *head1, ListNode *head2)
 {
     unordered_map<ListNode *, int> mpp;
@@ -77,16 +77,11 @@ ListNode *findIntersectionNode1(ListNode *head1, ListNode *head2)
 }
 
 /*
-Intuition : Find the difference in number of nodes in both of the linked lists = d
-Move the head Linked List with more number of nodes , d times ahead and then start comparison of
-Nodes of both the linked lists
-
-Algorithm Used : Better
-Time Complexity :   O(2 * max(N1, N2))
+Algorithm Used : Length Difference Alignment
+Time Complexity : O(N1 + N2), where N1 and N2 are the lengths of the two lists
 Aux. Space Req. : O(1)
-
+Note : Returns nullptr if either list is empty or if no intersection exists. Assumes both lists are acyclic.
 */
-
 ListNode *findIntersectionNode2(ListNode *head1, ListNode *head2)
 {
     int n1 = 0, n2 = 0, d = 0;
@@ -143,18 +138,11 @@ ListNode *findIntersectionNode2(ListNode *head1, ListNode *head2)
 }
 
 /*
-Intuition : The difference between the number of nodes in both the lists is d
-When the smaller list pointer reaches end , the larger list pointer is d nodes behind the smaller pointer
-So upon reaching end , we send smaller pointer to head of larger list
-and upon reaching end , we send larger pointer to head of smaller list
-the distance of d nodes between both the pointers becomes 0 , and we can do usual traversal
-This can be done in single while loop
-
-Algorithm Used : Optimal
-Time Complexity : O(N1 + N2)
+Algorithm Used : Two Pointers (Pointer Switching)
+Time Complexity : O(N1 + N2), where N1 and N2 are the lengths of the two lists
 Aux. Space Req. : O(1)
+Note : Returns nullptr if either list is empty or if no intersection exists (both pointers reach nullptr together after at most N1 + N2 steps). Assumes both lists are acyclic.
 */
-
 ListNode *findIntersectionNode3(ListNode *head1, ListNode *head2)
 {
 

@@ -1,9 +1,19 @@
 /*
-Problem Name : Flatten a Linked List
-Problem Description : Given a custom type of LL where each node has next node and child nodes
+Problem Description : Given a multi-level linked list where each top-level node has a next pointer to the next top-level node and a child pointer to a sorted vertical sub-list, flatten all nodes into a single sorted list connected via child pointers.
 
-Link : https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1
+for ex.
+List :
+3 -> 2 -> 1
+     |    |
+    10    7
+          |
+         11
+          |
+         12
 
+Flattened List (via child pointers) : 1 -> 2 -> 3 -> 7 -> 10 -> 11 -> 12
+
+Note : Assumes each vertical child sub-list is already sorted in ascending order. Modifies links in-place and chains the flattened result along child pointers (not next pointers). Returns nullptr if head is nullptr.
 */
 
 #include <iostream>
@@ -88,16 +98,10 @@ ListNode *merge(ListNode *head1, ListNode *head2)
 }
 
 /*
-Intuition : Recursively go to last parent chain , merge last two parent chains into one parent chain
-recursively repeat this for all chains , in last , all chains get merged into a single chain
-
-Algorithm Used : Optimal
-Time Complexity : O(M * N)
-M : Width of LL
-N : Height of LL (No. of children per Parent node)
-Aux. Space Req/ : O(N)
-Used by stack because of recursion
-
+Algorithm Used : Recursion and Two-Way Sorted List Merge
+Time Complexity : O(M^2 * K) = O(M * T), where M is the number of top-level (next) nodes, K is the maximum length of a child sub-list, and T is the total number of nodes
+Aux. Space Req. : O(M) for the recursion stack along next pointers (also allocates M - 1 unfreed dummy nodes in merge)
+Note : Assumes each child sub-list is sorted in ascending order. Modifies the input structure in-place; if head1 is never advanced in merge, its original next pointer may remain non-null on the tail node.
 */
 ListNode *flattenLL(ListNode *head)
 {

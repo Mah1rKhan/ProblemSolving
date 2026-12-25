@@ -1,11 +1,13 @@
-
 /*
+Problem Description : Given an array of positive integers and a threshold integer, find the smallest positive integer divisor such that dividing each array element by the divisor, rounding each result up to the nearest integer (ceiling), and summing the results gives a total less than or equal to the threshold.
 
-Program Name : Find the Smallest Divisor Given a Threshold
-Program Description : Given an array and a threshold , find the smallest divisor
-such that the sum of all ceil divisons of divisor with array elements is
-less than or equal to the threshold
+for ex.
+arr = [1, 2, 5, 9], threshold = 6
 
+Smallest divisor : 5
+(ceil(1/5) + ceil(2/5) + ceil(5/5) + ceil(9/5) = 1 + 1 + 1 + 2 = 5 <= 6)
+
+Note : Assumes a non-empty array of positive integers and threshold >= array size so that a valid divisor exists within [1, max(arr)].
 */
 
 #include <iostream>
@@ -19,16 +21,6 @@ void display(vector<int> &arr)
     }
     cout << endl;
 }
-
-/*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N * max(arr)) , N = arr.size()
-   Auxiliary Space Requirement : O(1)
-   Intuition : The range for solution is 1 to max(arr), get threshold for all values in
-   the range and check the condition
-
-*/
 
 int getThreshold(vector<int> &arr, int divisor)
 {
@@ -44,6 +36,12 @@ int getThreshold(vector<int> &arr, int divisor)
     return totalThreshold;
 }
 
+/*
+Algorithm Used : Brute Force (Linear Search on Answer)
+Time Complexity : O(N * M), where N = arr.size() and M = max(arr)
+Aux. Space Req. : O(1)
+Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes positive integers and threshold >= N (returns -1 if no divisor up to max(arr) works). Casting to float in getThreshold can lose precision for large integers (> 2^24).
+*/
 int smallestDivisor1(vector<int> &arr, int threshold)
 {
     int n = arr.size();
@@ -71,15 +69,11 @@ int smallestDivisor1(vector<int> &arr, int threshold)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(N * log[max(arr)]) , N = arr.size()
-   Auxiliary Space Requirement : O(1)
-   Intuition : The range for solution is 1 to max(arr),
-   use binary search get threshold and narrow down the range
-
+Algorithm Used : Binary Search on Answer
+Time Complexity : O(N * log M), where N = arr.size() and M = max(arr)
+Aux. Space Req. : O(1)
+Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes positive integers and threshold >= N (returns max(arr) + 1 if impossible). Casting to float in getThreshold can lose precision for large integers (> 2^24).
 */
-
 int smallestDivisor2(vector<int> &arr, int threshold)
 {
     int n = arr.size();

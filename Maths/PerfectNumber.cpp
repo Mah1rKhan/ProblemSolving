@@ -1,26 +1,21 @@
 /*
-Problem Name : Perfect Number
-Problem Description : Given a positive integer number, check whether the number is a perfect number
-or not
+Problem Description : Given a positive integer N, check whether N is a perfect number. A number is called a perfect number if the sum of all its positive proper divisors (positive divisors excluding the number itself) equals N.
 
-Definition : A number can be said a perfect number if sum of all of its positive divisors, excluding the
-number itself is equal to the number itself
+for ex.
+N = 6 (positive divisors excluding 6 are 1, 2, 3; 1 + 2 + 3 = 6)
 
-for ex. 6 is a perfect number
-divisors of 6 are 1, 2, 3
-1 + 2 + 3 = 6
+true (6 is a Perfect Number)
+
+Note : 1 is not a perfect number (returns false). Non-positive integers (N <= 0) also return false.
 */
 #include <iostream>
 using namespace std;
 
 /*
-Intuition : Check for divisors from 1 to sqrt(n) and add divisors to sum, then check for perfect number
-condition
-Here we start from 2 because we already know 1 divides every number, and this way we dont include the
-number itself also in the sum
-
-Time Complexity : O(sqrt(N))
+Algorithm Used : Divisor Pair Summation up to sqrt(N)
+Time Complexity : O(sqrt(N)), where N is the input integer
 Aux. Space Req. : O(1)
+Note : Returns false for n <= 1. For very large n near INT_MAX (n > 2,147,395,600), i * i in the loop condition can cause signed 32-bit integer overflow.
 */
 bool isPerfectNumber(int n)
 {

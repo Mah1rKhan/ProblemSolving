@@ -1,6 +1,12 @@
 /*
-Program Name : Maximum Subarray sum
-Program Description : Return Maximum sum possible in subarray
+Problem Description : Given an integer array, find the contiguous subarray (containing at least one element) with the largest sum and return that sum.
+
+for ex.
+arr = {-2, -3, 4, -1, -2, 1, 5, -3}
+
+Maximum sum of the subarray = 7 (from subarray {4, -1, -2, 1, 5})
+
+Note : A subarray must be contiguous and non-empty. If all elements are negative, the largest single element is the maximum sum. Assumes a non-empty array and uses 32-bit int sums.
 */
 
 #include <iostream>
@@ -16,10 +22,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^3)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Generate all subarrays and find sum of each subarray
+Algorithm Used : Brute Force (Three Nested Loops)
+Time Complexity : O(N^3), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Returns INT_MIN if the array is empty; uses 32-bit int sums, which may overflow on very large values.
 */
 int maxSubarraySum1(vector<int> &arr)
 {
@@ -41,10 +47,10 @@ int maxSubarraySum1(vector<int> &arr)
 }
 
 /*
-2. Algorithm Used : Better
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Optimization of 1st algorithm
+Algorithm Used : Better Approach (Two Nested Loops / Running Sum)
+Time Complexity : O(N^2), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Returns INT_MIN if the array is empty; uses 32-bit int sums, which may overflow on very large values.
 */
 int maxSubarraySum2(vector<int> &arr)
 {
@@ -65,10 +71,10 @@ int maxSubarraySum2(vector<int> &arr)
 }
 
 /*
-3. Algorithm Used : Optimal - Kadane's Algorithm
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Choose only positive subarray sum for considering max. sum
+Algorithm Used : Optimal (Kadane's Algorithm)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Also prints the maximum-sum subarray to stdout. Unsafe on an empty array (or if all elements equal INT_MIN) because ansStart and ansEnd remain -1, causing an out-of-bounds read when printing.
 */
 int maxSubarraySum3(vector<int> &arr)
 {

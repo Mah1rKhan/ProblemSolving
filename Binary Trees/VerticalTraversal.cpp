@@ -1,8 +1,25 @@
 /*
-Problem Name : Vertical Traversal of a binary tree
-Problem Description : Given the root of a binary tree , find the vertical order traversal of the tree , from left to right and top
-to bottom
-Note : If the nodes are overlapping , traverse the smaller value node first
+Problem Description : Given the root of a binary tree, return its vertical order traversal
+from leftmost column to rightmost column, and from top to bottom within each column.
+
+for ex.
+Tree :
+      1
+     / \
+    2   3
+   / \ / \
+  4  5 6  7
+
+Vertical Order Traversal :
+4
+2
+1 5 6
+3
+7
+
+Note : Root starts at coordinate (x = 0, y = 0); moving left gives (x - 1, y + 1) and moving right gives (x + 1, y + 1).
+If multiple nodes share the same (x, y) coordinate (e.g., 5 and 6 above), they are ordered by ascending node value.
+Assumes root is non-null (passing nullptr will cause a null pointer dereference).
 */
 #include <iostream>
 #include <map>
@@ -38,16 +55,10 @@ void display(vector<vector<int>> &levels)
 }
 
 /*
-Intuition : 1. Use coordinate system to map tree nodes based on their coordinates , the root node is at 0,0 coordinate
-in left side the x coordinate decreases , in down side y coordinate increases (our assumption)
-
-Use level order traversa; and store multiset of nodes in a map along with their coordinates
-Map assures that nodes are stored in left to right position , as left most coordinates are lowest , map store in lowest to highest order
-We use multiset because multiple nodes with same values can be present
-Also multi set ensures that if nodes are overlapping , they are stored in smaller to larger order
-
-Time Complexity : O(N);
-Aux. Space Req. : O(2N)
+Algorithm Used : Breadth First Search (BFS) with Coordinate Mapping (std::map + std::multiset)
+Time Complexity : O(N log N), where N is the number of nodes (each node performs map and multiset insertions taking O(log N) total)
+Aux. Space Req. : O(N), for the queue, coordinate map, and output vector
+Note : Does not check for root == nullptr; passing an empty tree will dereference a null pointer.
 */
 
 vector<vector<int>> verticalTraversal(TreeNode *root)

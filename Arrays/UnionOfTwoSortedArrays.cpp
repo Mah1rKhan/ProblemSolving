@@ -1,7 +1,13 @@
 /*
-Problem Name : Union of two sorted arrays
-Problem Description : Given two sorted array A and B , find the union of the elements of both arrays
-in the sorted manner only
+Problem Description : Given two sorted arrays, find their union as a sorted array containing all unique elements that appear in either or both arrays.
+
+for ex.
+arr1 = [1, 2, 2, 3, 5]
+arr2 = [0, 2, 4, 5, 6]
+
+Union : [0, 1, 2, 3, 4, 5, 6]
+
+Note : Input arrays are assumed to be sorted in non-decreasing order and may contain duplicates. The output contains unique elements in sorted order. Handles empty arrays.
 */
 #include <iostream>
 #include <set>
@@ -17,14 +23,11 @@ void display(vector<int> &arr)
 }
 
 /*
-Intuition : Mathematically a (A U B) union does not contain duplicates (contains unique elements only)
-which are present in either set A , either set B or in both sets A and B
-Think of using a data structure which can store unique , sorted elements
-
-Time Complexity : ~O(2(N1+N2))
-Aux. Space Req. : O(N1 + N2)
+Algorithm Used : Hash / Balanced BST Set (std::set)
+Time Complexity : O((N1 + N2) * log(N1 + N2)), where N1 = arr1.size() and N2 = arr2.size()
+Aux. Space Req. : O(N1 + N2) (for the set and returned result vector)
+Note : Also works if the input arrays are unsorted, since std::set stores unique elements in sorted order.
 */
-
 vector<int> unionOfTwoSortedArrays1(vector<int> &arr1, vector<int> &arr2)
 {
     set<int> s;
@@ -45,12 +48,11 @@ vector<int> unionOfTwoSortedArrays1(vector<int> &arr1, vector<int> &arr2)
 }
 
 /*
-Intuition : Use
-
-Time Complexity : ~O(2(N1+N2))
-Aux. Space Req. : O(N1 + N2)
+Algorithm Used : Two Pointers
+Time Complexity : O(N1 + N2), where N1 = arr1.size() and N2 = arr2.size()
+Aux. Space Req. : O(N1 + N2) for the returned result vector (O(1) extra space excluding output)
+Note : Requires both input arrays to be sorted in non-decreasing order. Bug in this code: the second branch inside the loop uses `if` instead of `else if` without re-checking `i < n1`, so if `i` reaches `n1` in the first branch, `arr2[j] <= arr1[i]` reads `arr1[n1]` out of bounds.
 */
-
 vector<int> unionOfTwoSortedArrays2(vector<int> &arr1, vector<int> &arr2)
 {
     int n1 = arr1.size();

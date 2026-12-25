@@ -1,6 +1,12 @@
 /*
-Program Name : Sort Colors
-Program Description : Sort array containing 0s, 1s and 2s
+Problem Description : Given an array containing only 0s, 1s, and 2s, sort the array in-place in ascending order.
+
+for ex.
+arr = [1, 2, 1, 0, 2, 0, 1]
+
+output = [0, 0, 1, 1, 1, 2, 2]
+
+Note : Modifies the array in-place. Empty arrays are handled safely with no changes. sortColors2 and sortColors3 assume the input only contains 0, 1, and 2 (any other integer is treated as 2).
 */
 
 #include<iostream>
@@ -17,9 +23,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N log N)
-   Auxiliary Space Requirement : O(N)
+Algorithm Used : Brute Force (Standard Library Sort / std::sort)
+Time Complexity : O(N log N) where N is the size of arr
+Aux. Space Req. : O(log N)
+Note : Modifies arr in-place; works for arbitrary integers, not just 0, 1, and 2.
 */
 
 void sortColors1(vector<int> &arr)
@@ -29,9 +36,10 @@ void sortColors1(vector<int> &arr)
 
 
 /*
-2. Algorithm Used : Better
-   Time Complexity : O(2N)
-   Auxiliary Space Requirement : O(1)
+Algorithm Used : Better (Counting Sort / Frequency Counting)
+Time Complexity : O(N) (two passes over arr) where N is the size of arr
+Aux. Space Req. : O(1)
+Note : Modifies arr in-place. Assumes arr contains only 0, 1, and 2 (any other value is counted as 2).
 */
 void sortColors2(vector<int> &arr)
 {
@@ -68,9 +76,10 @@ void sortColors2(vector<int> &arr)
 }
 
 /*
-3. Algorithm Used : Optimal - Dutch National Flag Algorithm
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
+Algorithm Used : Optimal (Dutch National Flag Algorithm / Three Pointers)
+Time Complexity : O(N) (single pass) where N is the size of arr
+Aux. Space Req. : O(1)
+Note : Modifies arr in-place. Assumes arr contains only 0, 1, and 2 (any other value is treated as 2 and moved to the high partition).
 */
 void sortColors3(vector<int> &arr)
 {

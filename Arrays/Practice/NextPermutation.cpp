@@ -1,3 +1,14 @@
+/*
+Problem Description : Given an integer array, rearrange its elements in-place into the next lexicographically greater permutation. If the array is already in its largest (descending) permutation, rearrange it into the smallest (ascending) permutation.
+
+for ex.
+arr = {1, 4, 3}
+
+output :
+3 1 4
+
+Note : Modifies the array in-place. Duplicate elements are allowed, and the permutation wraps around to sorted ascending order when no greater permutation exists.
+*/
 #include <iostream>
 using namespace std;
 
@@ -80,17 +91,22 @@ vector<int> nextPermutationHelper(vector<int> &arr)
     return allPermutations[0];
 }
 
+/*
+Algorithm Used : Brute Force (Sort Input, Generate All Permutations in Lexicographical Order, and Linear Search)
+Time Complexity : O(N! * N), where N is the size of arr
+Aux. Space Req. : O(N! * N) (to store all N! permutations of size N, plus O(N) recursion/helper space)
+Note : Modifies the array in-place and prints all generated permutations to stdout. If arr contains duplicates and equals the last distinct permutation, the while loop checks allPermutations[i + 1] before i < s, causing out-of-bounds access.
+*/
 void nextPermutation1(vector<int> &arr)
 {
     arr = nextPermutationHelper(arr);
 }
 
 /*
-Steps
-1. Find the break point from the right
-2. Find the smallest element which is bigger than the break point element
-3. Swap both the elements
-4. Reverse from next of break point to end
+Algorithm Used : Optimal (Find Breakpoint, Swap Next Greater Element, and Reverse Suffix)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Modifies the array in-place. Handles empty/single-element arrays, duplicate values, and descending wrap-around safely.
 */
 void nextPermutation2(vector<int> &arr)
 {

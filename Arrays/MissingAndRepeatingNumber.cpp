@@ -1,9 +1,14 @@
 /*
-Program Name : Find missing and repeating number
-Program Description : Given an array of size N.
-The elements of array are numbers from 1 to N in any order
-but one element is missing , and one number is repeating.
-Find missing and repeating number
+Problem Description : Given an array of size N containing integers from 1 to N in any order, where one number in [1, N] is missing and one number appears twice, find both the missing and repeating numbers.
+
+for ex.
+arr = {3, 1, 2, 5, 3}
+
+output :
+Missing Number : 4
+Repeating Number : 3 (returned as {4, 3})
+
+Note : Elements are expected to be in the range [1, N] with exactly one missing number and one duplicate occurring twice. Functions return {missing, repeating} (missing at index 0, repeating at index 1).
 */
 
 #include <iostream>
@@ -19,11 +24,10 @@ void display(vector<int> &arr)
 }
 
 /*
-Intuition : For each number in range [1, N] find the frequency of the number using nested loop
-if frequency = 2 , the number is repeating , if frequency = 0 the number is missing
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(N^2), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Returns -1 for any number not found if the input does not contain a valid missing/repeating pair in [1, N].
 */
 
 vector<int> findMissingAndRepeating1(vector<int> &arr)
@@ -59,13 +63,10 @@ vector<int> findMissingAndRepeating1(vector<int> &arr)
 }
 
 /*
-Intuition : For each number in range [1, N] find the frequency of the number
-if frequency = 2 , the number is repeating , if frequency = 0 the number is missing
-Use hashmap(array as we have fixed length and continuous values) to store the frequency instead of manually counting for each
-number
-2. Algorithm Used : Better
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(N)
+Algorithm Used : Hashing (Frequency Array)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(N)
+Note : Assumes 1 <= arr[i] <= N (indexes freq[arr[i] - 1]) and that exactly one missing and one repeating number exist; otherwise missing or repeating remains uninitialized.
 */
 
 vector<int> findMissingAndRepeating2(vector<int> &arr)
@@ -93,13 +94,10 @@ vector<int> findMissingAndRepeating2(vector<int> &arr)
 }
 
 /*
-   Intuition : Use two equations and hidden relation between them to find two variables
-   (1)  Sum of N natural numbers Sn = N*(N+1)/2
-   (2)  Sum of Squares of N natural numbers Sn2 = (N*(N+1)*(2N+1))/6
-
-3. Algorithm Used : Optimal
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
+Algorithm Used : Math (Sum and Sum of Squares Equations)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Uses 32-bit int for s2 and sn2, risking integer overflow for large N; also divides by (s - sn), causing division by zero if s == sn (e.g., empty array or no discrepancy).
 */
 
 vector<int> findMissingAndRepeating3(vector<int> &arr)
@@ -125,10 +123,10 @@ vector<int> findMissingAndRepeating3(vector<int> &arr)
 }
 
 /*
-Use properties of ^ (xor) and & (and) to compare bits and find the missing and repeating numbers
-4. Algorithm Used : Optimal
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
+Algorithm Used : Bit Manipulation (XOR Partitioning)
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Assumes arr is non-empty and the missing and repeating numbers are distinct; if xr == 0 (e.g., empty array or valid permutation), the while (1) loop runs infinitely.
 */
 
 vector<int> findMissingAndRepeating4(vector<int> &arr)

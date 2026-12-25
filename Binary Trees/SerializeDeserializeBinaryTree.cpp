@@ -1,3 +1,18 @@
+/*
+Problem Description : Design functions to serialize a binary tree into a vector of integers (using level-order traversal with -1 as a marker for null pointers) and deserialize that vector back into the original binary tree.
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+Serialized   : 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1
+Deserialized : reconstructs the identical tree (Inorder : 4 2 5 1 6 3 7)
+
+Note : Uses -1 as a sentinel value to represent nullptr, so tree node values must not be -1. An empty tree serializes to an empty vector and deserializes back to nullptr. deSerialize assumes any non-empty input vector is valid output from serialize.
+*/
 #include <iostream>
 #include <string>
 #include <sstream>
@@ -28,11 +43,10 @@ void display(vector<int> &arr)
 }
 
 /*
-Intuition : Use level order traversal using a queue, if any nodes left or right is nullptr , insert -1 in vector for nullptr
-otherwise insert data in level order form
-
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
+Algorithm Used : Breadth First Search (Level Order Traversal using Queue)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (processes N non-null nodes and N + 1 null placeholders)
+Aux. Space Req. : O(N) for the BFS queue (up to O(W) nodes plus leaves' null children, O(N) worst case), excluding the returned serialized vector of size 2N + 1
+Note : Encodes nullptr children as -1, so node values cannot equal -1. Returns an empty vector if root is nullptr.
 */
 
 vector<int> serialize(TreeNode *root)
@@ -64,12 +78,10 @@ vector<int> serialize(TreeNode *root)
 }
 
 /*
-Intuition : Use same level order traversal to make the tree again , first create a node based on its value from vector, the next two
-elements in the vector are curr nodes left and right values , put the left and right nodes in queue , this way we iteratively
-build tree from top to bottom level wise
-
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
+Algorithm Used : Breadth First Search (Level Order Reconstruction using Queue)
+Time Complexity : O(N), where N is the number of nodes in the reconstructed binary tree (linear scan over the 2N + 1 entries in data)
+Aux. Space Req. : O(W) for the BFS queue, where W is the maximum width of the tree (O(N) worst case), excluding the newly allocated tree nodes
+Note : Returns nullptr if data is empty. Assumes data is a valid level-order encoding produced by serialize (with -1 representing nullptr and data[0] != -1 when non-empty).
 */
 
 TreeNode *deSerialize(vector<int> &data)

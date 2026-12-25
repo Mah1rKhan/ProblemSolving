@@ -1,3 +1,19 @@
+/*
+Problem Description : Given the root of a binary tree, return the values of the nodes visible from the left side when looking at the tree from left to right (the first node at each level from top to bottom).
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+        \
+         8
+
+1 2 4 8
+
+Note : If the tree is empty (root == nullptr), returns an empty list.
+*/
 #include <iostream>
 #include <map>
 using namespace std;
@@ -41,13 +57,10 @@ void leftView(TreeNode *root, int level, vector<int> &ans)
 }
 
 /*
-Intuition : Use recursive traversal from left to right while maintaining level and ans data structure
-Whenever we visit the first node of a new level, the data structure has size == curr Level
-for ex. at 0th level size == 0
-so we push the first node of that level
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
+Algorithm Used : Recursive Depth First Search (Root-Left-Right Preorder Traversal)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees), excluding the output vector of size O(H)
+Note : Returns an empty vector if root is nullptr.
 */
 
 vector<int> getLeftSideView1(TreeNode *root)
@@ -61,12 +74,10 @@ vector<int> getLeftSideView1(TreeNode *root)
 }
 
 /*
-Intuition : Do the level order traversal along with levels from 0 onwards from left to right
-Whenever level == ans.size , we push the node value otherwise ignore
-this works because at every level only once the level == ans.size , which is the first node from left
-
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
+Algorithm Used : Breadth First Search (Level Order Traversal using Queue)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is enqueued and dequeued once)
+Aux. Space Req. : O(W) for the BFS queue, where W is the maximum width of the tree (O(N) in the worst case for a full/complete tree), excluding the output vector of size O(H)
+Note : Returns an empty vector if root is nullptr.
 */
 
 vector<int> getLeftSideView2(TreeNode *root)

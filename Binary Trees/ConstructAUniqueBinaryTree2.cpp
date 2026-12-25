@@ -1,8 +1,18 @@
 /*
-Problem Name : Construct a unique binary tree
-Problem Description : Given inorder traversal and post order traversal , construct a unique binary
-tree which has the same in order , same pre order and same post order traversal
+Problem Description : Given the postorder and inorder traversals of a binary tree, construct and return the unique binary tree that produces those traversals.
 
+for ex.
+Inorder   : 4 2 5 1 6 3 7
+Postorder : 4 5 2 6 7 3 1
+
+Constructed Binary Tree :
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+Note : Assumes all node values in the tree are unique (duplicate values cannot uniquely determine subtree boundaries) and that both traversals represent the same valid binary tree. Returns nullptr if the traversals have different sizes or are empty.
 */
 
 #include <iostream>
@@ -97,17 +107,6 @@ vector<int> postOrder(TreeNode *root)
     return traversal;
 }
 
-/*
-Intuition : Use the concept that post order always end with root for any tree/subtree
-and in order always has root in middle, left sub tree elements in left , right sub tree elements in right
-with the combination of these two information, we can recursively build the tree
-
-Time Complexity : O(2N)
-Aux. Space Req. : O(2N)
-N : for map storing in order elements, N for recursively building each node
-
-*/
-
 TreeNode *buildTree(vector<int> &postOrder, int postStart, int postEnd, vector<int> &inOrder,
                 int inStart, int inEnd, map<int, int> &inMap)
 {
@@ -127,6 +126,12 @@ TreeNode *buildTree(vector<int> &postOrder, int postStart, int postEnd, vector<i
     return root;
 }
 
+/*
+Algorithm Used : Recursive Divide and Conquer using Ordered Map (std::map)
+Time Complexity : O(N log N), where N is the number of nodes (O(N log N) to build std::map and O(log N) per lookup across N recursive node constructions)
+Aux. Space Req. : O(N) (O(N) for inMap storing inorder indices, plus O(H) for the recursion call stack where H is the tree height, up to O(N))
+Note : Returns nullptr if postOrder and inOrder have different sizes or are empty. Assumes both traversals contain the same unique values (duplicate values overwrite earlier indices in inMap).
+*/
 TreeNode *getTree(vector<int> &postOrder, vector<int> &inOrder)
 {
 

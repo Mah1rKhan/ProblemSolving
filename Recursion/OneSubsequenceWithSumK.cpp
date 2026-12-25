@@ -1,7 +1,12 @@
 /*
-Problem Name : One Subsequence with sum K
-Problem Description : Given an array of +ve integers and an integer k, one the subsequence
-whose sum is equal to k
+Problem Description : Given an array of integers and a target sum k, find and return any one subsequence whose elements sum to k.
+
+for ex.
+arr = {1, 2, 3, 4}, k = 5
+
+Subsequence with sum 5 : 1 4
+
+Note : A subsequence keeps relative element order without requiring contiguity. Returns an empty vector if no subsequence sums to k (also note that if k = 0 and no non-empty subsequence sums to 0, the empty subsequence matches and returns an empty vector, which main treats as no subsequence). Works with negative numbers and zeros as well as positive integers.
 */
 #include <iostream>
 using namespace std;
@@ -14,19 +19,6 @@ void display(vector<int> &arr)
     }
     cout << endl;
 }
-
-/*
-Intuition : Use the concept of 1. pick (add element to sum and subseq.) ,
- 2. Not pick (pick, add, remove, subtract) to find the all the subsequences with sum == k
-
- use bool return type , whenever we find the first subseq with sum == k, we return true
-
- and whenever we get true during recursion, we break the recursion by returning true
-
-Time Complexity : O(2^N) in worst case
-as we may have to generate all subsequences
-Aux. Space Req. : O(2^N)
-*/
 
 bool f(int index, vector<int> &arr, int sum, int k, vector<int> &subseq)
 {
@@ -63,6 +55,12 @@ bool f(int index, vector<int> &arr, int sum, int k, vector<int> &subseq)
     return false;
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick with Early Termination)
+Time Complexity : O(2^N) in the worst case, where N is arr.size() (each element has two choices, pick or not pick, and all 2^N combinations are checked if no valid subsequence exists)
+Aux. Space Req. : O(N) for the recursion call stack of depth N and the subseq vector storing at most N elements
+Note : Always explores picking an element before skipping it, stopping as soon as the first subsequence summing to k is found. If k = 0 and no non-empty subsequence sums to 0, it matches the empty subsequence and returns an empty vector.
+*/
 vector<int> subsequenceWithSumK(vector<int> &arr, int k)
 {
     int sum = 0;

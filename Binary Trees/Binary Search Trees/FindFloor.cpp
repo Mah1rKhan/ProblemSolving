@@ -1,9 +1,18 @@
 /*
-Problem Name : Find Floor value in a BST
-Problem Description : Given the root of a BST and an integer value key , find the floor of key value in
-BST , if ceil does not exist , return -1
+Problem Description : Given the root of a Binary Search Tree (BST) and an integer key, find the floor of key in the BST. The floor is the largest node value in the BST that is less than or equal to key. Return -1 if no such value exists.
 
-A floor value of any key is the largest value <= key value
+for ex.
+BST:
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12 18
+key = 13
+
+Floor = 12 (largest value <= 13)
+
+Note : Returns -1 if the tree is empty or if all values in the BST are greater than key. Because -1 is used as the "not found" sentinel, a genuine floor value of -1 cannot be distinguished from a missing floor.
 */
 #include <iostream>
 using namespace std;
@@ -66,14 +75,10 @@ TreeNode *buildTree(vector<int> &data)
 }
 
 /*
-Intuition : Use binary search on BST ,
-1. if node value == key , node value is the floor
-2. If key > node value , curr node value can be possible answer , we store it and move right to find
-maximum value <= key
-3. If key < node value , we repeat above steps 1 and 2 in left sub tree
-
-Time Complexity : O(logN)
+Algorithm Used : Iterative Binary Search on BST
+Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST, where N is the number of nodes)
 Aux. Space Req. : O(1)
+Note : Returns -1 if root == nullptr or if no node has value <= key. Assumes -1 is not relied upon as a valid floor value since -1 indicates "not found".
 */
 int findFloor(TreeNode *root, int key)
 {

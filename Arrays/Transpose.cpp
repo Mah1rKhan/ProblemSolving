@@ -1,3 +1,19 @@
+/*
+Problem Description : Given an N x N square matrix, compute its transpose in-place by swapping rows and columns (matrix[i][j] becomes matrix[j][i]).
+
+for ex.
+matrix :
+1 2 3
+4 5 6
+7 8 9
+
+transpose :
+1 4 7
+2 5 8
+3 6 9
+
+Note : Strictly assumes an N x N square matrix and modifies it in-place (non-square matrices are not supported). If the matrix is empty (N = 0), nothing is modified.
+*/
 #include <iostream>
 using namespace std;
 
@@ -13,6 +29,12 @@ void display(vector<vector<int>> &matrix)
     }
 }
 
+/*
+Algorithm Used : In-Place Upper-Triangle Swap
+Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Aux. Space Req. : O(1)
+Note : Modifies matrix in-place and strictly assumes an N x N square matrix.
+*/
 void transpose(vector<vector<int>> &matrix)
 {
     int n = matrix.size();

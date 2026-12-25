@@ -1,3 +1,21 @@
+/*
+Problem Description : Given an integer array, generate and return all possible subsequences (including the empty subsequence).
+
+for ex.
+arr = [1, 2, 3]
+
+Subsequences :
+1 2 3
+1 2
+1 3
+1
+2 3
+2
+3
+(empty subsequence)
+
+Note : Uses pick-before-not-pick recursion, so subsequences are generated in pick-first order with the empty subsequence last (printed as a blank line by display). Treats elements by index without deduplicating, so duplicate values in arr produce duplicate subsequences. For an empty array (n = 0), returns a list containing one empty subsequence; in main, negative n throws NegativeArraySizeException.
+*/
 import java.util.*;
 
 public class PrintAllSubsequences {
@@ -28,6 +46,12 @@ public class PrintAllSubsequences {
         generate(arr, ind + 1, subsequences, currentSubsequence);
     }
 
+    /*
+    Algorithm Used : Recursion and Backtracking (Pick / Not-Pick)
+    Time Complexity : O(N * 2^N), where N is arr.length (explores 2^N subsequences, each taking up to O(N) time to copy into subsequences)
+    Aux. Space Req. : O(N) for the recursion call stack and currentSubsequence vector (plus O(N * 2^N) for the returned subsequences list storing all 2^N subsequences)
+    Note : Assumes arr is non-null. Does not deduplicate when arr contains repeated values.
+    */
     public static Vector<Vector<Integer>> generateSubsequences(int arr[]) {
         Vector<Vector<Integer>> subsequences = new Vector<>();
         Vector<Integer> currentSubsequence = new Vector<>();

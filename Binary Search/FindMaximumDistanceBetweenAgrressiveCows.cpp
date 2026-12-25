@@ -1,12 +1,13 @@
-
 /*
+Problem Description : Given an array of stall positions along a line and an integer representing the number of cows, place all cows in stalls such that the minimum distance between any two cows is as large as possible. Return this largest minimum distance.
 
-Program Name : Aggresive cows
-Program Description : Given an array which represents the position of different stalls
-Integer cows : This represents the number of aggressive cows
-Our goal is to find the maximum of minimum distance between any two cows
-i.e. Place the cows such that the closest two cows are still far apart as possible
+for ex.
+stalls = [0, 3, 4, 10, 9, 7], cows = 4
 
+Largest minimum distance : 3
+(Placing cows at stalls 0, 3, 7, 10 gives gaps of 3, 4, 3, so the minimum distance is 3)
+
+Note : Input stall positions may be unsorted. Assumes at least 2 stalls and 2 <= cows <= number of stalls. Both algorithms sort the input array in-place.
 */
 
 #include <iostream>
@@ -45,18 +46,11 @@ bool isPossible(vector<int> &arr, int distance, int cows)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(O(NlogN) + [max(arr)-min(arr)]*N), N = arr.size() or No. of stalls
-   Auxiliary Space Requirement : O(1)
-   Intuition : The maximum distance between any two stalls is max(arr)-min(arr)
-   and the minimum distance between any two stalls is 1
-   Try every possible distance in this range minimzing the distance between stalls/cows
-   Whenever we reach at a distance where the distance further cannot be increased we find the answer
-
-
+Algorithm Used : Sorting + Brute Force (Linear Search on Answer)
+Time Complexity : O(N log N + N * D), where N = arr.size() and D = max(arr) - min(arr)
+Aux. Space Req. : O(log N) (for std::sort recursion stack)
+Note : Sorts the input array arr in-place. Fails on an empty array. Assumes 2 <= cows <= N (returns 0 if cows > N or if no distance >= 1 is feasible).
 */
-
 int minDistance1(vector<int> &arr, int cows)
 {
     sort(arr.begin(), arr.end());
@@ -79,16 +73,11 @@ int minDistance1(vector<int> &arr, int cows)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(NlogN + O(log(max(arr)-min(arr)) * N))
-   Auxiliary Space Requirement : O(1)
-   Intuition :  It is similar to above but we use binary search to check possibility condition
-   If some distance is possibly , we try for farther distance
-   If some distance is not possible , we try closer distance
-
+Algorithm Used : Sorting + Binary Search on Answer
+Time Complexity : O(N log N + N * log D), where N = arr.size() and D = max(arr) - min(arr) (O(N log N) when D = 0)
+Aux. Space Req. : O(log N) (for std::sort recursion stack)
+Note : Sorts the input array arr in-place. Fails on an empty array. Assumes 2 <= cows <= N (returns 0 if cows > N or if no distance >= 1 is feasible).
 */
-
 int minDistance2(vector<int> &arr, int cows)
 {
     int n = arr.size();

@@ -1,7 +1,23 @@
 /*
-Problem Name : Delete a node in BST
-Problem Description : Given the root of a BST and an integer value key , delete the node within BST
-with value = key such that the resultant tree is also a BST
+Problem Description : Given the root of a Binary Search Tree (BST) and an integer value, delete the node with that value from the BST (if it exists) and return the root of the resulting valid BST.
+
+for ex.
+BST:
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12 18
+value = 5
+
+Resulting BST (e.g., via deleteNode2):
+        10
+       /  \
+      8    15
+     /    /  \
+    2    12  18
+
+Note : Modifies the tree in-place. Multiple valid BST structures are possible after deletion (deleteNode1 promotes the left child; deleteNode2 promotes the right child). Both implementations assume a non-empty BST (root != nullptr) and distinct node values; if value is not found, the tree remains unchanged.
 */
 #include <iostream>
 using namespace std;
@@ -126,13 +142,10 @@ TreeNode *helper(TreeNode *root)
 }
 
 /*
-Intuition : Use binary search to find the parent node of the target node , attach left side of target node to parent node
-attach right side of target node to right most node of left sub tree
-In this way the target node can be deleted while still maintaining the property of the BST
-
-Time Complexity : O(logN)
+Algorithm Used : Iterative BST Search with Left-Subtree Promotion
+Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST, where N is the number of nodes)
 Aux. Space Req. : O(1)
-
+Note : Modifies the BST in-place by attaching the deleted node's right subtree to the rightmost node of its left subtree. Does not check if root == nullptr (empty tree causes a null pointer dereference). In helper, deleting a node with a null left or right child does not call delete on the removed node.
 */
 TreeNode *deleteNode1(TreeNode *root, int value)
 {
@@ -207,11 +220,10 @@ TreeNode *helper2(TreeNode *root)
 }
 
 /*
-This is same algorithm , in this we do slight opposite of previous algorithm
-In this we attach right side to parent node and left sub tree to left most part of the right sub tree
-
-Time Complexity : O(logN)
+Algorithm Used : Iterative BST Search with Right-Subtree Promotion
+Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST, where N is the number of nodes)
 Aux. Space Req. : O(1)
+Note : Modifies the BST in-place by attaching the deleted node's left subtree to the leftmost node of its right subtree (and frees the deleted node in all cases). Does not check if root == nullptr (empty tree causes a null pointer dereference).
 */
 TreeNode *deleteNode2(TreeNode *root, int value)
 {

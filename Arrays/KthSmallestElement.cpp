@@ -1,3 +1,13 @@
+/*
+Problem Description : Given an array of integers and an integer k (1-indexed), find the k-th smallest distinct element in the array.
+
+for ex.
+arr = [7, 2, 1, 4, 2, 4], k = 3
+
+3rd smallest distinct element : 4
+
+Note : Uses 1-based indexing for k and ignores duplicate values when counting distinct elements. Sorts the input array in-place and prints the sorted array and its size. Assumes a non-empty array (N >= 1) and 1 <= k <= number of distinct elements; if k <= 0 or k exceeds the distinct count, the largest element is returned.
+*/
 #include <iostream>
 using namespace std;
 
@@ -10,6 +20,12 @@ void display(vector<int> &arr)
     cout << endl;
 }
 
+/*
+Algorithm Used : Sorting and Linear Scan
+Time Complexity : O(N log N), where N is the size of the array
+Aux. Space Req. : O(log N) for std::sort recursion stack
+Note : Modifies the input array in-place by sorting it (and prints the sorted array and N to stdout). Accesses arr[n - 1] unconditionally, so it fails with out-of-bounds access on an empty array; returns the maximum element if k <= 0 or k exceeds the number of distinct elements.
+*/
 int KthSmallestElement(vector<int> &arr, int k)
 {
     sort(arr.begin(),arr.end());

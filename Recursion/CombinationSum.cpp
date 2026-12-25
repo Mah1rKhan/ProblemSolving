@@ -1,3 +1,15 @@
+/*
+Problem Description : Given an array of positive integers and a target sum, find all combinations of elements from the array whose sum equals the target. Each element from the array may be chosen an unlimited number of times.
+
+for ex.
+arr = [2, 3, 6, 7], target = 7
+
+Combinations having sum = 7
+2 2 3
+7
+
+Note : Elements can be reused multiple times. Assumes positive integers (> 0); non-positive values (<= 0) can cause infinite recursion when arr[index] <= target. Does not deduplicate elements in arr, so duplicate input values (like in main) produce duplicate combinations. If target == 0, returns [[]]; if target < 0 or no valid combination exists, returns an empty list.
+*/
 #include <iostream>
 using namespace std;
 
@@ -44,6 +56,12 @@ void f(vector<int> &arr, int index, int target, vector<int> &currCombination, ve
     f(arr, index + 1, target, currCombination, ans);
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick)
+Time Complexity : O(2^(N + T/M) * K) in the worst case for positive integers, where N = arr.size(), T = target, M = min(arr), and K is the average combination length (for copying currCombination into ans)
+Aux. Space Req. : O(N + T/M) for the recursion stack and currCombination (plus O(X * K) for the returned ans, where X is the number of valid combinations)
+Note : Assumes all elements in arr are positive (> 0); an element <= 0 with arr[index] <= target triggers infinite recursion. Does not skip duplicate elements in arr, so duplicate entries produce duplicate combinations.
+*/
 vector<vector<int>> combinationSum(vector<int> &arr, int target)
 {
     vector<vector<int>> ans;

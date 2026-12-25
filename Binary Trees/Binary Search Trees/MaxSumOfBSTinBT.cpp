@@ -1,10 +1,19 @@
 /*
-Problem Name : Maximum Sum of a BST in a Binary Tree
-Problem Description : Given the root of a binary tree , find the maximum sum of a Binary Search tree
-present in the binary tree
+Problem Description : Given the root of a binary tree, find and return the maximum sum of node values among all subtrees that form a valid Binary Search Tree (BST).
 
-Note : A tree with single node is a binary search tree
-A tree with no node is also considered a binary search tree , with sum = 0
+for ex.
+Binary Tree :
+        1
+       / \
+      4   3
+     / \ / \
+    2  4 2  5
+           / \
+          4   6
+
+Maximum Sum BST : 20 (subtree rooted at 3 with nodes 3, 2, 5, 4, 6)
+
+Note : A single-node tree is a valid BST, and an empty subtree is treated as a valid BST with sum 0 (so if all valid BST subtrees have negative sums, the result is 0). BST validation uses strict inequality (left < node < right), so subtrees containing duplicate values are invalid.
 */
 
 #include <iostream>
@@ -113,11 +122,10 @@ void maxSum(TreeNode *root, int &ans)
 }
 
 /*
-Intuition : This is extreme brute force solution, check for BST validity of each subtree, if the subtree
-is a valid BST , we find the sum of all nodes in that BST and update MaxSum
-
-Time Complexity : O(N^2)
-Aux. Space Req. : O(height)
+Algorithm Used : Brute Force (Check BST Validity and Sum for Every Subtree via DFS)
+Time Complexity : O(N^2) in the worst case, where N is the number of nodes in the binary tree (validates and sums subtrees rooted at every node)
+Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed), for the recursion call stack
+Note : Returns 0 for an empty tree or when all valid BST subtrees have non-positive sums. Because `validateBST` passes `INT_MIN` and `INT_MAX` as exclusive bounds to `checkValidity`, nodes with values equal to `INT_MIN` or `INT_MAX` fail validation.
 */
 int getMaxSum1(TreeNode *root)
 {

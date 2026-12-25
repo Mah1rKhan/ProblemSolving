@@ -1,13 +1,30 @@
 /*
-Problem Name : Check Balanced Tree
-Problem Description : Given root of a binary tree , return true if the tree is a balanced
-binary tree
+Problem Description : Given the root of a binary tree, determine whether it is height-balanced. A binary tree is height-balanced if, for every node in the tree, the absolute difference between the heights of its left and right subtrees is at most 1.
 
-A height-balanced binary tree is a binary tree in which the depth of the two subtrees of
-every node never differs by more than one.
+for ex.
+Binary Tree 1 :
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
 
-In other words for ALL NODES if abs(left height - right height) <= 1, the tree is
-considered as a balanced binary tree
+Output : true (Tree is a balanced binary tree)
+
+Binary Tree 2 :
+        1
+       / \
+      2   3
+         / \
+        6   7
+             \
+              8
+               \
+                9
+
+Output : false (at node 3, left height = 1 and right height = 3, difference = 2 > 1)
+
+Note : An empty tree (`nullptr`) or a single-node tree is considered height-balanced (returns true).
 */
 #include <iostream>
 using namespace std;
@@ -40,16 +57,11 @@ int getMaxHeight(TreeNode *root)
 }
 
 /*
-Intuition : Use max height function to get height of tree at each node, if it does not satisfy
-the balanced tree condition at any poin, return false , otherwise check for left half and then right half
-
-Time Complexity : O(N^2)
-N for getting height at each node , N for checking left and right halves at each node
-
-Aux. Space Req. : O(height)
-
+Algorithm Used : Top-Down DFS (Brute Force Height Check at Each Node)
+Time Complexity : O(N^2) worst-case upper bound (O(N log N) for balanced trees; tightly O(N * sqrt(N)) because recursion halts on unbalanced branches), where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed), for the recursion call stack
+Note : Returns true if `root` is nullptr.
 */
-
 bool isBalanced1(TreeNode *root)
 {
     if (root == nullptr)
@@ -90,12 +102,10 @@ int modifiedGetMaxHeight(TreeNode *root)
 }
 
 /*
-Intuition : This is an improved algorithm of prevous soln, instead of recursively checking for balanced
-tree condition for each half by getting height of each half
-we modify the height function to itself check for the balanced binary tree condition
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
+Algorithm Used : Bottom-Up DFS (Modified Height Check — Intended Single-Pass)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (`getMaxHeight` visits each node once)
+Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed), for the recursion call stack
+Note : Returns true if `root` is nullptr. Bug in this code: `modifiedGetMaxHeight` calls `getMaxHeight` instead of calling `modifiedGetMaxHeight` recursively, so balance is only checked at the root and deeper imbalanced subtrees never return -1 (returning true erroneously when root's left and right heights differ by at most 1).
 */
 bool isBalanced2(TreeNode *root)
 {

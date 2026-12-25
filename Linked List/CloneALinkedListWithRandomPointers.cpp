@@ -1,7 +1,12 @@
 /*
-Problem Name : Clone a Linked List with random pointers
-Problem Description : Given a linked list with two pointers 1) Next pointer 2) Random pointer
-Make a deep copy of the the original Linked list
+Problem Description : Given the head of a singly linked list where each node has both a next pointer and a random pointer (pointing to any node in the list or nullptr), create and return a deep copy of the list.
+
+for ex.
+7 (random -> NULL) -> 13 (random -> 7) -> 11 (random -> 1) -> 10 (random -> 11) -> 1 (random -> 7) -> NULL
+
+A newly allocated list with identical node values and equivalent next and random pointer structure (none of the copied nodes point to nodes in the original list).
+
+Note : If head is nullptr, returns nullptr. Random pointers may be nullptr or point to any node in the list (including earlier nodes, later nodes, or the node itself). The original list must remain intact with its original next and random pointers restored.
 */
 
 #include <iostream>
@@ -45,15 +50,10 @@ void display(ListNode *head)
 }
 
 /*
-Intuition : Fistly make new node for each node in the given linked list
-store in a map with key = original node , value = new node
-In second traversal make connections for next and random pointers using data stored in the map
-
-Algorithm Used : Brute force
-Time Complexity : O(2N)
-N : for making new nodes, N for making connections
-Aux. Space Req. : O(2N)
-N : for storing data in map, N : for returning the answer
+Algorithm Used : Hash Map (Original-to-Copy Node Mapping)
+Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the number of nodes in the linked list
+Aux. Space Req. : O(N) for the hash map (plus O(N) for the newly allocated deep-copied linked list)
+Note : Does not modify the original list. Handles nullptr head and nullptr next/random pointers because unordered_map::operator[] default-initializes missing pointer values to nullptr.
 */
 
 ListNode *makeDeepCopy1(ListNode *head)
@@ -135,17 +135,10 @@ ListNode *getDeepCopyList(ListNode *head)
 }
 
 /*
-Intuition : Follow these steps
-1. Create deep copy nodes in between the existing nodes to preserve the relative positions
-2. Connect deep copy nodes to their respective random pointers based on original random pointers
-3. Remove the connections with original nodes to make two separate entities
-
-Algorithm Used : Optimal
-Time Complexity : O(3N)
-N : for each step
-
-Aux. Space Req. : O(N)
-N : for returning the answer
+Algorithm Used : Interweaving Copied Nodes (In-Place List Weaving without Extra Map)
+Time Complexity : O(N), where N is the number of nodes in the linked list (three linear passes)
+Aux. Space Req. : O(1) extra working space (plus O(N) for the newly allocated deep-copied linked list)
+Note : Temporarily modifies next pointers in the original list while weaving copied nodes, then restores the original list before returning. Leaks the temporary dummy node created in getDeepCopyList.
 */
 ListNode *makeDeepCopy2(ListNode *head)
 {

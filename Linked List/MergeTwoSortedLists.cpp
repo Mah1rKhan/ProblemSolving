@@ -1,15 +1,14 @@
 /*
-Problem Name : Merge two sorted Linked Lists
-Problem Description : Given heads of two different sorted Linked Lists
-Merge both the sorted LLs in sorted manner, return the merged List
+Problem Description : Given the heads of two sorted singly linked lists, merge both lists into a single sorted linked list and return the head of the merged list.
 
-Ex. List1   : 0->2->4->5->6->7->9->NULL
-    List2   : 1->3->5->8->NULL
-Merged List : 0->1->2->3->4->5->5->6->7->8->9->NULL
+for ex.
+List1 = 0 -> 2 -> 4 -> 5 -> 6 -> 7 -> 9 -> NULL
+List2 = 1 -> 3 -> 5 -> 8 -> NULL
 
-Follow up : Try to do in O(1) space
+Merged List = 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 5 -> 6 -> 7 -> 8 -> 9 -> NULL
+
+Note : Assumes both input lists are sorted in non-decreasing order. Handles empty lists (nullptr) and duplicate values, and merges nodes in-place by relinking existing pointers.
 */
-
 #include <iostream>
 using namespace std;
 
@@ -61,17 +60,11 @@ ListNode *arrayToLL(vector<int> &arr)
 }
 
 /*
-Intuition : Instead of forming a new LL , just change the links/pointers of existing LL so that we merge the both LL
-without using any extra space
-Used dummy node to simplify determining the start node
-
-Algorithm Used : Optimal
-Time Complexity : O(N)
-N = N1 + N2
-N1 = No. of nodes in List1 , N2 = No. of nodes in List2
-Aux. Space Req. : O(1)
+Algorithm Used : Two Pointers (In-Place Merge with Dummy Node)
+Time Complexity : O(N1 + N2), where N1 and N2 are the number of nodes in the first and second linked lists
+Aux. Space Req. : O(1) (relinks existing nodes in-place; allocates one unfreed dummy node on the heap)
+Note : Requires both input lists to be sorted in non-decreasing order. Returns the other list (or nullptr if both are empty) when either head is nullptr, and breaks ties in favor of the first list.
 */
-
 ListNode *mergeTwoSortedLL(ListNode *head1, ListNode *head2)
 {
     if (head1 == nullptr)

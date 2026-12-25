@@ -1,7 +1,22 @@
 /*
-Problem Name : Zig zag traversal of a Binary Tree
-Problem Description : Given root of a binary tree , find out the zigZag traversal of the binary tree
-start from left to right
+Problem Description : Given the root of a binary tree, return its level-by-level zigzag (spiral) traversal,
+alternating direction at each level starting from left to right at the root level.
+
+for ex.
+Tree :
+      1
+     / \
+    2   3
+   / \ / \
+  4  5 6  7
+
+ZigZag Traversal :
+1
+3 2
+4 5 6 7
+
+Note : Level 0 is traversed left-to-right, level 1 right-to-left, level 2 left-to-right, and so on.
+If the tree is empty (root == nullptr), an empty 2D vector is returned.
 */
 #include <iostream>
 using namespace std;
@@ -35,13 +50,9 @@ void display(vector<vector<int>> &levels)
 }
 
 /*
-Intuition : Use a queue to store nodes of a particular level from left to right, pop from front to get
-level order
-Use flag to reverse the even levels to get zigZag traversal
-reverse current level for every even levels
-
-Time Complexity : O(N)
-Aux. Space Req : O(no. of leaf nodes)
+Algorithm Used : Breadth First Search (BFS) / Level Order Traversal with Level Reversal
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once and alternate levels are reversed)
+Aux. Space Req. : O(N), for the BFS queue (up to O(W) at the widest level, where W <= N) and the output 2D vector
 */
 vector<vector<int>> zigZagTraversal1(TreeNode *root)
 {
@@ -86,13 +97,9 @@ vector<vector<int>> zigZagTraversal1(TreeNode *root)
 }
 
 /*
-Intuition : This is improved version of previous function which avoids reverse function to improve
-Time Comlexity
-Use index variable to smartly insert in left to right order or right to left order to avoid reversing on
-every even level
-
-Time Complexity : O(N)
-Aux. Space Req : O(no. of leaf nodes)
+Algorithm Used : Breadth First Search (BFS) / Level Order Traversal with Direct Index Placement
+Time Complexity : O(N), where N is the number of nodes in the binary tree (avoids reversing alternate levels by computing target indices directly)
+Aux. Space Req. : O(N), for the BFS queue (up to O(W) at the widest level, where W <= N) and the output 2D vector
 */
 
 vector<vector<int>> zigZagTraversal2(TreeNode *root)

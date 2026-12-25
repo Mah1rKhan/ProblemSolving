@@ -1,11 +1,16 @@
 /*
-Problem Name : Count total no. of nodes in a complete binary tree
-Problem Description : Given the hea of a complete binary tree , find out the total no. of nodes in the
-complete binary tree
+Problem Description : Given the root of a complete binary tree, count and return the total number of nodes in the tree.
 
-A complete binary tree is a binary tree in which every level, except possibly the last, is completely
-filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2^h
-nodes at the last level h.[20] A perfect tree is therefore always complete
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+7
+
+Note : A complete binary tree has every level completely filled except possibly the last, and all nodes in the last level are as far left as possible. Returns 0 if the tree is empty (root == nullptr).
 */
 
 #include <iostream>
@@ -27,11 +32,10 @@ public:
 };
 
 /*
-Intuition : Traverse recursively in any order (pre, in , post)
-Return +1 for every node traversed to get total no. of nodes
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
+Algorithm Used : Recursive Depth First Search (Preorder Traversal)
+Time Complexity : O(N), where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for a complete binary tree, O(N) worst case for an arbitrary skewed tree)
+Note : Works on any binary tree (does not require completeness); returns 0 if root is nullptr.
 */
 int countNodes1(TreeNode *root)
 {
@@ -65,19 +69,10 @@ int rightHeight(TreeNode *node)
 }
 
 /*
-Intuition : Traverse recursively to count nodes but dont count all nodes , the number of nodes in a
-fully complete binary tree = 2^height - 1
-We take advantage of the definition of complete binary tree
-which is all nodes are present in a level or all nodes are left concentrated in last level
-which gives us idea that at some point full complete binary tree is going to be present somewhere in left
-half of the tree from there we backtrack
-
-Time Complexity : O((logN)^2)
-
-logN for left/right height
-logN for traversal , logN for worst case (full binary tree present) as return (1<<lh)-1 log N times
-
-Aux. Space Req. : O(logN)
+Algorithm Used : Optimal Divide and Conquer using Subtree Heights
+Time Complexity : O((log N)^2), where N is the number of nodes in the complete binary tree (at most O(log N) recursive steps down one branch, each computing left and right heights in O(log N) time)
+Aux. Space Req. : O(log N) for the recursion call stack (the height of a complete binary tree with N nodes)
+Note : Requires the input tree to be a valid complete binary tree (gives incorrect results on arbitrary incomplete trees). Uses (1 << lh) - 1, which assumes lh < 31 for 32-bit signed int; returns 0 if root is nullptr.
 */
 
 int countNodes2(TreeNode *root)

@@ -1,3 +1,19 @@
+/*
+Problem Description : Given an M x N integer matrix, if an element in the matrix is 0, set its entire row and column to 0.
+
+for ex.
+matrix :
+1 1 1
+1 0 1
+1 1 1
+
+Output :
+1 0 1
+0 0 0
+1 0 1
+
+Note : Modifies the matrix in-place. All three functions assume a non-empty matrix (M >= 1, N >= 1). Note that setMatrixZeroes1 uses -1 as a temporary marker, so it assumes -1 does not appear in the original matrix.
+*/
 #include <iostream>
 using namespace std;
 
@@ -39,8 +55,12 @@ void markCol(vector<vector<int>> &matrix, int colNo)
     }
 }
 
-// Time Complexity :~ O(N^3)
-// Aux. Space Req. : O(1)
+/*
+Algorithm Used : Brute Force (Sentinel Marking with Row/Column Scans)
+Time Complexity : O((M * N) * (M + N)), where M is the number of rows and N is the number of columns (O(N^3) for an N x N matrix)
+Aux. Space Req. : O(1)
+Note : Modifies the input matrix in-place. Uses -1 as a sentinel marker, so any pre-existing -1 in the matrix is also turned into 0. Assumes a non-empty matrix (M >= 1, N >= 1).
+*/
 void setMatrixZeroes1(vector<vector<int>> &matrix)
 {
     int m = matrix.size(), n = matrix[0].size();
@@ -74,6 +94,12 @@ void setMatrixZeroes1(vector<vector<int>> &matrix)
     }
 }
 
+/*
+Algorithm Used : Auxiliary Row and Column Marker Arrays (Better Approach)
+Time Complexity : O(M * N), where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(M + N) for the markedRows and markedCols boolean arrays
+Note : Modifies the input matrix in-place. Works for all integer values including negative numbers. Assumes a non-empty matrix (M >= 1, N >= 1).
+*/
 void setMatrixZeroes2(vector<vector<int>> &matrix)
 {
     int m = matrix.size(), n = matrix[0].size();
@@ -103,6 +129,12 @@ void setMatrixZeroes2(vector<vector<int>> &matrix)
     }
 }
 
+/*
+Algorithm Used : In-Place First-Row and First-Column Markers (Optimal Approach)
+Time Complexity : O(M * N), where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1)
+Note : Modifies the input matrix in-place using the first row/column and two boolean flags. Works for all integer values including negative numbers. Assumes a non-empty matrix (M >= 1, N >= 1).
+*/
 void setMatrixZeroes3(vector<vector<int>> &matrix)
 {
     int m = matrix.size(), n = matrix[0].size();

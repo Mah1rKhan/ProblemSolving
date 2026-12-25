@@ -1,10 +1,17 @@
 /*
+Problem Description : Given a sorted M x N matrix and an integer target, determine whether target exists in the matrix (return true if found, otherwise false).
 
-Program Name : Binary Search in sorted matrix
-Program Description : Given a sorted matrix (rows and cols both are sorted) and an element target
-Find out wheter the target is present in the matrix or not
+for ex.
+matrix =
+1  2  3  4  5
+6  7  8  8  9
+10 10 10 11 12
+13 13 14 15 15
+target = 5
 
+5 Found (returns true)
 
+Note : Assumes a non-empty matrix (M >= 1, N >= 1); duplicate values may be present. search1 works on any matrix, search2 requires each row to be sorted in non-decreasing order, and search3 requires the matrix to be globally sorted in row-major non-decreasing order (first element of each row >= last element of the previous row).
 */
 
 #include <iostream>
@@ -24,12 +31,10 @@ void display(vector<vector<int>> &matrix)
 }
 
 /*
-
-1. Algorithm Used : Brute force
-   Time Complexity : O(M * N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Traverse through whole matrix and look for target
-
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(M * N), where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1)
+Note : Fails on an empty matrix (M == 0) because matrix[0] is accessed unconditionally.
 */
 
 bool search1(vector<vector<int>> &matrix, int target)
@@ -76,12 +81,10 @@ bool binarySearch(vector<int> &arr, int target)
 }
 
 /*
-
-2. Algorithm Used : Better
-   Time Complexity : O(M * log[N])
-   Auxiliary Space Requirement : O(1)
-   Intuition : Traverse through all rows and perform binary search on each row
-
+Algorithm Used : Row-wise Binary Search
+Time Complexity : O(M * log N), where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1)
+Note : Requires each row to be sorted in non-decreasing order. Fails on an empty matrix (M == 0).
 */
 
 bool search2(vector<vector<int>> &matrix, int target)
@@ -102,15 +105,10 @@ bool search2(vector<vector<int>> &matrix, int target)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(log[M] * log[N]) = O(log[M*N])
-   Auxiliary Space Requirement : O(1)
-   Intuition : Perform binary search for all rows , if hypotheticall target exists in that row ,
-   find out yes or not using binary search.
-   If the target is greater than last element of the row , it should exist in next rows
-   Else it should exist in previous rows
-
+Algorithm Used : Binary Search (Row Range + Column Binary Search)
+Time Complexity : O(log M + log N) = O(log(M * N)), where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1)
+Note : Requires the matrix to be globally sorted in row-major non-decreasing order (first element of each row >= last element of the previous row). Fails if M == 0 or N == 0.
 */
 
 bool search3(vector<vector<int>> &matrix, int target)

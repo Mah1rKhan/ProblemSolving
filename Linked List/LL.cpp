@@ -1,3 +1,18 @@
+/*
+Problem Description : Implement core singly linked list operations including counting nodes, finding the middle node,
+inserting at the beginning, end, a 1-based position, or before a target value, and deleting from the
+beginning, end, a 1-based position, or all nodes matching a target value.
+
+for ex.
+List : 12 -> 5 -> 7 -> 3 -> 2 -> 11
+countNodes(head)                -> 6
+middleNode(head)                -> node with data 3
+insertBeforeValue(head, 2, 100) -> 12 -> 5 -> 7 -> 3 -> 100 -> 2 -> 11
+
+Note : Positional operations use 1-based indexing (pos = 1 is head). middleNode returns the second middle node for
+even-length lists. deleteValue deletes all occurrences of val, while insertBeforeValue inserts only before the first occurrence.
+In insertAtPos, passing pos <= 0, pos >= 2 on an empty list, or pos == N + 2 causes undefined behavior / null dereference.
+*/
 #include <iostream>
 using namespace std;
 
@@ -31,6 +46,12 @@ void display(ListNode *head)
     cout << endl;
 }
 
+/*
+Algorithm Used : Linear Traversal
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(1)
+Note : Returns 0 if head == nullptr. Assumes the list is acyclic.
+*/
 int countNodes(ListNode *head)
 {
     ListNode *c = head;
@@ -62,6 +83,12 @@ ListNode *arrToLinkedList(vector<int> &arr)
     return head;
 }
 
+/*
+Algorithm Used : Two Pointers (Slow and Fast Pointers)
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(1)
+Note : For even-length lists, returns the second middle node. Returns nullptr if head == nullptr.
+*/
 ListNode *middleNode(ListNode *head)
 {
     ListNode *slow = head;
@@ -75,6 +102,12 @@ ListNode *middleNode(ListNode *head)
     return slow;
 }
 
+/*
+Algorithm Used : Singly Linked List Head Insertion
+Time Complexity : O(1)
+Aux. Space Req. : O(1) (allocates one ListNode)
+Note : Handles empty lists (head == nullptr) and returns the new head pointer.
+*/
 ListNode *insertAtBegin(ListNode *head, int val)
 {
     ListNode *temp = new ListNode(val);
@@ -82,6 +115,12 @@ ListNode *insertAtBegin(ListNode *head, int val)
     return temp;
 }
 
+/*
+Algorithm Used : Singly Linked List Tail Insertion (Linear Traversal)
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(1) (allocates one ListNode)
+Note : If head == nullptr, creates and returns a new single-node list.
+*/
 ListNode *insertAtEnd(ListNode *head, int val)
 {
     ListNode *temp = new ListNode(val);
@@ -97,6 +136,12 @@ ListNode *insertAtEnd(ListNode *head, int val)
     return head;
 }
 
+/*
+Algorithm Used : Linear Traversal (1-Based Positional Insertion)
+Time Complexity : O(min(pos, N)), where N is the number of nodes in the linked list (O(N) worst case)
+Aux. Space Req. : O(1) (allocates one ListNode on valid insertion)
+Note : Uses 1-based indexing (pos = 1 inserts at head; pos = N + 1 inserts at tail). Crashes (null dereference) if head == nullptr with pos >= 2, if pos <= 0 on an empty list, or if pos == N + 2; if pos <= 0 on a non-empty list, inserts at position 2.
+*/
 ListNode *insertAtPos(ListNode *head, int pos, int val)
 {
     if (pos == 1)
@@ -120,6 +165,12 @@ ListNode *insertAtPos(ListNode *head, int pos, int val)
     return head;
 }
 
+/*
+Algorithm Used : Singly Linked List Head Deletion
+Time Complexity : O(1)
+Aux. Space Req. : O(1)
+Note : Returns nullptr safely if head == nullptr.
+*/
 ListNode *deleteAtBegin(ListNode *head)
 {
     if (head == nullptr)
@@ -133,6 +184,12 @@ ListNode *deleteAtBegin(ListNode *head)
     return head;
 }
 
+/*
+Algorithm Used : Singly Linked List Tail Deletion (Linear Traversal)
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(1)
+Note : Safely handles empty and single-node lists, returning nullptr.
+*/
 ListNode *deleteAtEnd(ListNode *head)
 {
     if (head == nullptr)
@@ -158,6 +215,12 @@ ListNode *deleteAtEnd(ListNode *head)
     return head;
 }
 
+/*
+Algorithm Used : Linear Traversal (1-Based Positional Deletion)
+Time Complexity : O(min(pos, N)), where N is the number of nodes in the linked list (O(N) worst case)
+Aux. Space Req. : O(1)
+Note : Uses 1-based indexing (pos >= 1). Returns head unchanged if head == nullptr or pos > N; if pos <= 0 and N >= 2, deletes the second node.
+*/
 ListNode *deleteAtPos(ListNode *head, int pos)
 {
     if (head == nullptr)
@@ -191,6 +254,12 @@ ListNode *deleteAtPos(ListNode *head, int pos)
     return head;
 }
 
+/*
+Algorithm Used : Linear Traversal (Single Pass)
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(1)
+Note : Removes all occurrences of val (including consecutive matches at head or later). Safely handles empty lists.
+*/
 ListNode *deleteValue(ListNode *head, int val)
 {
     while (head != nullptr && head->data == val)
@@ -224,6 +293,12 @@ ListNode *deleteValue(ListNode *head, int val)
     return head;
 }
 
+/*
+Algorithm Used : Linear Traversal
+Time Complexity : O(N) in the worst case, where N is the number of nodes in the linked list
+Aux. Space Req. : O(1) (allocates one ListNode when val is found)
+Note : Inserts x before only the first occurrence of val. Returns head unchanged if head == nullptr or val is not found.
+*/
 ListNode *insertBeforeValue(ListNode *head, int val, int x)
 {
     if (head == nullptr)

@@ -1,11 +1,13 @@
 /*
+Problem Description : Given the head of a doubly linked list, reverse the list and return the head of the reversed doubly linked list.
 
-Problem Name : Reverse a doubly Linked List
-Problem Description : Given head of a doubly Linked List, goal is to reverse the Doubly Linked List
-and return new head
+for ex.
+list = 6 <-> 11 <-> 5 <-> 7 <-> 3 <-> 2 <-> 11
 
+output = 11 <-> 2 <-> 3 <-> 7 <-> 5 <-> 11 <-> 6
+
+Note : Safely handles empty (nullptr) and single-node lists, as well as duplicate values. Reverses the list in-place (reverseDoublyLinkedList1 overwrites node data using a stack, while reverseDoublyLinkedList2 swaps prev and next pointers).
 */
-
 #include <iostream>
 using namespace std;
 
@@ -61,13 +63,10 @@ ListNode *arrToDoublyLinkedList(vector<int> &arr)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(2N)
-   Auxiliary Space Requirement : O(N)
-   Intuition : Store the elements of DLL in a stack
-   In second traversal , assign elements from stack top to bottom
-
+Algorithm Used : Brute Force (Stack-Based Data Replacement)
+Time Complexity : O(N), where N is the number of nodes in the doubly linked list (two passes)
+Aux. Space Req. : O(N), for storing all node values in the stack
+Note : Reverses node values in-place by overwriting data rather than swapping node pointers. Safely handles empty (nullptr) and single-node lists.
 */
 ListNode *reverseDoublyLinkedList1(ListNode *head)
 {
@@ -95,14 +94,11 @@ ListNode *reverseDoublyLinkedList1(ListNode *head)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Instead of swapping the elements , just swap the links between nodes
-   just like we swap two variables using a third variable
+Algorithm Used : Optimal (In-Place Pointer Swapping)
+Time Complexity : O(N), where N is the number of nodes in the doubly linked list (single pass)
+Aux. Space Req. : O(1)
+Note : Reverses the list in-place by swapping each node's prev and next pointers (requires valid prev links on the input list). Safely handles empty (nullptr) and single-node lists.
 */
-
 ListNode *reverseDoublyLinkedList2(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)

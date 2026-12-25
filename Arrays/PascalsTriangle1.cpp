@@ -1,9 +1,14 @@
 /*
+Problem Description : Given a 1-based row number and column number, find the element at that position in Pascal's Triangle (also includes a function to print an entire row of Pascal's Triangle).
 
-Program Name : Pascal's Triangle
-Program Description : Given row number and column number , print the element at row and column of
-Pascal's Triangle
+for ex.
+row = 5, col = 3
 
+output :
+6
+(Row 5 of Pascal's Triangle is 1 4 6 4 1, so column 3 is 6)
+
+Note : Uses 1-based indexing for both row and col (1 <= col <= row).
 */
 #include <iostream>
 using namespace std;
@@ -39,10 +44,10 @@ int nCr2(int n, int r)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(2N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Let row = n, and col = r, the nth row and rth col element is given by (n-1) C (r-1)
+Algorithm Used : Brute Force (Direct Factorials for (row - 1) C (col - 1))
+Time Complexity : O(row), where row is the 1-based row number
+Aux. Space Req. : O(1)
+Note : Assumes 1 <= col <= row. Uses 32-bit int in factorial(), which overflows for row >= 14.
 */
 
 int pascalsTriangle1(int row, int col)
@@ -51,11 +56,10 @@ int pascalsTriangle1(int row, int col)
 }
 
 /*
-1. Algorithm Used : Better
-   Time Complexity : O(col)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Let row = n, and col = r, the nth row and rth col element is given by (n-1) C (r-1)
-   In this we use better version of nCr function
+Algorithm Used : Multiplicative nCr Formula for (row - 1) C (col - 1)
+Time Complexity : O(col), where col is the 1-based column number
+Aux. Space Req. : O(1)
+Note : Assumes 1 <= col <= row. Computes intermediate products in long long, though the returned 32-bit int still overflows for large binomial coefficients.
 */
 
 int pascalsTriangle2(int row, int col)
@@ -64,6 +68,12 @@ int pascalsTriangle2(int row, int col)
 }
 
 
+/*
+Algorithm Used : Row Generation Using Multiplicative nCr Formula per Column
+Time Complexity : O(row^2), where row is the 1-based row number
+Aux. Space Req. : O(1)
+Note : Assumes row >= 1; prints nothing when row <= 0. Individual entries overflow 32-bit int for large row values because nCr2 returns int.
+*/
 void printPascalsTriangleRow(int row)
 {
     for(int c=1; c<=row; c++)

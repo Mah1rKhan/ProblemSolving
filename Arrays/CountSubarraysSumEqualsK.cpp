@@ -1,6 +1,12 @@
 /*
-Program Name : Count Subarray with sum K
-Program Description : Find the count of all possible subarrays with sum equal to K
+Problem Description : Given an integer array and an integer k, find the total number of contiguous subarrays whose elements sum to k.
+
+for ex.
+arr = [1, 2, 3, -1, 1], k = 3
+
+Count : 3 (subarrays are [1, 2], [3], [3, -1, 1])
+
+Note : The array may contain positive, negative, and zero values. Empty subarrays are not counted, so an empty input array always returns 0 (even when k = 0).
 */
 
 #include <iostream>
@@ -17,10 +23,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : ~ O(N^3)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Generate all subarrays and find the sum of each subarray
+Algorithm Used : Brute Force (Three Nested Loops)
+Time Complexity : O(N^3) intended, where N is the size of arr (see Note)
+Aux. Space Req. : O(1)
+Note : Bug in the innermost loop condition: it checks k <= j instead of x <= j, causing an infinite loop / out-of-bounds access whenever k <= j and leaving sum at 0 when k > j.
 */
 int countSubarraySumK1(vector<int> &arr, int k)
 {
@@ -49,11 +55,10 @@ int countSubarraySumK1(vector<int> &arr, int k)
 }
 
 /*
-
-2. Algorithm Used : Better
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Keep adding every element of subarray to sum and checking if its equal to target
+Algorithm Used : Brute Force / Running Subarray Sum (Nested Loops)
+Time Complexity : O(N^2), where N is the size of arr
+Aux. Space Req. : O(1)
+Note : Uses int for sum, which may overflow if subarray sums exceed INT_MAX or fall below INT_MIN.
 */
 
 int countSubarraySumK2(vector<int> &arr, int k)
@@ -80,11 +85,10 @@ int countSubarraySumK2(vector<int> &arr, int k)
 }
 
 /*
-3. Algorithm Used : Optimal - Use of Prefix Sum
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(N)
-   Intuition : Keep adding every prefix sum and the frequency of it, if there exists 
-   other = prefixSum - k in map , increase count by the frequency of other
+Algorithm Used : Prefix Sum with Hash Map (unordered_map)
+Time Complexity : O(N) average case (O(N^2) worst case due to hash collisions), where N is the size of arr
+Aux. Space Req. : O(N) for storing prefix sum frequencies in the unordered_map
+Note : Uses int for prefixSum, which may overflow for large values. Works with negative numbers and zeros because m[0] = 1 handles subarrays starting at index 0.
 */
 
 int countSubarraySumK3(vector<int> &arr, int k)

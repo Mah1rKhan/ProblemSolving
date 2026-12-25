@@ -1,7 +1,12 @@
 /*
-Program Name : Majority Element
-Program Description : Given an array of integers of containing N elements
-There exist an element which occurs more than N/2 times , return that element
+Problem Description : Given an array of N integers, find and return the majority element (the element that appears strictly more than N/2 times).
+
+for ex.
+arr = [4, 2, 4, 3, 4, 5, 4]
+
+Majority element : 4
+
+Note : Uses integer division for N/2 (e.g., for N = 7, N/2 = 3, so an element must appear at least 4 times). Moore's Voting Algorithm assumes the array is non-empty and a majority element always exists; the brute-force and hash-map solutions return -1 if no majority element is found.
 */
 
 #include <iostream>
@@ -18,12 +23,11 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Check how many times a single element is repeated
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(N^2), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Returns -1 if no element occurs more than N/2 times (so -1 as a valid majority element is indistinguishable from not found).
 */
-
 int majorityElement1(vector<int> &arr)
 {
     int n = arr.size();
@@ -46,12 +50,11 @@ int majorityElement1(vector<int> &arr)
 }
 
 /*
-2. Algorithm Used : Better - Using Unordered Map
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(N)
-   Intuition : Store Element and its frequency in a map
+Algorithm Used : Hash Map (unordered_map Frequency Counting)
+Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the size of the array
+Aux. Space Req. : O(N) for storing element frequencies in the hash map
+Note : Fails when N = 1 (returns -1 because the > N/2 check is only performed on subsequent occurrences, not on initial insertion), and returns -1 if no majority element exists.
 */
-
 int majorityElement2(vector<int> &arr)
 {
     int n = arr.size();
@@ -75,12 +78,11 @@ int majorityElement2(vector<int> &arr)
 }
 
 /*
-3. Algorithm Used : Optimal - Moore's Voting Algorithm
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Any Vote not in our favour is Vote against us
+Algorithm Used : Moore's Voting Algorithm
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Assumes the array is non-empty (N >= 1) and a majority element (> N/2 occurrences) is guaranteed to exist. Skips the verification pass, so it returns an arbitrary candidate if none exists and leaves ele uninitialized if the array is empty.
 */
-
 int majorityElement3(vector<int> &arr)
 {
     int n = arr.size();

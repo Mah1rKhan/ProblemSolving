@@ -1,3 +1,20 @@
+/*
+Problem Description : Given an array of integers, find and return all possible subsequences (the power set) of the array.
+
+for ex.
+arr = [1, 2, 3]
+
+1 2 3
+1 2
+1 3
+1
+2 3
+2
+3
+{}
+
+Note : Includes the empty subsequence ({}). If the input array is empty, returns a list containing only the empty subsequence ([[]]). Does not remove duplicates if the input array contains duplicate values, and preserves relative element order within each subsequence.
+*/
 #include <iostream>
 using namespace std;
 
@@ -41,6 +58,12 @@ void subsequence(int index, vector<int> &arr, vector<int> &currSubsequence, vect
     subsequence(index + 1, arr, currSubsequence, ans);
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick)
+Time Complexity : O(N * 2^N), where N = arr.size() (generates 2^N subsequences and copies each subsequence of average length N / 2 into ans)
+Aux. Space Req. : O(N) for the recursion stack and currSubsequence (plus O(N * 2^N) for the returned ans vector)
+Note : Does not deduplicate subsets when arr contains duplicate values. Because 2^N subsets are stored in memory, large inputs (e.g., N >= 25) require significant time and memory.
+*/
 vector<vector<int>> getSubsequences(vector<int> &arr)
 {
     vector<vector<int>> ans;

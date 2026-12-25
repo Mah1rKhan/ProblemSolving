@@ -1,8 +1,16 @@
 /*
-Problem Name : Check Symmetric Tree
-Problem Description : Given the root of a tree, check whether the given tree is symmetric or not
-A tree is said to be symmetric if the left half of tree and right half of tree are both mirror images
-of each other
+Problem Description : Given the root of a binary tree, check whether the tree is symmetric around its center (i.e., whether its left subtree and right subtree are mirror images of each other).
+
+for ex.
+        1
+       / \
+      2   2
+     / \ / \
+    3  4 4  3
+
+true (Given Tree is symmetric)
+
+Note : Assumes the tree is non-empty (root != nullptr); passing root == nullptr causes a null-pointer dereference because isSymmetric directly accesses root->left and root->right.
 */
 
 #include <iostream>
@@ -47,14 +55,10 @@ bool checkSymmeric(TreeNode *root1, TreeNode *root2)
 }
 
 /*
-Intuition : 1. Symmetric things have same mirror image
-2. Mirror flips the directions , makes right point to left , left point to right
-Traverse the left half and right half of the tree in pre order symmetrically to check for symmetry
-i.e. if one goes left , other goes right
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
-
+Algorithm Used : Simultaneous Recursive Mirror DFS (Preorder Comparison)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (visits each node at most once and stops early on the first mismatch)
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
+Note : Does not check for root == nullptr before accessing root->left and root->right, so it fails (null-pointer dereference) on an empty tree.
 */
 bool isSymmetric(TreeNode *root)
 {

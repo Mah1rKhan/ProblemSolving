@@ -1,9 +1,17 @@
 /*
-Problem Name : Find largest BST in a Binary Tree
-Problem Description : Given the root of a Binary tree, find the largest BST present as a tree/subtree
-in the given Binary tree and return the total no. of nodes present in that BST
+Problem Description : Given the root of a Binary Tree, find the largest Binary Search Tree (BST) subtree inside it and return the number of nodes in that BST.
 
-Note : A tree with single node is considered as BST with size = 1
+for ex.
+Binary Tree:
+        10
+       /  \
+      5    15
+     / \     \
+    1   8     7
+
+Largest BST size = 3 (the subtree rooted at 5: nodes 1, 5, 8; the whole tree and right subtree rooted at 15 are not valid BSTs because 7 < 15)
+
+Note : A single-node subtree is a valid BST of size 1, and an empty tree has size 0 (note: largestBST1 initializes ans = 1 and returns 1 for an empty tree, whereas largestBST2 returns 0). Assumes strictly unique values within any valid BST (left < root < right).
 */
 #include <iostream>
 using namespace std;
@@ -94,13 +102,6 @@ int countNodes(TreeNode *root)
     return 1 + countNodes(root->left) + countNodes(root->right);
 }
 
-/*
-Intuition : This is extreme brute force solution , validate every sub tree for BST condition , if
-the sub tree is a valid BST , count the number of nodes and store the maximum nodes in ans
-
-Time Complexity : O(N^2)
-Aux. Space Req. : O(height)
-*/
 void largest(TreeNode *root, int &ans)
 {
     if (root == nullptr)
@@ -118,6 +119,12 @@ void largest(TreeNode *root, int &ans)
     largest(root->right, ans);
 }
 
+/*
+Algorithm Used : Brute Force (Top-Down BST Validation per Subtree)
+Time Complexity : O(N^2) in the worst case, where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed) for the recursion call stack
+Note : Bug for empty tree: initializes ans = 1, so it returns 1 instead of 0 when root == nullptr. Uses INT_MIN and INT_MAX as exclusive range bounds in validateBST, so nodes with value INT_MIN or INT_MAX fail validation. Requires strict inequality (no duplicate values in a valid BST).
+*/
 int largestBST1(TreeNode *root)
 {
     // code here
@@ -140,15 +147,6 @@ public:
     }
 };
 
-/*
-Intuition : Use some data structure to store the , lower limit , upper limit and maxSize of any subtree
-If current node is greater than largest node in left subtree and smaller than smallest node in right sub
-current node satisfies BST condition , do this recursively for all subtrees
-Whenever the subtree satisfies the BST condition , update the the lower bound , upper bound and maxSize
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
-*/
 NodeValue getLargestBST(TreeNode *root)
 {
     // An empty tree is a BST of size 0
@@ -173,6 +171,12 @@ NodeValue getLargestBST(TreeNode *root)
     return NodeValue(INT_MIN, INT_MAX, max(left.maxSize, right.maxSize));
 }
 
+/*
+Algorithm Used : Bottom-Up Postorder Traversal (Min/Max/Size Tracking)
+Time Complexity : O(N), where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed) for the recursion call stack
+Note : Returns 0 for an empty tree (root == nullptr). Uses INT_MIN and INT_MAX as sentinel bounds for empty or invalid subtrees, so node values equal to INT_MIN or INT_MAX can break BST comparisons. Requires strict inequality (left.maxNode < root->data < right.minNode).
+*/
 int largestBST2(TreeNode *root)
 {
     return getLargestBST(root).maxSize;

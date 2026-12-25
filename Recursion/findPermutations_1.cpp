@@ -1,12 +1,21 @@
+/*
+Problem Description : Given an array of integers, find and return all possible permutations of its elements.
+
+for ex.
+arr = [1, 2, 3]
+
+1 : 1 2 3
+2 : 1 3 2
+3 : 2 1 3
+4 : 2 3 1
+5 : 3 1 2
+6 : 3 2 1
+
+Note : Does not deduplicate duplicate input values, so duplicate elements in arr produce duplicate permutations. If arr is empty, returns [[]] (though the helper uses a C++ VLA extension int freq[arr.size()], which is zero-sized for empty input). Leaves input arr unmodified.
+*/
 #include <iostream>
 #include <vector>
 using namespace std;
-
-// to find all permutations of an array/vector
-// time complexity O(n!) * O(n)
-// aux space req. O(n!) for answer + O(n) for recursion + O(n) for subarray
-
-
 
 void permutation(vector<int> &arr, vector <int> &subArr,
 vector<vector<int>> &result, int freq[])
@@ -29,6 +38,12 @@ vector<vector<int>> &result, int freq[])
     }
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Frequency / Visited Array)
+Time Complexity : O(N * N!), where N = arr.size() (there are N! permutations, each taking O(N) to copy into result, and O(N * N!) total loop checks across the recursion tree)
+Aux. Space Req. : O(N) for the recursion stack, subArr, and freq array (plus O(N * N!) for the returned result)
+Note : Uses a variable-length array int freq[arr.size()] (non-standard C++ extension; zero-sized if arr is empty). Produces duplicate permutations if arr contains duplicate elements.
+*/
 vector<vector<int>> findPermutation(vector<int> &arr)
 {
     vector<vector<int>> result;

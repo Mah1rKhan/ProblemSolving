@@ -1,12 +1,12 @@
 /*
+Problem Description : Given the head of a singly linked list, rearrange the list so that all nodes with even values appear before all nodes with odd values while preserving the relative order of even elements and odd elements.
 
-Problem Name : Segregate Evens and Odds in a Linked List
-Problem Description : Given a singly Linked List
-Arrange the linked list such that all even elements come before all odd
-elements without changing the order of all even elements and odd elements
+for ex.
+List : 12 -> 5 -> 7 -> 3 -> 2 -> 11 -> 16 -> NULL
 
-Problem Link : https://www.geeksforgeeks.org/problems/segregate-even-and-odd-nodes-in-a-linked-list5035/1
+Modified List : 12 -> 2 -> 16 -> 5 -> 7 -> 3 -> 11 -> NULL
 
+Note : Segregates nodes based on the parity of their data values (even values before odd values), not node positions. Handles empty lists, single-node lists, all-even or all-odd lists, duplicates, and negative integers. segregateEvenOdd1 overwrites node data values, whereas segregateEvenOdd2 re-links node pointers in-place.
 */
 
 #include <iostream>
@@ -60,12 +60,10 @@ ListNode *arrToLinkedList(vector<int> &arr)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(2N)
-   Auxiliary Space Requirement : O(N)
-   Intuition : Store all odd elements and even elements in their respective arrays
-   In second iteration assign each node elements from the respective arrays
+Algorithm Used : Brute Force (Two-Vector Value Partitioning)
+Time Complexity : O(N), where N is the number of nodes in the linked list (two linear passes over the list)
+Aux. Space Req. : O(N) for storing the even and odd values in separate vectors
+Note : Overwrites node data values in-place rather than modifying node pointers; returns head unchanged if the list is empty or has a single node.
 */
 
 ListNode *segregateEvenOdd1(ListNode *head)
@@ -110,12 +108,10 @@ ListNode *segregateEvenOdd1(ListNode *head)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(2 * (N/2)) = O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : link all odd elements to odd pointer, link all even elements to even
-   pointer, after this link last element of even to first element of odd
+Algorithm Used : Two-List Partitioning (Dummy Head Pointer Manipulation)
+Time Complexity : O(N), where N is the number of nodes in the linked list (single pass)
+Aux. Space Req. : O(1) (uses two dummy ListNode allocations and constant pointer variables; dummy nodes are not freed)
+Note : Rearranges node next pointers in-place while preserving the relative order of even and odd values. Works correctly even when all values are even or all values are odd; returns head unchanged if the list has fewer than 2 nodes.
 */
 
 ListNode *segregateEvenOdd2(ListNode *head)

@@ -1,7 +1,23 @@
 /*
-Problem Name : Subsets 2
-Problem Description : Given an array of integers (may contain duplicates). Find all the unique
-subsets/subsequences which can be made by using the elements of array
+Problem Description : Given an array of integers that may contain duplicates, find and return all unique subsets (subsequences) of the array.
+
+for ex.
+arr = [1, 2, 3, 2]
+
+1 : {}
+2 : 1
+3 : 1 2
+4 : 1 2 2
+5 : 1 2 2 3
+6 : 1 2 3
+7 : 1 3
+8 : 2
+9 : 2 2
+10 : 2 2 3
+11 : 2 3
+12 : 3
+
+Note : Includes the empty subset ({}); if the input array is empty, returns [[]]. Sorts the input array in-place to skip duplicate elements at the same recursion level, so elements inside each subset appear in non-decreasing order and the caller's array is mutated.
 */
 #include <iostream>
 using namespace std;
@@ -30,18 +46,6 @@ void display(vector<vector<int>> &subsequences)
     }
 }
 
-/*
-Intuition : Start from subsequence of size = 0 , empty subsequence, for every recursive call,
-push the subseq of size+1 in the ans
-For every index i , use the concept of pick and not pick to generate subsequence
-do this for all elements from index till last index
-
-Sort the array , and use the duplicate checking condition to avoid duplicates
-
-Time Complexity : O(2^N)
-Aux Space Req. : O(2^N)
-*/
-
 void generateSubsequences(int index, vector<int> &arr, vector<int> &currSubseq, vector<vector<int>> &ans)
 {
     // step 1: Push the subseq of size = index in the ans
@@ -64,6 +68,12 @@ void generateSubsequences(int index, vector<int> &arr, vector<int> &currSubseq, 
     }
 }
 
+/*
+Algorithm Used : Sorting with Recursion and Backtracking (Duplicate Skipping)
+Time Complexity : O(N * 2^N) in the worst case (when all elements are distinct), where N = arr.size() (O(N log N) to sort arr, plus generating up to 2^N unique subsets and copying each into ans)
+Aux. Space Req. : O(N) for the recursion stack and currSubseq, plus O(log N) for std::sort (and up to O(N * 2^N) for the returned ans vector)
+Note : Sorts arr in-place as a prerequisite for duplicate skipping, modifying the caller's input order.
+*/
 vector<vector<int>> getUniqueSubsets(vector<int> &arr)
 {
     vector<vector<int>> ans;

@@ -1,3 +1,13 @@
+/*
+Problem Description : Given a sorted and rotated array of integers (which may contain duplicate elements) and a target value x, determine whether x is present in the array. Return true if x exists in the array, or false otherwise.
+
+for ex.
+arr = [4, 5, 6, 6, 7, 0, 1, 2, 4, 4], x = 0
+
+0 is present in the array (true)
+
+Note : Assumes the input array is sorted in ascending (non-decreasing) order and rotated 0 or more times, with duplicate values allowed. Returns false if the array is empty or x is not present.
+*/
 #include <iostream>
 using namespace std;
 
@@ -11,15 +21,11 @@ void display(vector<int>& arr)
 }
 
 /*
-
-1. Algorithm Used : Modified Binary Search
-   Time Complexity : O(log(N))
-   Auxiliary Space Requirement : O(1) 
-   Intuition : Check if left half is sorted and element is present in left half or right half
-   Else right half is sorted , check element is present in left half or right half
-
+Algorithm Used : Modified Binary Search
+Time Complexity : O(log N) average, O(N) worst case (when duplicates cause arr[low] == arr[mid] == arr[high]), where N = arr.size()
+Aux. Space Req. : O(1)
+Note : Assumes arr is sorted in ascending (non-decreasing) order and rotated, and handles duplicate elements by shrinking `low` and `high` when `arr[low] == arr[mid] == arr[high]`. Safely returns false for an empty array.
 */
-
 bool search(vector<int>& arr, int x)
 {
     int n = arr.size();

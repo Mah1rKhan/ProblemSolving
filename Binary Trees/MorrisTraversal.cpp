@@ -1,7 +1,17 @@
 /*
-Problem Name : Morris Traversal
-Problem Description : Given the root of a binary tree Traverse tree in In order, pre order without using any extra space
-that means Aux. Space Req. should be O(1)
+Problem Description : Given the root of a binary tree, print its Preorder (Root, Left, Right) and Inorder (Left, Root, Right) traversals using O(1) auxiliary space (without recursion or an explicit stack).
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+Preorder traversal : 1 2 4 5 3 6 7
+Inorder traversal  : 4 2 5 1 6 3 7
+
+Note : Uses Morris Traversal (threaded binary tree links) to temporarily create and remove right-pointer links, leaving the tree structure unchanged afterward (not thread-safe during traversal). Prints directly to stdout; if root is nullptr, prints only a newline.
 */
 
 #include <iostream>
@@ -23,19 +33,10 @@ public:
 };
 
 /*
-Intuition : Use thread connection concept to go back to root
-Steps
-1. Remember current node
-2. Go to right most node of left sub tree
-3. Connect right most node to current node
-4. Traverse tree normally
-5. When reached at right most node , go directly back to parent node via connection
-6. Repeat the steps 1 to 5 for right side
-
-This prints as Left, Root, Right
-
-Time Complexity : ~ O(2N)
-Aux. Space Req. : O(1)
+Algorithm Used : Morris Inorder Traversal (Threaded Binary Tree)
+Time Complexity : O(N) amortized, where N is the number of nodes in the binary tree (each edge is traversed at most 3 times across all predecessor searches)
+Aux. Space Req. : O(1) (no recursion or extra stack; temporarily modifies and restores tree pointers)
+Note : Prints values directly to stdout followed by a newline; prints only a newline if root is nullptr.
 */
 
 void inOrder(TreeNode *root)
@@ -71,7 +72,12 @@ void inOrder(TreeNode *root)
     cout << endl;
 }
 
-// Do the same as in order traversal above but change the print condition to print as Root, Left, Right
+/*
+Algorithm Used : Morris Preorder Traversal (Threaded Binary Tree)
+Time Complexity : O(N) amortized, where N is the number of nodes in the binary tree (each edge is traversed at most 3 times across all predecessor searches)
+Aux. Space Req. : O(1) (no recursion or extra stack; temporarily modifies and restores tree pointers)
+Note : Prints values directly to stdout followed by a newline; prints only a newline if root is nullptr.
+*/
 void preOrder(TreeNode *root)
 {
     TreeNode *curr = root;

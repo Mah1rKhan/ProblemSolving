@@ -1,3 +1,20 @@
+/*
+Problem Description : Given the root of a binary tree, compute and print its Preorder, Inorder, and Postorder traversals in a single traversal pass.
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+Pre Order  : 1 2 4 5 3 6 7
+In Order   : 4 2 5 1 6 3 7
+Post Order : 4 5 2 6 7 3 1
+
+Note : If the tree is empty (root == nullptr), nothing is printed.
+*/
+
 #include <iostream>
 using namespace std;
 
@@ -25,6 +42,12 @@ void display(vector<int> &arr)
     cout << endl;
 }
 
+/*
+Algorithm Used : Iterative Depth First Search (Single-Stack State Machine)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is processed 3 times)
+Aux. Space Req. : O(N) (O(H) for the explicit stack where H is the tree height, plus O(N) to store the three traversal lists)
+Note : Returns early without printing if root is nullptr.
+*/
 void allTraversals(TreeNode *root)
 {
     if (root == nullptr)

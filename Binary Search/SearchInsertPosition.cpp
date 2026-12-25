@@ -1,11 +1,12 @@
 /*
+Problem Description : Given a sorted array of integers and a target element, find the index of the target if it is present in the array. If it is not present, return the lowest index where it can be inserted while keeping the array sorted (i.e., the lowest index such that arr[index] >= element).
 
-Program Name : Lower Bound
-Program Description : Given a sorted array and a target value , find the lowest index in array
-such that arr[index] > target
-If no such index exists in array then return the lowest hypothetical index where the element
-arr[index] > target would exist
+for ex.
+arr = [1, 2, 3, 6, 7, 8], element = 5
 
+3  (index where 5 would be inserted before 6)
+
+Note : Uses 0-based indexing and requires the array to be sorted in non-decreasing order. If duplicates of element exist, the lowest matching index is returned; if element is greater than all elements (or the array is empty), the array size N is returned.
 */
 
 #include <iostream>
@@ -21,10 +22,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Optimal
-   Time Complexity : O(log N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Since the array is sorted , we can use binary search and update the answer accordingly
+Algorithm Used : Binary Search (Lower Bound)
+Time Complexity : O(log N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Requires arr to be sorted in non-decreasing order.
 */
 
 int searchInsert(vector<int> &arr, int element)

@@ -1,3 +1,15 @@
+/*
+Problem Description : Given an array of integers (which may contain duplicates) and a target sum, find all unique combinations of elements from the array whose sum equals the target. Each element at a given index may be used at most once, and the result must not contain duplicate combinations.
+
+for ex.
+arr = [2, 5, 2, 1, 2], target = 5
+
+Combinations having sum = 5
+1 2 2
+5
+
+Note : Each array element can be used at most once, and duplicate combinations are avoided. Both functions sort the input array arr in-place. Assumes positive integers (> 0): the pruning checks (arr[index] <= target / arr[i] > target) can miss valid combinations containing negative numbers, and combinationSum2_2's target == 0 check lacks a return statement.
+*/
 #include <iostream>
 #include <set>
 using namespace std;
@@ -47,9 +59,12 @@ void findCombinations1(int index, vector<int> &arr, int target, vector<int> &cur
     findCombinations1(index + 1, arr, target, currCombination, st);
 }
 
-// Time Complexity O(2^n * k log (set size))
-// Aux. Space Req. O(2^n)
-
+/*
+Algorithm Used : Recursion and Backtracking with Set Deduplication (Pick / Not-Pick)
+Time Complexity : O(2^N * K * log S), where N = arr.size(), K is the average combination length, and S <= 2^N is the number of unique valid combinations (sorting takes O(N log N))
+Aux. Space Req. : O(N + S * K), where O(N) is for the recursion stack and currCombination (plus O(log N) for std::sort) and O(S * K) is for the set st and returned ans
+Note : Sorts arr in-place. The pruning condition arr[index] <= target assumes non-negative elements and can skip valid combinations if arr contains negative numbers.
+*/
 vector<vector<int>> combinationSum2_1(vector<int> &arr, int target)
 {
     set<vector<int>> st;
@@ -95,8 +110,12 @@ void findCombinations2(int index, vector<int> &arr, int target, vector<int> &cur
     }
 }
 
-// Time Complexity : O(2^n * k)
-// Aux. Space Req. : O(no. of combinations)
+/*
+Algorithm Used : Recursion and Backtracking (Sorted Array with Duplicate Skipping)
+Time Complexity : O(2^N * K) in the worst case, where N = arr.size() and K is the average combination length (for copying currCombination into ans; sorting takes O(N log N))
+Aux. Space Req. : O(N) for the recursion stack and currCombination (plus O(log N) for std::sort and O(X * K) for the returned ans, where X <= 2^N is the number of unique combinations)
+Note : Sorts arr in-place. Assumes positive integers (> 0): negative numbers break the arr[i] > target pruning check, and the target == 0 base case has no return statement (so 0 values would keep recursing).
+*/
 vector<vector<int>> combinationSum2_2(vector<int> &arr, int target)
 {
     vector<vector<int>> ans;

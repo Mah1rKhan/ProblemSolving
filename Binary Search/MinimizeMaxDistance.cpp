@@ -1,12 +1,13 @@
 /*
+Problem Description : Given a sorted array `arr` representing coordinates of existing gas stations along a line and an integer `k` indicating the number of new gas stations to add, place the `k` new stations so that the maximum distance between any two consecutive gas stations is minimized, and return that minimized distance.
 
-Program Name : Minimize the maximum distance between any two consecutive gas stations
-Program Description : Given a sorted array which contains coordinates of n gas stations
-and an integer k which indicates the number of new stations to be placed.
+for ex.
+arr = [1, 13, 17, 23], k = 5
 
-Our goal is to place the stations such that the maximum distance between two consecutive
-gas stations is minimized and return that distance
+3
+(Placing 3 stations in [1, 13], 1 in [13, 17], and 1 in [17, 23] reduces the largest adjacent gap to 3)
 
+Note : Input coordinates must be sorted in ascending (non-decreasing) order, and `k >= 0`. New gas stations may be placed at non-integer (fractional) positions, so the minimized maximum distance is returned as a `long double`. Returns 0 when there is only 1 station (`n == 1`).
 */
 
 #include <iostream>
@@ -23,22 +24,11 @@ void display(vector<int> &arr)
 }
 
 /*
-
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N * k)
-   Auxiliary Space Requirement : O(1)
-   Intuition : For each section between two consecutive stations calculate the distance
-   Also keep storing how many stations are placed in each section
-
-   Calculate new section distance after allocation = distance/(how many allocated + 1)
-   maximize this distance by using conditon
-   after allocating increase the how many allocated counter
-
-   After all stations are allocated , calculate new distances by same formula, the max of the
-   new distances is the answer
-
+Algorithm Used : Brute Force (Greedy Linear Scan)
+Time Complexity : O(k * N + N), where N = arr.size() and k is the number of new gas stations
+Aux. Space Req. : O(N) (for the `howMany` array of size N - 1)
+Note : Requires `arr` to be sorted in ascending order and `k >= 0`. Crashes on an empty array (`n == 0`) when allocating `howMany(n - 1)` with negative size. `arr[i + 1] - arr[i]` is computed in `int` before conversion to `long double`, risking overflow for very large gaps.
 */
-
 long double minMaxDistance1(vector<int> &arr, int k)
 {
     int n = arr.size();
@@ -85,16 +75,11 @@ long double minMaxDistance1(vector<int> &arr, int k)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(N logN) + O(k)
-   Auxiliary Space Requirement : O(k)
-   Intuition : Similar to brute force but instead of checking manually for max distance
-   we use priority queue which keeps the max distance on the top.
-   Rest approach is similar
-
+Algorithm Used : Greedy with Max-Heap (Priority Queue)
+Time Complexity : O((N + k) * log N), where N = arr.size() and k is the number of new gas stations
+Aux. Space Req. : O(N) (for the `howMany` array and priority queue of size N - 1 each)
+Note : Requires `arr` to be sorted in ascending order and `k >= 0`. Crashes on an empty array (`n == 0`) when allocating `howMany(n - 1)` with negative size. `arr[sectionIndex + 1] - arr[sectionIndex]` is computed in `int` before conversion to `long double`, risking overflow for very large gaps. Note: `main()` stores the returned `long double` in an `int`, which truncates fractional answers.
 */
-
 long double minMaxDistance2(vector<int> &arr, int k)
 {
     int n = arr.size();

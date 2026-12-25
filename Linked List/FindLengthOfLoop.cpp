@@ -1,8 +1,12 @@
 /*
-Problem Name : Find Length of Loop in given linked list
-Problem Description : Given the head of a linked list , if there is a loop in the linked list
-return the length of the loop
-Otherwise return 0
+Problem Description : Given the head of a singly linked list, return the length (number of nodes) of the loop if a loop exists; otherwise return 0.
+
+for ex.
+List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 4 (7 points back to 4)
+
+Output : 4 (loop nodes are 4, 5, 6, 7)
+
+Note : Returns 0 if the list is empty (head == nullptr) or contains no cycle. Supports self-loops (returns 1).
 */
 
 #include <iostream>
@@ -29,15 +33,11 @@ public:
 };
 
 /*
-Intuition : Store node along with distance of each node from the start of the list , if loop exists
-Loop length = current distance of node - previous distance
-
-Algorithm Used : Brute force
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
-
+Algorithm Used : Hash Map (Node Address and Distance Tracking)
+Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the number of nodes in the linked list
+Aux. Space Req. : O(N) for the unordered_map storing visited node pointers
+Note : Returns 0 if the list is empty or has no loop. Identifies loops by node pointer address, not node data.
 */
-
 int lengthOfLoop1(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)
@@ -75,18 +75,11 @@ int getLength(ListNode *slow, ListNode *fast)
 }
 
 /*
-Intuition : Use two pointer approach , if there is a loop in LL , the distance bw slow and fast
-Nodes is d , with every iteration , this d decreases as slow moves 1 step , fast moves 2 steps
-when d == 0 , slow and fast pointer overlap , which means there is a loop
-
-If we detect the loop , we can find the length of loop by traversing once again in the loop
-
-Algorithm Used : Optimal
-Time Complexity : O(N)
+Algorithm Used : Floyd's Cycle Detection (Slow and Fast Pointers)
+Time Complexity : O(N), where N is the number of nodes in the linked list (at most O(N) to detect the cycle + O(L) to count the L nodes in the loop)
 Aux. Space Req. : O(1)
-
+Note : Returns 0 if the list is empty or has no loop. Supports self-loops of length 1.
 */
-
 int lengthOfLoop2(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)

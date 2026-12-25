@@ -1,10 +1,21 @@
 /*
-Problem Name : Modify the tree so that it follows children sum property
-Problem Description : Given the root of a binary tree , modify the tree such that it follows children sum property throughout
-the tree , you can only use +1 increment any number of times to any node , decrement of any sort is not allowed
+Problem Description : Given the root of a binary tree, modify the tree in-place so that every non-leaf node satisfies the children sum property: each node's value equals the sum of its left and right child values (treating a missing child as 0), using only +1 increments (no decrements allowed).
 
-The children sum property means that for every node , the parent node value is exactly equal to the sum of its left child node
-and right child node values
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+Modified tree :
+        22
+       /  \
+      9    13
+     / \   / \
+    4   5 6   7
+
+Note : Modifies the tree in-place. Leaf nodes have no children and remain unchanged. If the tree is empty (root == nullptr), nothing is changed. Assumes non-negative node values.
 */
 
 #include <iostream>
@@ -26,15 +37,10 @@ public:
 };
 
 /*
-Intuition : Follow this algorithm
-if root value == sum of child values do nothing
-If root value is less than < child node value sum , make root node value = sum of child node values
-Otherwise distribute the same root value to both the child nodes so that above condition is satisfied
-
-Do this recursively , reassign the values at the time of backtracking
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
+Algorithm Used : Recursive Depth First Search (Top-Down Adjustment with Bottom-Up Reassignment)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
+Note : Modifies the tree in-place; does nothing if root is nullptr. Caveat in this implementation: when sum < root->data, existing children are assigned sum instead of root->data, which can cause root->data (and children if negative values are present) to decrease on backtracking instead of only incrementing.
 */
 void modifyTree(TreeNode *root)
 {

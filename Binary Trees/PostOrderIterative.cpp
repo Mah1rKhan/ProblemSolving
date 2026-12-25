@@ -1,3 +1,17 @@
+/*
+Problem Description : Given the root of a binary tree, print its postorder traversal (Left, Right, Root) iteratively without using recursion.
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+4 5 2 6 7 3 1
+
+Note : Prints the node values directly to stdout separated by spaces (traversePostOrder1 also prints a trailing newline, whereas traversePostOrder2 does not). If the tree is empty (root == nullptr), nothing is printed.
+*/
 #include <iostream>
 using namespace std;
 
@@ -17,7 +31,10 @@ public:
 };
 
 /*
-Intuition : Use two stacks , first to store the left most nodes , second to store the traversed nodes
+Algorithm Used : Iterative Depth First Search (Two Explicit Stacks)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is pushed and popped once per stack)
+Aux. Space Req. : O(N) for the two explicit stacks (the second stack stores all N nodes before printing)
+Note : Prints directly to stdout with a trailing newline; returns early without printing if root is nullptr.
 */
 
 void traversePostOrder1(TreeNode *root)
@@ -57,6 +74,12 @@ void traversePostOrder1(TreeNode *root)
     cout << endl;
 }
 
+/*
+Algorithm Used : Iterative Depth First Search (Single Explicit Stack)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is pushed onto and popped from the stack once)
+Aux. Space Req. : O(H) for the explicit stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
+Note : Prints directly to stdout without a trailing newline; returns early without printing if root is nullptr.
+*/
 void traversePostOrder2(TreeNode *root)
 {
     if (root == nullptr)

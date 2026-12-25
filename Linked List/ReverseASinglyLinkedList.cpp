@@ -1,3 +1,13 @@
+/*
+Problem Description : Given the head of a singly linked list, reverse the linked list and return the head of the reversed list.
+
+for ex.
+List : 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> NULL
+
+Reversed List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> NULL
+
+Note : Returns head unchanged if the list is empty (nullptr) or has only a single node. reverseSinglyLinkedList1 reverses by overwriting node data values, whereas reverseSinglyLinkedList2 reverses node pointers in-place.
+*/
 #include <iostream>
 using namespace std;
 
@@ -48,6 +58,12 @@ ListNode *arrToLinkedList(vector<int> &arr)
     return head;
 }
 
+/*
+Algorithm Used : Stack-Based Value Reversal (Two-Pass Traversal)
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(N) for storing node values in a stack
+Note : Modifies node data values in-place without changing node links or pointers; returns head unchanged if the list is empty or has a single node.
+*/
 ListNode *reverseSinglyLinkedList1(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)
@@ -74,6 +90,12 @@ ListNode *reverseSinglyLinkedList1(ListNode *head)
     return head;
 }
 
+/*
+Algorithm Used : Iterative Three-Pointer Reversal (In-Place Pointer Manipulation)
+Time Complexity : O(N), where N is the number of nodes in the linked list
+Aux. Space Req. : O(1)
+Note : Reverses the linked list in-place by re-linking node next pointers without modifying node data values; returns head unchanged if the list is empty or has a single node.
+*/
 ListNode *reverseSinglyLinkedList2(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)

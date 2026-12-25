@@ -1,7 +1,18 @@
 /*
-Problem Name : Rotate Image/Matrix
-Problem Description : Given a n x n matrix , rotate the matrix 90 degrees clockwise
-Do this in place of original elements
+Problem Description : Given an N x N 2D matrix, rotate the matrix by 90 degrees clockwise in-place.
+
+for ex.
+matrix :
+1 2 3
+4 5 6
+7 8 9
+
+rotated matrix :
+7 4 1
+8 5 2
+9 6 3
+
+Note : Assumes the input is an N x N square matrix and asks for an in-place rotation. If the matrix is empty (N = 0), nothing is modified. (In this file, rotate2 prints a separate rotated matrix instead of modifying the input in-place, and rotateMinus90 rotates 90 degrees counter-clockwise.)
 */
 #include <iostream>
 using namespace std;
@@ -18,6 +29,12 @@ void display(vector<vector<int>> &matrix)
     }
 }
 
+/*
+Algorithm Used : Brute Force (Extra Matrix via Column Extraction and Reversal)
+Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Aux. Space Req. : O(N^2)
+Note : Modifies matrix in-place using an auxiliary N x N matrix; assumes an N x N square matrix.
+*/
 void rotate1(vector<vector<int>> &matrix)
 {
     vector<vector<int>> result;
@@ -41,6 +58,12 @@ void rotate1(vector<vector<int>> &matrix)
     }
 }
 
+/*
+Algorithm Used : Repeated 90-Degree Clockwise Rotation (3x rotate1)
+Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Aux. Space Req. : O(N^2)
+Note : Rotates 90 degrees counter-clockwise (-90 degrees) instead of clockwise; modifies matrix in-place and assumes an N x N square matrix.
+*/
 void rotateMinus90(vector<vector<int>> &matrix)
 {
     rotate1(matrix);
@@ -48,6 +71,12 @@ void rotateMinus90(vector<vector<int>> &matrix)
     rotate1(matrix);
 }
 
+/*
+Algorithm Used : Direct Index Mapping (Extra Matrix)
+Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Aux. Space Req. : O(N^2)
+Note : Does not modify matrix in-place; prints the rotated matrix directly using display. Assumes an N x N square matrix.
+*/
 void rotate2(vector<vector<int>> &matrix)
 {
     int n = matrix.size();
@@ -63,6 +92,12 @@ void rotate2(vector<vector<int>> &matrix)
     display(result);
 }
 
+/*
+Algorithm Used : Optimal (In-Place Transpose and Row Reversal)
+Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Aux. Space Req. : O(1)
+Note : Modifies matrix in-place; assumes an N x N square matrix.
+*/
 void rotate3(vector<vector<int>> &matrix)
 {
     int n = matrix.size();

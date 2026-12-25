@@ -1,7 +1,13 @@
 /*
-Problem Name : Rotate a Linked List by K nodes
-Problem Description : Given a singly LL and a value k , left rotate the LL by k nodes
-and return the modified LL
+Problem Description : Given the head of a singly linked list and a non-negative integer K, rotate the linked list by K positions (either left or right) and return the head of the modified list.
+
+for ex.
+List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> NULL, K = 2
+
+Left Rotation by 2  : 3 -> 4 -> 5 -> 6 -> 7 -> 1 -> 2 -> NULL
+Right Rotation by 2 : 6 -> 7 -> 1 -> 2 -> 3 -> 4 -> 5 -> NULL
+
+Note : Modifies the linked list in-place by re-linking pointers. Handles empty lists, single-node lists, and K >= length (reduced via modulo). Assumes K >= 0. In this file's implementation, leftRotateByKNodes performs a right rotation (moves the last K % len nodes to the front), whereas rightRotateByKNodes performs a left rotation (moves the first K % len nodes to the back).
 */
 
 #include <iostream>
@@ -52,27 +58,6 @@ ListNode *arrayToLL(vector<int> &arr)
     return head;
 }
 
-/*
-Intuition : Follow these steps
-Find length and last node of LL
-k = k%len
-
-Last node->next = head;
-
-new last node = (len-k)th node
-
-head = new last node->next
-
-new last node ->next = nullptr
-
-Algorithm Used : Optimal
-Time Complexity : O(2N)
-N for Tail node and length
-~ N for new last node
-
-Aux. Space Req. : O(1)
-*/
-
 ListNode *getNthNode(ListNode *head, int n)
 {
     int count = 1;
@@ -86,6 +71,12 @@ ListNode *getNthNode(ListNode *head, int n)
     return c;
 }
 
+/*
+Algorithm Used : Circular Link and Break (Two-Pass Pointer Manipulation)
+Time Complexity : O(N), where N is the number of nodes in the linked list (one pass to find length and tail, one pass to locate the new tail)
+Aux. Space Req. : O(1)
+Note : Modifies the list in-place and reduces K using K % len. Assumes K >= 0. Note that despite its name, cutting at the (len - k)th node moves the last k nodes to the front, performing a right rotation by K % len.
+*/
 ListNode *leftRotateByKNodes(ListNode *head, int k)
 {
     if (head == nullptr || head->next == nullptr)
@@ -112,6 +103,12 @@ ListNode *leftRotateByKNodes(ListNode *head, int k)
     return head;
 }
 
+/*
+Algorithm Used : Circular Link and Break (Two-Pass Pointer Manipulation)
+Time Complexity : O(N), where N is the number of nodes in the linked list (one pass to find length and tail, one pass to locate the new tail)
+Aux. Space Req. : O(1)
+Note : Modifies the list in-place and reduces K using K % len. Assumes K >= 0. Note that despite its name, replacing k with (len - k) % len and cutting at the (len - k)th node moves the first K % len nodes to the back, performing a left rotation by K % len.
+*/
 ListNode *rightRotateByKNodes(ListNode *head, int k)
 {
     if (head == nullptr || head->next == nullptr)

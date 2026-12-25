@@ -1,8 +1,17 @@
 /*
-Problem Name : Find path from root to given node
-Problem Description : Given the root of a tree and an int x or node x, find the path from root to
-given node x.
-It means find all the nodes that come in between when we travel from root to node x
+Problem Description : Given the root of a binary tree and an integer x, find and return the path of node values from the root to the node with value x.
+
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+x = 7
+Output : 1 3 7
+
+Note : Returns an empty vector if the tree is empty (root == nullptr) or if no node has value x. If multiple nodes have value x, the first path found in preorder (left subtree before right subtree) is returned.
 */
 #include <iostream>
 using namespace std;
@@ -31,16 +40,6 @@ void display(vector<int> &arr)
     cout << endl;
 }
 
-/*
-Intuition : Use recursive pre order traversal to go deep in paths , during traversal we keep taking nodes
-into answer path, if we reach end (left == null ptr and right == nullptr)   the node does not exist
-in that path so we remove the added nodes , and try different path. if we find the correct path
-we keep all the nodes that came during that path this way we get path to the given node
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
-*/
-
 bool getPath(TreeNode *root, int x, vector<int> &path)
 {
     if (root == nullptr)
@@ -60,6 +59,12 @@ bool getPath(TreeNode *root, int x, vector<int> &path)
     return false;
 }
 
+/*
+Algorithm Used : Recursive Depth First Search (Preorder Traversal with Backtracking)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited at most once)
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees), excluding the returned path vector of size O(H)
+Note : Returns an empty vector if root is nullptr or if x is not found in the tree; if duplicate values equal to x exist, returns the first path encountered in preorder.
+*/
 vector<int> rootToNodePath(TreeNode *root, int x)
 {
     vector<int> path;

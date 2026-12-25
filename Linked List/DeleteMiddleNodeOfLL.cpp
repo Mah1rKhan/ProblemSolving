@@ -1,7 +1,12 @@
 /*
-Problem Name : Delete the middle node of the Linked List
-Problem Description : Given a linked list , delete the middle node of the linked list
-Note : In case of the two middle nodes , delete the second middle node
+Problem Description : Given the head of a singly linked list, delete its middle node and return the head of the modified list.
+
+for ex.
+head = 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> NULL
+
+1 -> 2 -> 3 -> 5 -> 6 -> 7 -> NULL
+
+Note : For a list of N nodes, the middle node is at 0-based index floor(N / 2) — so when N is even (two middle nodes), the second middle node is deleted (e.g., for 1 -> 2 -> 3 -> 4, node 3 is deleted). If the list is empty or has only 1 node, returns nullptr (deleting the single node if present). Modifies the list in-place.
 */
 
 #include <iostream>
@@ -54,12 +59,10 @@ ListNode *arrayToLL(vector<int> &arr)
 }
 
 /*
-Intuition : Use two pointer concept to find the middle node , also keep track of previous node so
-that we can delete middle node and connect the prev node to next node of middle node
-
-Algorithm Used : Optimal
-Time Complexity : O(N/2)
+Algorithm Used : Slow and Fast Pointers (Tortoise and Hare with Previous Pointer)
+Time Complexity : O(N), where N is the number of nodes in the linked list (fast advances 2 steps per iteration, taking ~N/2 steps)
 Aux. Space Req. : O(1)
+Note : Mutates the list in-place and frees the removed middle node with delete. Returns nullptr for an empty or single-node list (freeing the single node).
 */
 
 ListNode *deleteMiddleOfLL1(ListNode *head)

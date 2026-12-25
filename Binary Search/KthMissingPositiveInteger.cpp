@@ -1,12 +1,13 @@
 /*
+Problem Description : Given a strictly increasing array of positive integers `arr` and a positive integer `k`, find the k-th missing positive integer (starting from 1) that does not appear in `arr`.
 
-Program Name : Find Kth Missing Positive Integer
-Program Description : Given a sorted array, but some numbers are missing (numbers are not
-continuous). Given a number K , find the Kth missing number in array.
+for ex.
+arr = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], k = 10
 
-Note : The missing number can be outside of array too (left of 0th index and right of (n-1)th index
+10th missing number is : 19
+(Missing positive integers are 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, ...)
 
-
+Note : Input array must be sorted in strictly increasing order of positive integers (>= 1), and k >= 1. The missing number can lie before `arr[0]`, between elements, or after `arr[n - 1]`. If `arr` is empty, the k-th missing positive integer is `k`.
 */
 
 #include <iostream>
@@ -22,16 +23,11 @@ void display(vector<int> &arr)
 }
 
 /*
-
-1. Algorithm Used : Better/Brute Force
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : We assume the answer is k at first. (When array is empty Kth missing number is K)
-   Then for every number in the array that is ≤ k, we move k forward by 1 because
-   that number is not missing.
-
+Algorithm Used : Linear Scan (Iterative Shift)
+Time Complexity : O(N), where N = arr.size()
+Aux. Space Req. : O(1)
+Note : Requires `arr` to be sorted in strictly increasing order of positive integers (>= 1) and k >= 1. Works safely when `arr` is empty (returns k).
 */
-
 int findKthMissingNumber1(vector<int> &arr, int k)
 {
     int n = arr.size();
@@ -51,21 +47,11 @@ int findKthMissingNumber1(vector<int> &arr, int k)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(log N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : We use binary search to find the point where k missing numbers are reached,
-   by counting missing numbers at each position.
-   Missing Number is arr[high] + more
-   more = k - missing = k - (arr[mid] - mid - 1) = k-arr[mid]+mid+1
-
-   at end , mid = high
-
-   missing number = arr[high] + k - arr[high] + high + 1 = high+1+k
-
+Algorithm Used : Binary Search
+Time Complexity : O(log N), where N = arr.size()
+Aux. Space Req. : O(1)
+Note : Requires `arr` to be sorted in strictly increasing order of positive integers (>= 1) and k >= 1. Works safely when `arr` is empty (returns k) or when the k-th missing number falls before `arr[0]` or after `arr[n - 1]`.
 */
-
 int findKthMissingNumber2(vector<int> &arr, int k)
 {
     int n = arr.size();

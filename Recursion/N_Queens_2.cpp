@@ -1,3 +1,24 @@
+/*
+Problem Description : Place N chess queens on an N x N chessboard such that no two queens attack each other (no two queens share the same row, column, or diagonal). Return all distinct valid board configurations, using 'Q' for a queen and '.' for an empty cell.
+
+for ex.
+n = 4
+
+Valid Configurations (2 solutions) :
+Sol 1:
+..Q.
+Q...
+...Q
+.Q..
+
+Sol 2:
+.Q..
+...Q
+Q...
+..Q.
+
+Note : Returns an empty list when no valid configuration exists (for example, n = 2 or n = 3). Assumes n >= 1; passing n <= 0 constructs upperDiagonal and lowerDiagonal with negative size (2 * n - 1), causing std::length_error.
+*/
 #include <iostream>
 #include <vector>
 #include <string>
@@ -43,6 +64,12 @@ void solve(int col, vector<string> &board, vector<vector<string>> &ans,
     }
 }
 
+/*
+Algorithm Used : Recursion and Backtracking with Branch-and-Bound Hashing (Row and Diagonal Lookup Arrays)
+Time Complexity : O(N! * N) in the worst case, where N is the board size (at most O(N!) valid/partial placement states explored across N columns with O(N) O(1)-checked row iterations per state, plus O(S * N^2) to copy S valid boards)
+Aux. Space Req. : O(N^2) for the N x N board and O(N) for leftRow, upperDiagonal, lowerDiagonal, and the recursion stack (plus O(S * N^2) for the returned ans storing S valid boards)
+Note : Assumes n >= 1 (n <= 0 results in negative vector size 2 * n - 1). solve omits a return statement after col == board.size(), relying on leftRow[row] already being 1 for all rows so short-circuit evaluation skips out-of-bounds indexing into lowerDiagonal and upperDiagonal.
+*/
 vector<vector<string>> solveNQueens(int n)
 {
     vector<vector<string>> ans;

@@ -1,9 +1,12 @@
 /*
+Problem Description : Given a sorted and rotated array of integers and a target value x, find and return the 0-based index of x in the array. Return -1 if x is not found.
 
-Program Name : Search in sorted and rotated array
-Program Description : Given a sorted and rotated array and an element x, find the
-index of x in array , if not found , return -1
+for ex.
+arr = [6, 7, 8, 9, 0, 1, 2, 3, 4, 5], x = 6
 
+6 is present at index 0
+
+Note : Uses 0-based indexing. Assumes the input array is sorted in ascending order, rotated 0 or more times, and contains distinct elements. Returns -1 if the array is empty or x is not present.
 */
 #include <iostream>
 using namespace std;
@@ -18,15 +21,11 @@ void display(vector<int>& arr)
 }
 
 /*
-
-1. Algorithm Used : Modified Binary Search
-   Time Complexity : O(log(N))
-   Auxiliary Space Requirement : O(1) 
-   Intuition : Check if left half is sorted and element is present in left half or right half
-   Else right half is sorted , check element is present in left half or right half
-
+Algorithm Used : Modified Binary Search
+Time Complexity : O(log N), where N = arr.size()
+Aux. Space Req. : O(1)
+Note : Assumes arr is sorted in ascending order, rotated, and contains distinct elements (can fail when duplicates exist, such as searching for 0 in [1, 0, 1, 1, 1]). Safely returns -1 for an empty array.
 */
-
 int search(vector<int>& arr, int x)
 {
     int n = arr.size();

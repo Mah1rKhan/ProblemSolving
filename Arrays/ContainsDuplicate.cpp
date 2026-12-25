@@ -1,3 +1,12 @@
+/*
+Problem Description : Given an integer array, determine whether any value appears at least twice in the array. Return true if any duplicate exists, or false if all elements are distinct.
+
+for ex.
+arr = [1, 2, 3, 1] -> true
+arr = [1, 2, 3, 4, 5] -> false
+
+Note : An empty or single-element array has no duplicates and returns false. Printing the boolean return value directly in C++ displays 1 for true and 0 for false.
+*/
 #include <iostream>
 #include <unordered_map>
 #include <unordered_set>
@@ -26,6 +35,11 @@ void display(vector<int> &arr)
 //     return false;
 // }
 
+/*
+Algorithm Used : Hash Set (unordered_set)
+Time Complexity : O(N) average case (O(N^2) worst case due to hash collisions), where N is the size of arr
+Aux. Space Req. : O(N) for storing seen elements in the unordered_set
+*/
 bool containsDuplicate(vector<int> &arr)
 {
     unordered_set<int> s;

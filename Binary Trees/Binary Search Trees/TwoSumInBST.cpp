@@ -1,8 +1,19 @@
 /*
-Problem Name : Two sum in a BST
-Problem Description : Given the root of a BST, and a value k , return true if there exist
-at least one pair two different values whose sum equals k
-other wise return false
+Problem Description : Given the root of a Binary Search Tree (BST) and a target integer k, return true if there exist two distinct nodes in the BST whose values sum up to k, and false otherwise.
+
+for ex.
+BST :
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12  18
+
+k = 27
+
+Output : true (12 + 15 = 27)
+
+Note : Returns false if the tree is empty or has fewer than 2 nodes. Assumes distinct node values in a valid BST (two separate nodes with equal values summing to k cannot be matched).
 */
 
 #include <iostream>
@@ -118,9 +129,10 @@ public:
 };
 
 /*
-Intuition : Use BST Iterator for next()-> for pre order in ascending order, before()-> for pre order in descending order
-iteratively use two pointer approach , one from lowest/left most side in ascending order and one from highest/right most side
-in descending order to find the two separate values whose sum equals k
+Algorithm Used : BST Iterator with Two Pointers (Inorder and Reverse Inorder Traversal)
+Time Complexity : O(N), where N is the number of nodes in the BST (each node is pushed and popped from each iterator stack at most once)
+Aux. Space Req. : O(H), where H is the height of the BST (O(log N) balanced, O(N) worst case skewed), for the two iterator stacks
+Note : Returns false if `root` is nullptr or has a single node. Stops when `i >= j`, so it assumes distinct node values (two distinct nodes with equal values summing to k will not match). Sum `i + j` may overflow 32-bit int for extreme values.
 */
 bool findTarget(TreeNode *root, int k)
 {

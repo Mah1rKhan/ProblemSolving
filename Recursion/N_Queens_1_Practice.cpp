@@ -1,3 +1,24 @@
+/*
+Problem Description : Place N chess queens on an N x N chessboard such that no two queens attack each other (no two queens share the same row, column, or diagonal). Return all distinct valid board configurations, using 'Q' for a queen and '.' for an empty cell.
+
+for ex.
+n = 4
+
+Valid Configurations (2 solutions) :
+Sol 1:
+..Q.
+Q...
+...Q
+.Q..
+
+Sol 2:
+.Q..
+...Q
+Q...
+..Q.
+
+Note : Returns an empty list when no valid configuration exists (for example, n = 2 or n = 3). For n = 0, returns one empty board; negative n is invalid (causes vector length_error).
+*/
 #include <iostream>
 #include <vector>
 #include <string>
@@ -78,6 +99,12 @@ void solve(int col, vector<vector<string>> &result, vector<string> &board)
 }
 
 
+/*
+Algorithm Used : Recursion and Backtracking (Column-by-Column Queen Placement with Linear Safety Check)
+Time Complexity : O(N! * N^2) in the worst case, where N is the board size (at most O(N!) valid/partial placement states explored across N columns, with N calls to O(N) isSafe per state, plus O(S * N^2) to copy S valid boards)
+Aux. Space Req. : O(N^2) for the N x N board and O(N) for the recursion stack (plus O(S * N^2) for the returned result storing S valid boards)
+Note : solve omits a return statement after col == board.size(), relying on isSafe returning false for every row once all N columns already have a queen placed (note that isSafe inspects board[row][N], the null terminator of std::string, before scanning left). Assumes n >= 0.
+*/
 vector<vector<string>> solveNQueens(int n)
 {
     vector<vector<string>> result;

@@ -1,8 +1,14 @@
 /*
+Problem Description : Given an integer array, find and return all unique triplets [a, b, c] from distinct indices whose sum is 0.
 
-Program Name : 3 Sum
-Program Description : Return list of all triplets whose sum is 0
+for ex.
+arr = [-1, 0, 1, 2, -1, -4]
 
+output :
+-1 -1 2
+-1 0 1
+
+Note : Duplicate triplets are not allowed in the output, and the same array index cannot be reused within a triplet. Negative numbers and duplicate values in the input are supported. Returns an empty list if fewer than 3 elements exist or no valid triplet sums to 0. Note that threeSum3 sorts the input array in-place.
 */
 #include <iostream>
 #include <set>
@@ -32,10 +38,10 @@ void display(vector<vector<int>> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^3)
-   Auxiliary Space Requirement : O(2 * unique triplets)
-   Intuition : Find every triplet and check if the sum is 0 and use set for unique triplets
+Algorithm Used : Brute Force (Three Nested Loops with Set Deduplication)
+Time Complexity : O(N^3 * log K) where N is the size of arr and K is the number of unique zero-sum triplets (O(N^3) triplet checks, with O(log K) std::set insertion per valid triplet)
+Aux. Space Req. : O(K) for the deduplication set (excluding the output list)
+Note : Returns an empty list if arr.size() < 3. Sum arr[i] + arr[j] + arr[k] may overflow 32-bit int for large values.
 */
 
 vector<vector<int>> threeSum1(vector<int> &arr)
@@ -65,11 +71,10 @@ vector<vector<int>> threeSum1(vector<int> &arr)
 }
 
 /*
-2. Algorithm Used : Better 
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(N) + O(2 * unique triplets) 
-   Intuition : Find all the pairs and check if the third element is present or not by using hashset
-
+Algorithm Used : Better (Hashing with Unordered Set and Set Deduplication)
+Time Complexity : O(N^2 * log K) on average where N is the size of arr and K is the number of unique zero-sum triplets (O(N^3) worst case due to hash collisions)
+Aux. Space Req. : O(N + K) for the hash set and deduplication set (excluding the output list)
+Note : Returns an empty list if arr.size() < 3. Sum arr[i] + arr[j] may overflow 32-bit int for large values.
 */
 
 vector<vector<int>> threeSum2(vector<int> &arr)
@@ -97,11 +102,10 @@ vector<vector<int>> threeSum2(vector<int> &arr)
 }
 
 /*
-3. Algorithm Used : Optimal 
-   Time Complexity : ~ O(NlogN) + O(N^2)
-   Auxiliary Space Requirement : O(unique triplets) 
-   Intuition : Use three pointer approach in sorted array
-
+Algorithm Used : Optimal (Sorting + Two Pointers)
+Time Complexity : O(N^2) where N is the size of arr (O(N log N) for sorting + O(N^2) for two-pointer scan)
+Aux. Space Req. : O(log N) for std::sort recursion stack (excluding the output list of K unique triplets)
+Note : Modifies arr in-place by sorting it. Returns an empty list if arr.size() < 3. Sum arr[i] + arr[j] + arr[k] may overflow 32-bit int for large values.
 */
 
 vector<vector<int>> threeSum3(vector<int> &arr)

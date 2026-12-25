@@ -1,7 +1,12 @@
 /*
-Problem Name : Delete all occurences of key in a DLL
-Problem Description : Given a DLL and a key value , delete all the occurence of key value in DLL
-and return the updated LL
+Problem Description : Given the head of a doubly linked list and an integer key, delete every node whose value equals key and return the updated head of the doubly linked list.
+
+for ex.
+head = 0 <-> 0 <-> 1 <-> 0 <-> 2 <-> 0, key = 0
+
+1 <-> 2
+
+Note : Modifies the doubly linked list in-place and frees deleted nodes. Handles empty lists (head == nullptr), key appearing at the head or tail, consecutive occurrences, and cases where all nodes equal key (returning nullptr) or key is absent.
 */
 
 #include <iostream>
@@ -50,10 +55,10 @@ ListNode *arrayToLL(vector<int> &arr)
 }
 
 /*
-Intuition : do as what said in the problem while keeping in mind the edge cases and handling pointers carefully
-Algorithm Used : Optimal
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
+Algorithm Used : Single-Pass In-Place Pointer Relinking (Doubly Linked List Traversal)
+Time Complexity : O(N), where N is the number of nodes in the doubly linked list
+Aux. Space Req. : O(1)
+Note : Mutates the list in-place and frees removed nodes with delete. Assumes the initial head has head->prev == nullptr; returns nullptr if head is nullptr or all nodes match key.
 */
 
 ListNode *deleteAllOccurences(ListNode *head, int key)

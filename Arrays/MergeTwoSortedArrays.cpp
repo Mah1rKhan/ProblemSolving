@@ -1,3 +1,15 @@
+/*
+Problem Description : Given two sorted integer arrays arr1 and arr2, merge them into a single sorted array and return the new array.
+
+for ex.
+arr1 = {2, 4, 6, 7, 10, 12, 13}
+arr2 = {1, 3, 5, 6, 7, 8, 9, 11}
+
+Merged array = {1, 2, 3, 4, 5, 6, 6, 7, 7, 8, 9, 10, 11, 12, 13}
+
+Note : Both input arrays must be sorted in non-decreasing order. Duplicate elements from both arrays are preserved, input arrays are not modified, and empty input arrays are handled properly.
+*/
+
 #include <iostream>
 using namespace std;
 
@@ -10,6 +22,12 @@ void display(vector<int> &arr)
     cout << endl;
 }
 
+/*
+Algorithm Used : Two Pointers
+Time Complexity : O(M + N), where M is the size of arr1 and N is the size of arr2
+Aux. Space Req. : O(M + N) (for the returned merged array; O(1) extra space excluding output)
+Note : Requires both input arrays to be sorted in non-decreasing order.
+*/
 vector<int> merge(vector<int> &arr1, vector<int> &arr2)
 {
     int m = arr1.size(), n = arr2.size();

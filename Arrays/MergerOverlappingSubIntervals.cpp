@@ -1,8 +1,12 @@
 /*
-Program Name : Merge Overlapping SubIntervals
-Program Description : Given multiple intervals , merge the intervals such that merged interval
-contain all elements of both the interval
-Note : The intervals are given in random order
+Problem Description : Given a list of intervals {start, end}, merge all overlapping intervals and return the resulting list of non-overlapping intervals.
+
+for ex.
+intervals = {{1, 4}, {4, 8}, {10, 12}, {0, 3}}
+
+Merged intervals = {{0, 8}, {10, 12}}
+
+Note : Intervals may be given in any order, and touching endpoints (e.g., {1, 4} and {4, 8}) are treated as overlapping and merged. Assumes each interval has 2 elements with start <= end; empty input returns an empty list.
 */
 
 #include <iostream>
@@ -34,10 +38,10 @@ void displayIntervals(vector<vector<int>> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N log N) + O(2N)
-   Auxiliary Space Requirement : O(N)
-   Intuition : Sort the intervals and start iterating over them and merge overlapping ones
+Algorithm Used : Brute Force (Sorting + Nested Overlap Check)
+Time Complexity : O(N log N), where N is the number of intervals (sorting takes O(N log N) and the nested loop skips already-merged intervals in O(N) total)
+Aux. Space Req. : O(N) (for the output vector, plus O(log N) for std::sort recursion stack; O(log N) extra excluding output)
+Note : Modifies the input intervals vector in-place by sorting it.
 */
 
 vector<vector<int>> mergeIntervals1(vector<vector<int>> &intervals)
@@ -76,10 +80,10 @@ vector<vector<int>> mergeIntervals1(vector<vector<int>> &intervals)
 }
 
 /*
-1. Algorithm Used : Better
-   Time Complexity : O(N log N) + O(N)
-   Auxiliary Space Requirement : O(N)
-   Intuition : Sort the intervals and start iterating over them and merge overlapping ones
+Algorithm Used : Optimal (Sorting + Single Pass Merge)
+Time Complexity : O(N log N), where N is the number of intervals (dominated by sorting; merging takes O(N))
+Aux. Space Req. : O(N) (for the output vector, plus O(log N) for std::sort recursion stack; O(log N) extra excluding output)
+Note : Modifies the input intervals vector in-place by sorting it.
 */
 
 vector<vector<int>> mergeIntervals2(vector<vector<int>> &intervals)

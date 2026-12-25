@@ -1,3 +1,17 @@
+/*
+Problem Description : Given an M x N 2D matrix, return all elements of the matrix in clockwise spiral order starting from the top-left corner.
+
+for ex.
+matrix :
+1 2 3
+8 9 4
+7 6 5
+
+Output :
+1 2 3 4 5 6 7 8 9
+
+Note : Assumes a non-empty matrix (M >= 1, N >= 1). The implementation in spiralOrder does not re-check boundary conditions before the bottom and left sweeps, so uneven rectangular matrices (such as 1 x N or M x 1) can produce duplicate elements.
+*/
 #include <iostream>
 using namespace std;
 
@@ -18,15 +32,12 @@ void display(vector<vector<int>> &matrix)
     }
 }
 
-// Steps
-// 1. i -> left to right, arr[top][i], top++
-
-// 2. i-> top to bottom, arr[i][left], right--
-
-// 3. i-> right to left, arr[bottom][i], bottom--
-
-// 4. i-> bottom to top, arr[i][left], left++
-
+/*
+Algorithm Used : Layer-by-Layer Boundary Traversal (Four Pointers)
+Time Complexity : O(M * N), where M is the number of rows and N is the number of columns
+Aux. Space Req. : O(1) excluding the output vector (O(M * N) for the returned result)
+Note : Assumes a non-empty matrix (M >= 1, N >= 1). Because the bottom-row and left-column loops do not re-check top <= bottom and left <= right after top++ and right--, uneven rectangular matrices (e.g., single row or single column) can revisit and duplicate elements.
+*/
 vector<int> spiralOrder(vector<vector<int>> &matrix)
 {
     vector<int> ans;

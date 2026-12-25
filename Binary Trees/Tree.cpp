@@ -1,3 +1,21 @@
+/*
+Problem Description : Given the root of a binary tree, perform Inorder (Left, Root, Right),
+Preorder (Root, Left, Right), and Postorder (Left, Right, Root) traversals and print the node values.
+
+for ex.
+Tree :
+      1
+     / \
+    2   3
+   / \ / \
+  4  5 6  7
+
+Inorder   : 4 2 5 1 6 3 7
+Preorder  : 1 2 4 5 3 6 7
+Postorder : 4 5 2 6 7 3 1
+
+Note : An empty tree (root == nullptr) prints nothing. Each traversal prints values directly to standard output separated by spaces.
+*/
 #include <iostream>
 using namespace std;
 
@@ -16,15 +34,14 @@ public:
     }
 };
 
-/*
-Algorithm Used : Depth first search (DFS)
-Time Complexity : O(N)
-Aux. Space Req. : O(log N )
-*/
-
 // 1. Left subtree
 // 2. Root node
 // 3. Right subtree
+/*
+Algorithm Used : Depth First Search (DFS) - Recursive Inorder Traversal
+Time Complexity : O(N), where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H) for recursion stack, where H is the height of the tree (O(log N) balanced, O(N) worst case for a skewed tree)
+*/
 void traverseInorder(TreeNode *root)
 {
     if (root != nullptr)
@@ -38,7 +55,11 @@ void traverseInorder(TreeNode *root)
 // 1. Root node
 // 2. Left subtree
 // 3. Right subtree
-
+/*
+Algorithm Used : Depth First Search (DFS) - Recursive Preorder Traversal
+Time Complexity : O(N), where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H) for recursion stack, where H is the height of the tree (O(log N) balanced, O(N) worst case for a skewed tree)
+*/
 void traversePreorder(TreeNode *root)
 {
     if (root != nullptr)
@@ -52,7 +73,11 @@ void traversePreorder(TreeNode *root)
 // 1. Left subtree
 // 2. Right subtree
 // 3. Root node
-
+/*
+Algorithm Used : Depth First Search (DFS) - Recursive Postorder Traversal
+Time Complexity : O(N), where N is the number of nodes in the binary tree
+Aux. Space Req. : O(H) for recursion stack, where H is the height of the tree (O(log N) balanced, O(N) worst case for a skewed tree)
+*/
 void traversePostorder(TreeNode *root)
 {
     if (root != nullptr)

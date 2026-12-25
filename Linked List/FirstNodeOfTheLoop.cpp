@@ -1,7 +1,12 @@
 /*
-Problem Name : First ListNode of the loop in Linked List / Linked List Cycle 2
-Problem Description : Given a linked list , if there is a loop in the linked list , return the starting point of the loop
-Otherwise return nullptr
+Problem Description : Given the head of a singly linked list, return the first node where a cycle (loop) begins if a cycle exists; otherwise return nullptr.
+
+for ex.
+List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 4 (7 points back to 4)
+
+Output : Node with data 4
+
+Note : Returns nullptr if the list is empty (head == nullptr) or contains no cycle. Identifies the cycle start by node pointer address, not node data. Supports self-loops.
 */
 
 #include <iostream>
@@ -28,14 +33,11 @@ public:
 };
 
 /*
-Intuition : Store all nodes in a map , whenever we find that a node is repeated in the iteration , we know that there is
-a cycle in the LL , the first node that gets repeated is the starting point of the loop
-
-Algorithm Used : Brute Force
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
+Algorithm Used : Hash Map (Visited Node Address Tracking)
+Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the number of nodes in the linked list
+Aux. Space Req. : O(N) for the unordered_map storing visited node pointers
+Note : Returns nullptr if the list is empty or has no cycle.
 */
-
 ListNode *getCycleStartPoint1(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)
@@ -59,20 +61,11 @@ ListNode *getCycleStartPoint1(ListNode *head)
 }
 
 /*
-Intuition : This algorithm is similar to Detection of loop in LL cycle and is also a combinationation of optimal soln
-for intersection of Two linked lists
-
-1. Detect loop using two pointers , slow and fast
-2. When loop is detected , we whole loop as a separate LL and non Looped LL as separate LL
-3. We find the intersecting node of the both LL , that is the node where Non Looped LL ends , and Loop starts which is the
-starting point of the Loop
-
-This algorithm can also be proved Mathematically
-
-Algorithm Used : Optimal
-Time Complexity : ~ O(2N)
+Algorithm Used : Floyd's Cycle Detection (Slow and Fast Pointers)
+Time Complexity : O(N), where N is the number of nodes in the linked list (phase 1 detects the meeting point and phase 2 locates the cycle start)
+Aux. Space Req. : O(1)
+Note : Returns nullptr if the list is empty or has no cycle. Does not modify the linked list.
 */
-
 ListNode *getCycleStartPoint2(ListNode *head)
 {
     if (head == nullptr || head->next == nullptr)

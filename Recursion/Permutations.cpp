@@ -1,6 +1,18 @@
 /*
-Problem Name : Find all Permutations of a given Array/String
-Problem Description : Given an array/string , generate all the possible permutations of the array/string
+Problem Description : Given an array of integers, generate and return all possible permutations (arrangements) of its elements.
+
+for ex.
+arr = {1, 2, 3}
+
+Permutations :
+1 2 3
+1 3 2
+2 1 3
+2 3 1
+3 1 2
+3 2 1
+
+Note : Treats elements by index rather than value, so duplicate elements in arr produce duplicate permutations. For an empty array, returns a list containing one empty permutation {{}}.
 */
 
 #include <iostream>
@@ -22,10 +34,6 @@ void display(vector<vector<int>> &arr)
         display(row);
     }
 }
-
-/*
-Intuition : Write Intuition here
-*/
 
 void f1(vector<int> &arr, vector<bool> &visited, vector<int> &permutation, vector<vector<int>> &ans)
 {
@@ -50,6 +58,12 @@ void f1(vector<int> &arr, vector<bool> &visited, vector<int> &permutation, vecto
     }
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Visited Boolean Array)
+Time Complexity : O(N! * N), where N is arr.size() (generates N! permutations, scanning N elements at each recursive call and copying N elements per completed permutation)
+Aux. Space Req. : O(N) for the visited array, current permutation vector, and recursion call stack (plus O(N! * N) for the returned ans matrix storing all N! permutations)
+Note : Does not deduplicate when arr contains repeated values.
+*/
 vector<vector<int>> permutations1(vector<int> &arr)
 {
     vector<vector<int>> ans;

@@ -1,3 +1,14 @@
+/*
+Problem Description : Implement core insertion and deletion operations on a Doubly Linked List (DLL): inserting at the beginning, at the end, at a given 1-based position, or before a target value; and deleting from the beginning, from the end, at a given 1-based position, or all nodes matching a target value.
+
+for ex.
+arr = [11, 12, 5, 7, 3, 2, 11]
+Operation : deleteValue(head, 11)
+
+12 5 7 3 2
+
+Note : Position-based operations (insertAtPos, deleteAtPos) use 1-based indexing. insertBeforeVal inserts before the first occurrence of val, whereas deleteValue deletes all occurrences of val. All operations handle empty lists (head == nullptr) and modify the list in-place, returning the updated head pointer.
+*/
 #include <iostream>
 using namespace std;
 
@@ -52,6 +63,12 @@ ListNode *arrToDoublyLinkedList(vector<int> &arr)
     return head;
 }
 
+/*
+Algorithm Used : Head Pointer Insertion in Doubly Linked List
+Time Complexity : O(1)
+Aux. Space Req. : O(1)
+Note : Handles empty list (head == nullptr) by returning a new single-node list. Assumes head is the first node of the list (head->prev == nullptr).
+*/
 ListNode *insertAtBegin(ListNode *head, int x)
 {
     if (head == nullptr)
@@ -64,6 +81,12 @@ ListNode *insertAtBegin(ListNode *head, int x)
     return temp;
 }
 
+/*
+Algorithm Used : Linear Traversal to Tail and Insertion in Doubly Linked List
+Time Complexity : O(N), where N is the number of nodes in the doubly linked list (O(1) if head == nullptr)
+Aux. Space Req. : O(1)
+Note : Handles empty list (head == nullptr) by returning a new single-node list.
+*/
 ListNode *insertAtEnd(ListNode *head, int x)
 {
     if (head == nullptr)
@@ -84,6 +107,12 @@ ListNode *insertAtEnd(ListNode *head, int x)
     return head;
 }
 
+/*
+Algorithm Used : Positional Traversal and Pointer Relinking in Doubly Linked List
+Time Complexity : O(min(pos, N)) (O(N) worst case), where N is the number of nodes in the doubly linked list
+Aux. Space Req. : O(1)
+Note : Uses 1-based positioning (1 <= pos <= N + 1). If head == nullptr and pos != 1, or if pos > N + 1, returns head unchanged. Passing pos <= 0 on a non-empty list skips the loop and inserts after head (position 2).
+*/
 ListNode *insertAtPos(ListNode *head, int pos, int x)
 {
     if (head == nullptr)
@@ -127,6 +156,12 @@ ListNode *insertAtPos(ListNode *head, int pos, int x)
     return head;
 }
 
+/*
+Algorithm Used : Linear Search and Pointer Relinking in Doubly Linked List
+Time Complexity : O(N) worst case, where N is the number of nodes in the doubly linked list (O(1) if head->data == val)
+Aux. Space Req. : O(1)
+Note : Inserts before the first occurrence of val only. Returns head unchanged if head == nullptr or val is not found in the list.
+*/
 ListNode *insertBeforeVal(ListNode *head, int val, int x)
 {
     if (head == nullptr)
@@ -160,6 +195,12 @@ ListNode *insertBeforeVal(ListNode *head, int val, int x)
     return head;
 }
 
+/*
+Algorithm Used : Head Pointer Removal in Doubly Linked List
+Time Complexity : O(1)
+Aux. Space Req. : O(1)
+Note : Safely handles empty (head == nullptr) and single-node lists, freeing the removed node and returning nullptr when the list becomes empty.
+*/
 ListNode *deleteAtBegin(ListNode *head)
 {
     if (head == nullptr)
@@ -179,6 +220,12 @@ ListNode *deleteAtBegin(ListNode *head)
     return head;
 }
 
+/*
+Algorithm Used : Linear Traversal to Second-to-Last Node and Tail Removal
+Time Complexity : O(N), where N is the number of nodes in the doubly linked list (O(1) if the list has 0 or 1 node)
+Aux. Space Req. : O(1)
+Note : Safely handles empty and single-node lists, freeing the removed node and returning nullptr when the list becomes empty.
+*/
 ListNode *deleteAtEnd(ListNode *head)
 {
     if (head == nullptr)
@@ -204,6 +251,12 @@ ListNode *deleteAtEnd(ListNode *head)
     return head;
 }
 
+/*
+Algorithm Used : Positional Traversal and Node Unlinking in Doubly Linked List
+Time Complexity : O(min(pos, N)) (O(N) worst case), where N is the number of nodes in the doubly linked list
+Aux. Space Req. : O(1)
+Note : Uses 1-based positioning (1 <= pos <= N). Returns head unchanged if head == nullptr or pos > N. Passing pos <= 0 on a list with at least 2 nodes skips the loop and deletes the second node (head->next).
+*/
 ListNode *deleteAtPos(ListNode *head, int pos)
 {
     if (head == nullptr)
@@ -241,6 +294,12 @@ ListNode *deleteAtPos(ListNode *head, int pos)
     return head;
 }
 
+/*
+Algorithm Used : Single-Pass Linear Scan and In-Place Node Removal
+Time Complexity : O(N), where N is the number of nodes in the doubly linked list
+Aux. Space Req. : O(1)
+Note : Deletes ALL occurrences of val in the list (handling consecutive leading matches and interior/tail matches). Frees deleted nodes and returns nullptr if the list is empty or all nodes match val.
+*/
 ListNode *deleteValue(ListNode *head, int val)
 {
     while (head != nullptr && head->data == val)

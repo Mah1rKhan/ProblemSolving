@@ -1,3 +1,13 @@
+/*
+Problem Description : Given a sorted array of integers and a target value x, find and return the 0-based index of x in the array. Return -1 if x is not found.
+
+for ex.
+arr = [2, 4, 6, 8, 10, 12], x = 8
+
+Index : 3
+
+Note : Uses 0-based indexing. Input array must be sorted in ascending (non-decreasing) order. If duplicate elements match x, any matching index may be returned.
+*/
 #include <iostream>
 using namespace std;
 
@@ -34,12 +44,24 @@ int bSR(vector<int> &arr, int x, int low, int high)
     }
 }
 
+/*
+Algorithm Used : Binary Search (Recursive)
+Time Complexity : O(log N), where N = arr.size()
+Aux. Space Req. : O(log N) (for the recursion call stack)
+Note : Requires arr to be sorted in ascending order. `mid = (low + high) / 2` may overflow for very large indices. Bug in this code: passes `high = n` instead of `n - 1` to `bSR`, causing an out-of-bounds read at `arr[n]` when arr is empty or x is greater than all elements.
+*/
 int binarySearchRecursive(vector<int> &arr, int x)
 {
     int n = arr.size();
     return bSR(arr, x, 0, n);
 }
 
+/*
+Algorithm Used : Binary Search (Iterative)
+Time Complexity : O(log N), where N = arr.size()
+Aux. Space Req. : O(1)
+Note : Requires arr to be sorted in ascending order. Handles an empty array safely by returning -1. `mid = (low + high) / 2` may overflow for very large indices.
+*/
 int binarySearchIterative(vector<int> &arr, int x)
 {
     int low = 0;

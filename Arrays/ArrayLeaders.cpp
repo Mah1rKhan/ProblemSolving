@@ -1,12 +1,16 @@
+/*
+Problem Description : Given an integer array, find all the leader elements in it.
+An element is called a leader if every element to its right is strictly smaller than it.
+
+for ex.
+arr = [10, 22, 12, 3, 0, 6]
+
+Leaders : [22, 12, 6]
+
+Note : The last element of a non-empty array is always a leader because there are no elements to its right. Duplicate maximums are not both leaders (if an equal element appears to the right, the earlier one is not a leader). Leaders are returned in left-to-right order, and an empty array returns an empty vector.
+*/
 #include <iostream>
 using namespace std;
-
-/*
-Program Name : Array Leaders
-Program Description : Find all the leaders in an array
-Leader : An element of array is said to be a leader when all elements to its right are smaller than itself
-Note : The last element of array is always a leader
-*/
 
 void display(vector<int> &arr)
 {
@@ -18,10 +22,9 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Check every element ahead of current element
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(N^2), where N is the size of arr
+Aux. Space Req. : O(1) excluding the output vector (O(N) worst case including result)
 */
 vector<int> arrayLeaders1(vector<int> &arr)
 {
@@ -47,10 +50,10 @@ vector<int> arrayLeaders1(vector<int> &arr)
 }
 
 /*
-2. Algorithm Used : Optimal
-   Time Complexity : O(2N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Start from right , find max element , every max element is a leader
+Algorithm Used : Right-to-Left Running Maximum
+Time Complexity : O(N), where N is the size of arr (single backward pass plus reversing result)
+Aux. Space Req. : O(1) excluding the output vector (O(N) worst case including result)
+Note : Initializes MAX to INT_MIN and checks arr[i] > MAX, so an element equal to INT_MIN will be skipped if no larger element to its right has updated MAX yet.
 */
 vector<int> arrayLeaders2(vector<int> &arr)
 {

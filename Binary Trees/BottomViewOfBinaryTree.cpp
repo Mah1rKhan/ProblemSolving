@@ -1,6 +1,17 @@
 /*
-Problem Name : Bottom view of a binary tree
-Problem Description : Given the root of a binary tree, find the Bottom view nodes of the binary tree
+Problem Description : Given the root of a binary tree, return the nodes visible in its bottom view, ordered from leftmost to rightmost horizontal position.
+
+for ex.
+Binary Tree :
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+
+Bottom View : [4, 2, 6, 3, 7]
+
+Note : Nodes are ordered by vertical line (horizontal distance from root, from smallest to largest). When multiple nodes share the same vertical line and depth (such as 5 and 6 at line 0), the rightmost/later node in level-order traversal is kept. Returns an empty vector if the tree is empty.
 */
 #include <iostream>
 #include <map>
@@ -31,12 +42,10 @@ void display(vector<int> &arr)
 }
 
 /*
-Intuition : Use vertical traversal of tree concept and top view concept
-If another node comes at that line, replace the previous node with new node
-Map will store nodes from left most line number (lowest) to right most line number (highest)
-
-Time Complexity : O(N)
-Aux. Space Req. : O(2N)
+Algorithm Used : Breadth First Search (BFS / Level Order Traversal) with Vertical Line Mapping
+Time Complexity : O(N log W), where N is the number of nodes and W <= N is the number of distinct vertical lines (O(N log N) worst case due to `std::map` lookups/insertions)
+Aux. Space Req. : O(N) (queue holds up to O(N) nodes at a level, plus `std::map` and output vector of size W <= N)
+Note : Returns an empty vector if `root` is nullptr. Because BFS processes each level from left to right and overwrites `mpp[line]`, ties at the same vertical line and depth keep the rightmost node.
 */
 vector<int> getBottomView(TreeNode *root)
 {

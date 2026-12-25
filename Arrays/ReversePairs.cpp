@@ -1,10 +1,13 @@
 /*
+Problem Description : Given an integer array, count the total number of reverse pairs in the array. A reverse pair is a pair of indices (i, j) such that i < j and arr[i] > 2 * arr[j].
 
-Program Name : Reverse Pairs
-Program Description : Find count of all reverse pairs in a given array
+for ex.
+arr = {40, 25, 19, 12, 9, 6, 2}
 
-A reverse pair is a pair (a[i],a[j]) where i < j and a[i] > 2*a[j]
+Output :
+15
 
+Note : Uses 0-based indexing with strictly i < j. Works with negative numbers, zero, and duplicate values. Large values require 64-bit multiplication for 2 * arr[j] to prevent 32-bit integer overflow.
 */
 
 #include <iostream>
@@ -20,12 +23,11 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use nested loops to find all the reverse pairs , increase count as per condition
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(N^2), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Casts elements to long long before doubling, avoiding 32-bit integer overflow.
 */
-
 int reversePairs1(vector<int> &arr)
 {
     int count = 0;
@@ -58,14 +60,11 @@ int mergeSort(vector<int> &arr);
 
 
 /*
-2. Algorithm Used : Optimal
-   Time Complexity : O(N log N)
-   Auxiliary Space Requirement : O(N), if we dont want to alter the original array then O(2N) 
-   Note : the Extra O(N) in above is for copy array in case we dont want to alter original array
-   Intuition : Use merge sort concept , count all the reverse pairs in divided array using two
-   pointer approach
+Algorithm Used : Modified Merge Sort (Divide and Conquer with Two Pointers)
+Time Complexity : O(N log N), where N is the size of the array
+Aux. Space Req. : O(N) (for the copy of the input array, temporary merge vector, and O(log N) recursion stack)
+Note : Copies the input array so the original array is not modified. The helper countPairs computes 2 * arr[right] using 32-bit int arithmetic, which risks integer overflow when arr[right] > INT_MAX / 2 or < INT_MIN / 2 (and prints each reverse pair found).
 */
-
 int reversePairs2(vector<int> &arr)
 {
     vector<int> copyArr(arr.begin(), arr.end());

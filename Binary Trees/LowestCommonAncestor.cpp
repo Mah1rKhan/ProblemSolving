@@ -1,11 +1,19 @@
 /*
-Problem Name : Find lowest/closest common ancestor
-Problem Description : Given the root of a binary tree and two nodes p and q, find the lowest/closest
-common ancestor in the tree
+Problem Description : Given the root of a binary tree and two nodes p and q, find their lowest (closest) common ancestor (LCA) in the tree. The LCA is the lowest node that has both p and q as descendants.
 
-A lowest/closest common ancestor is the first intersection found when we traverse from both nodes from
-bottom to top order
-Note : A node itself can be its closest common ancestor
+for ex.
+        1
+       / \
+      2   3
+     / \ / \
+    4  5 6  7
+        \
+         8
+p = 4, q = 8
+
+2
+
+Note : A node is allowed to be a descendant of itself (if p is an ancestor of q, p is the LCA). Nodes are matched by pointer rather than value, and both p and q are assumed to exist in the tree. If the tree is empty (root == nullptr), returns nullptr.
 */
 #include <iostream>
 using namespace std;
@@ -26,15 +34,10 @@ public:
 };
 
 /*
-Intuition : Use concept
-If node p exists below left/right side we say it exists
-If node q exists below left/right side we say it exists
-
-The node below which both the nodes exist is the closest/lowest ancestor
-We can implement this using recursive traversal
-
-Time Complexity : O(N)
-Aux. Space Req. : O(height)
+Algorithm Used : Recursive Depth First Search (Postorder DFS)
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited at most once)
+Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
+Note : Assumes both p and q exist in the tree; if only one of p or q exists in the tree, this implementation returns that existing node instead of nullptr because it short-circuits on root == p || root == q. Returns nullptr if root is nullptr.
 */
 TreeNode *getLowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
 {

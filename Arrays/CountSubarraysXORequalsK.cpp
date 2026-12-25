@@ -1,3 +1,13 @@
+/*
+Problem Description : Given an integer array and an integer k, find the total number of contiguous subarrays whose bitwise XOR of all elements equals k.
+
+for ex.
+arr = [4, 2, 2, 6, 4], k = 6
+
+Count : 4 (subarrays are [4, 2], [4, 2, 2, 6, 4], [2, 2, 6], [6])
+
+Note : A subarray is contiguous and single-element subarrays are included. Empty subarrays are not counted (an empty input array returns 0). See the Note on subarrayXOR3 regarding k = 0.
+*/
 #include <iostream>
 #include <bitset>
 #include <unordered_map>
@@ -12,6 +22,11 @@ void display(vector<int> &arr)
     cout << endl;
 }
 
+/*
+Algorithm Used : Brute Force (Three Nested Loops)
+Time Complexity : O(N^3), where N is the size of arr
+Aux. Space Req. : O(1)
+*/
 int subarrayXOR1(vector<int> &arr, int k)
 {
     int count = 0;
@@ -38,6 +53,11 @@ int subarrayXOR1(vector<int> &arr, int k)
     return count;
 }
 
+/*
+Algorithm Used : Brute Force / Running Subarray XOR (Nested Loops)
+Time Complexity : O(N^2), where N is the size of arr
+Aux. Space Req. : O(1)
+*/
 int subarrayXOR2(vector<int> &arr, int k)
 {
     int n = arr.size();
@@ -60,6 +80,12 @@ int subarrayXOR2(vector<int> &arr, int k)
 }
 
 
+/*
+Algorithm Used : Prefix XOR with Hash Map (unordered_map)
+Time Complexity : O(N) average case (O(N^2) worst case due to hash collisions), where N is the size of arr
+Aux. Space Req. : O(N) for storing prefix XOR frequencies in the unordered_map
+Note : Fails when k == 0 because mpp[XOR]++ is executed before looking up x = XOR ^ k; when k == 0, x equals XOR, so every element falsely counts itself as a match. Works correctly when k != 0.
+*/
 int subarrayXOR3(vector<int> &arr, int k)
 {
     int n = arr.size();

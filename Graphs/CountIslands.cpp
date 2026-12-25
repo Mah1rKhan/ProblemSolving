@@ -1,3 +1,19 @@
+/*
+Problem Description : Given an N x M grid of 1s (land) and 0s (water), count the total number of islands.
+An island is formed by connecting adjacent land cells in all 8 directions (horizontally, vertically, and diagonally).
+
+for ex.
+grid :
+1 1 0 1 1
+1 1 0 0 0
+0 0 0 0 0
+1 1 0 1 1
+
+No. of Islands : 4
+
+Note : Uses 8-directional connectivity (horizontal, vertical, and diagonal).
+Assumes the grid is non-empty (N >= 1, M >= 1); an empty grid causes out-of-bounds access on grid[0].
+*/
 #include <iostream>
 using namespace std;
 
@@ -49,8 +65,10 @@ void bfs(vector<vector<int>> &grid, int row, int col, vector<vector<int>> &visit
 }
 
 /*
-Time Complexity : O(M*N)
-Aux. Space Req. : O(M*N)
+Algorithm Used : Breadth First Search (BFS) on 2D Grid (8-Directional Connected Components)
+Time Complexity : O(N * M), where N is the number of rows and M is the number of columns
+Aux. Space Req. : O(N * M), for the visited matrix and BFS queue
+Note : Assumes grid has at least one row (grid.size() >= 1); does not mutate the input grid.
 */
 
 int countIslands(vector<vector<int>> &grid)

@@ -1,6 +1,18 @@
 /*
-Problem Name : Find the Kth smallest node in BST
-Problem Description : Given the root of a BST , and an integer k , find the kth smalles node present in BST
+Problem Description : Given the root of a Binary Search Tree (BST) and a 1-based integer k, find and return the kth smallest element in the BST. Return -1 if k is out of range.
+
+for ex.
+BST:
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12 18
+k = 3
+
+3rd smallest element = 8 (sorted order: 2, 5, 8, 10, 12, 15, 18)
+
+Note : k is 1-based (k = 1 is the smallest element). Returns -1 if the tree is empty, k <= 0, or k > N (number of nodes). Uses -1 as the "not found" sentinel, so a node value of -1 cannot be distinguished from an invalid k (and prevents early exit in kthSmallestElement1).
 */
 
 #include <iostream>
@@ -63,17 +75,6 @@ TreeNode *buildTree(vector<int> &data)
     return root;
 }
 
-/*
-Intuition : Use in order traversal to traverse elements in sorted order, decrement k for each node visited
-when k becomes zero , we reach the kth smallest value node in BST
-
-In a BST , the inorder traversal always traverses/gives values in sorted order
-as in a BST, left values < root value < right values , and in order traversal traverses
-left nodes , root nodes, right nodes
-
-Time Complexity : O(logN)
-Aux. Space Req. : O(height)
-*/
 void kthSmallest(TreeNode *root, int &k, int &ans)
 {
     if (root == nullptr || ans != -1)
@@ -89,6 +90,12 @@ void kthSmallest(TreeNode *root, int &k, int &ans)
     kthSmallest(root->right, k, ans);
 }
 
+/*
+Algorithm Used : Recursive Inorder Traversal
+Time Complexity : O(H + k) when 1 <= k <= N and the kth value is not -1 (O(N) in the worst case), where N is the number of nodes and H is the height of the BST
+Aux. Space Req. : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST) for the recursion call stack
+Note : Uses 1-based k. Returns -1 if root == nullptr, k <= 0, or k > N. Uses ans != -1 as the early-exit condition in kthSmallest, so if the kth smallest node has value -1 it continues traversing the remaining nodes and returns -1 (indistinguishable from "not found").
+*/
 int kthSmallestElement1(TreeNode *root, int k)
 {
     int ans = -1, count = 0;
@@ -96,12 +103,6 @@ int kthSmallestElement1(TreeNode *root, int k)
     return ans;
 }
 
-/*
-Intuition : Do the same as above but using morris traversal to avoid aux. space req.
-
-Time Complexity : O(N)
-Aux. Space Req. : O(1)
-*/
 void inOrder(TreeNode *root, int k, int &ans)
 {
     TreeNode *curr = root;
@@ -144,6 +145,12 @@ void inOrder(TreeNode *root, int k, int &ans)
     }
 }
 
+/*
+Algorithm Used : Morris Inorder Traversal
+Time Complexity : O(N), where N is the number of nodes in the BST (traverses all nodes to restore all temporary threaded pointers)
+Aux. Space Req. : O(1)
+Note : Uses 1-based k. Temporarily threads right pointers of inorder predecessors during traversal and restores them before returning. Returns -1 if root == nullptr, k <= 0, or k > N. Assumes -1 is not needed to distinguish a valid node value from "not found".
+*/
 int kthSmallestElement2(TreeNode *root, int k)
 {
     int ans = -1;

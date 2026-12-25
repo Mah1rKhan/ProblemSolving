@@ -1,9 +1,18 @@
 /*
-Problem Name : Merge K Sorted Lists
-Problem Description : Given a vector containing the heads of K sorted Lists , merge all k sorted Lists
-into a single sorted list and return the merged list
-*/
+Problem Description : Given a vector containing the heads of k sorted singly linked lists, merge all k lists into a single sorted linked list and return its head.
 
+for ex.
+lists = [
+  1 -> 2 -> 4 -> 8 -> 16,
+  1 -> 3 -> 9 -> 27,
+  1 -> 4 -> 16,
+  1 -> 5 -> 25
+]
+
+output = 1 -> 1 -> 1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 8 -> 9 -> 16 -> 16 -> 25 -> 27
+
+Note : Assumes each input list is sorted in non-decreasing order. Merges nodes in-place by relinking pointers. Individual entries in lists may be nullptr; however, mergeKSortedLists1 requires lists to be non-empty (lists.size() >= 1), whereas mergeKSortedLists2 handles an empty vector as well.
+*/
 #include <iostream>
 using namespace std;
 
@@ -93,12 +102,11 @@ ListNode *merge(ListNode *head1, ListNode *head2)
 }
 
 /*
-Intuition : Merge all other lists into first list in sorted order (use concept of merging two sorted lists)
-Algorithm Used : Better/Brute Force
-Time Complexity : O(k * N^2)
-Aux. Space Req. : O(1)
+Algorithm Used : Sequential Two-Way Merge (Iterative Merging using merge helper)
+Time Complexity : O(k * N), where k is the number of lists and N is the total number of nodes across all lists (equivalent to O(k^2 * L) when each list has average length L)
+Aux. Space Req. : O(1) extra pointer space for relinking nodes (note: the merge helper allocates k - 1 unfreed dummy ListNode objects on the heap)
+Note : Assumes lists is non-empty (accesses lists[0], so lists.size() == 0 causes out-of-bounds access). Requires each input list to be sorted in non-decreasing order and modifies input lists in-place.
 */
-
 ListNode *mergeKSortedLists1(vector<ListNode *> &lists)
 {
     ListNode *head = lists[0];
@@ -112,18 +120,10 @@ ListNode *mergeKSortedLists1(vector<ListNode *> &lists)
 }
 
 /*
-Intuition : Use priority queue to store the heads of all lists, since all the lists are sorted , we only just need to merge
-nodes which are from other lists. The priority queue stores the node with smallest value on top every time
-We can repetetively store and pop nodes of lists in priority queue and keep linking changes as we proceed to ultimately
-make a chain with all nodes of all linked together in a single sorted list
-
-Algorithm Used : Optimal
-Time Complexity : O(k log k) + O(N * k log k)
-k log k : for insering k nodes in priority queue
-N*k : for traversing all nodes
-N = Avg. number of nodes in all lists
-Aux. Space Req. : O(k)
-for storing k nodes at a time in priority queue
+Algorithm Used : Min-Heap / Priority Queue (K-Way Merge)
+Time Complexity : O(k + N log k), where k is the number of lists and N is the total number of nodes across all lists (simplifies to O(N log k) when lists are non-empty)
+Aux. Space Req. : O(k), for storing at most one node per list in the priority queue (plus one unfreed dummy node)
+Note : Safely handles an empty lists vector and nullptr list entries. Requires each input list to be sorted in non-decreasing order and modifies input lists in-place by relinking pointers.
 */
 ListNode *mergeKSortedLists2(vector<ListNode *> &lists)
 {

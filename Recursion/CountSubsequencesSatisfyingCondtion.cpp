@@ -1,3 +1,14 @@
+/*
+Problem Description : Given an array of integers and a target integer, count the number of non-empty subsequences such that the sum of the minimum element and the maximum element in the subsequence is less than or equal to the target.
+
+for ex.
+nums = [3, 5, 6, 7], target = 9
+
+4
+(Valid non-empty subsequences are [3], [3, 5], [3, 6], and [3, 5, 6])
+
+Note : Empty subsequences are not counted. Both functions sort the input array in-place. Elements are treated by position (subsequences from different indices with equal values are counted separately). Both implementations have overflow/modulo issues on large arrays (see function notes).
+*/
 #include <iostream>
 using namespace std;
 
@@ -25,6 +36,12 @@ void f(vector<int> &nums, int ind, int target, vector<int> &currSubsequence, int
     currSubsequence.pop_back();
     f(nums, ind + 1, target, currSubsequence, count);
 }
+/*
+Algorithm Used : Brute Force (Recursive Subsequence Generation)
+Time Complexity : O(2^N), where N = nums.size() (sorting takes O(N log N))
+Aux. Space Req. : O(N) for the recursion stack and currSubsequence (plus O(log N) for std::sort)
+Note : Sorts nums in-place. Uses int for count (which overflows for N >= 31 if many subsequences qualify) and defines mod as 10e9 + 7 (10^10 + 7) instead of 1e9 + 7 (10^9 + 7).
+*/
 int numSubseq1(vector<int> &nums, int target)
 {
     sort(nums.begin(), nums.end());
@@ -36,6 +53,12 @@ int numSubseq1(vector<int> &nums, int target)
     return (count) % mod;
 }
 
+/*
+Algorithm Used : Sorting and Two Pointers
+Time Complexity : O(N log N), where N = arr.size()
+Aux. Space Req. : O(log N) for std::sort
+Note : Sorts arr in-place. Uses 1 << n (32-bit int shift) without modulo arithmetic, causing integer overflow / undefined behavior when j - i >= 31 (including the 46-element input in main). Also, arr[i] <= target / 2 can miscount single-element subsequences when target is negative and odd due to integer division truncating toward zero.
+*/
 int numSubseq2(vector<int> &arr, int target)
 {
     sort(arr.begin(), arr.end());

@@ -1,3 +1,20 @@
+/*
+Problem Description : Given the root of a binary tree and the value of a starting target node, find the minimum time required to burn the entire tree if fire starts at the target node at time 0. In each unit of time, fire spreads from every currently burning node to its unburned left child, right child, and parent.
+
+for ex.
+        1
+       / \
+      2   3
+     /   / \
+    4   5   6
+     \       \
+      7       8
+start = 1
+
+3
+
+Note : Assumes root is non-null, the start value exists in the tree, and node values are unique (at least for identifying the target). If the tree has only a single node matching start, returns 0.
+*/
 #include <iostream>
 using namespace std;
 
@@ -54,15 +71,10 @@ void markParents(TreeNode *root, unordered_map<TreeNode *, TreeNode *> &parentTr
 }
 
 /*
-Intuition : 1. Mark parent pointers for DFS traversal
-If target node is given , start from target node
-If target node value is given , find target node during marking of parent pointers
-
-Use outward level traversal (DFS) from target node, for each level 1 unit of time is required
-
-Time Complexity : O(2N) at worst case
-Aux. Space Req. : O(3N)
-N : for parent tracker, N : for visited tracker , N : for queue
+Algorithm Used : Breadth First Search (BFS) with Parent Pointers
+Time Complexity : O(N) on average, where N is the number of nodes in the binary tree (O(N^2) worst case due to unordered_map hash collisions)
+Aux. Space Req. : O(N) (parentTracker map, visited map, and BFS queues)
+Note : Fails (null pointer dereference) if root is nullptr or if start does not exist in the tree. If duplicate nodes have value start, the last one seen in level-order traversal is chosen as the target.
 */
 
 int minAmountOfTime(TreeNode *root, int start)

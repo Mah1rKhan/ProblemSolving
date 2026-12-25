@@ -1,13 +1,13 @@
 /*
+Problem Description : Given an array `arr` where `arr[i]` is the day the i-th flower blooms, an integer `flowers` (adjacent bloomed flowers needed per bouquet), and an integer `bouquets` (number of bouquets required), find the minimum number of days needed to make `bouquets` bouquets. Return -1 if it is impossible.
 
-Program Name : Find Minimum no. of days required to make M bouquets from K adjacent
-bloomed flowers
-Program Description : Given array bloomDay which contain the bloom day of ith flower
-and M = no. of bouqets required
-K = no. of adjacent bloomed flowers required per bouquet
+for ex.
+arr = [1, 2, 3, 12, 13, 2, 3, 4, 14, 15], flowers = 3, bouquets = 2
 
-Find the minimum no. of days required to make M bouquets with K adjacent bloomed flowers
+Minimum days required to make 2 bouquets with 3 consecutive bloomed flowers : 4
+(By day 4, bloomed flowers at indices [0, 1, 2] and [5, 6, 7] form 2 bouquets of 3 adjacent flowers)
 
+Note : Each bouquet must use `flowers` consecutive (adjacent) bloomed flowers, and each flower can be used in at most one bouquet. Returns -1 if total flowers are fewer than `flowers * bouquets`. Assumes `flowers >= 1`, `bouquets >= 1`, and positive bloom days.
 */
 
 #include <iostream>
@@ -49,18 +49,11 @@ bool possibleDay(vector<int> &arr, int day, int flowers, int bouquets)
 }
 
 /*
-
-1. Algorithm Used : Brute force
-   Time Complexity : O([arr(max) - arr(min) * N], N = arr.size()
-   Auxiliary Space Requirement : O(1)
-   Intuition : The range is from arr(min) to arr(max),
-   check for every ith day in range if its possible to make bouquets or not
-   the first answer found is the minimum no. of days
-
-   Note : if there are less flowers than total flowers required
-    (arr.size() < flowers*bouquets) its not possible to make bouquets
+Algorithm Used : Brute Force (Linear Search on Answer)
+Time Complexity : O((D_max - D_min + 1) * N), where N = arr.size(), D_min = min(arr), and D_max = max(arr)
+Aux. Space Req. : O(1)
+Note : `flowers * bouquets` uses `int` multiplication and can overflow for large inputs. If `arr` is empty and `flowers * bouquets <= 0`, accesses `arr[0]` out of bounds. Assumes `flowers >= 1` (division by zero if `flowers == 0`) and `bouquets >= 1`.
 */
-
 int minDays1(vector<int> &arr, int flowers, int bouquets)
 {
     int n = arr.size();
@@ -96,16 +89,11 @@ int minDays1(vector<int> &arr, int flowers, int bouquets)
 }
 
 /*
-
-2. Algorithm Used : Optimal
-   Time Complexity : O(log (max - min) * N), N = arr.size()
-   Auxiliary Space Requirement : O(1)
-   Intuition : The range is from arr(min) to arr(max),
-   use binary search to narrow down the range
-   Note : if there are less flowers than total flowers required
-    (arr.size() < flowers*bouquets) its not possible to make bouquets
+Algorithm Used : Binary Search on Answer
+Time Complexity : O(N * log(D_max - D_min + 1)) (O(N) when D_max == D_min), where N = arr.size(), D_min = min(arr), and D_max = max(arr)
+Aux. Space Req. : O(1)
+Note : `flowers * bouquets` and `mid = (low + high) / 2` use `int` arithmetic and can overflow for large inputs. If `arr` is empty and `flowers * bouquets <= 0`, accesses `arr[0]` out of bounds. Assumes `flowers >= 1` (division by zero if `flowers == 0`) and `bouquets >= 1`.
 */
-
 int minDays2(vector<int> &arr, int flowers, int bouquets)
 {
     int n = arr.size();

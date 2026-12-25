@@ -1,7 +1,17 @@
 /*
-Problem Name : Subsequences with sum K
-Problem Description : Given an array of +ve integers and an integer k, find all the subsequences
-whose sum is equal to k
+Problem Description : Given an array of integers and a target integer k, find all subsequences of the array whose elements sum to k.
+
+for ex.
+arr = [1, 2, 3, 4, 5, 6, 7], k = 7
+
+Subsequences with sum 7 :
+1 2 4
+1 6
+2 5
+3 4
+7
+
+Note : Explores all 2^N pick/not-pick combinations without pruning, so it works for positive, zero, and negative integers. Does not deduplicate duplicate input values (elements at different indices are treated as distinct choices). If k == 0, the empty subsequence is included as a valid answer; if no subsequence sums to k, an empty list is returned.
 */
 #include <iostream>
 using namespace std;
@@ -22,22 +32,6 @@ void display(vector<vector<int>> &arr)
         display(row);
     }
 }
-
-/*
-Intuition : Use the concept of 1. pick and 2. not pick (pick and then remove) to generate all subsequences
-keep a sum variable to store sum, if at any point sum equals k, we push that subsequence in our answer
-when doing step 2. not pick, we subtract the element from sum so that way we dont pick in subseq. and
-sum also
-
-Do this recursively to get all possible subsequences and all valid subsequences that satisfy condition
-of sum == k
-
-Time Complexity : O(2^N)
-The total number of ordered subsequences possible for array of size N = 2^N
-
-Aux. Space Req. : O(2^N)
-
-*/
 
 void generate(vector<int> &arr, int ind, int sum, int k, vector<vector<int>> &subsequences,
               vector<int> &currSubsequence)
@@ -62,6 +56,12 @@ void generate(vector<int> &arr, int ind, int sum, int k, vector<vector<int>> &su
     generate(arr, ind + 1, sum, k, subsequences, currSubsequence);
 }
 
+/*
+Algorithm Used : Recursion and Backtracking (Pick / Not-Pick)
+Time Complexity : O(N * 2^N) in the worst case, where N = arr.size() (generates all 2^N subsequences, and copying each matching subsequence of length up to N into subsequences takes O(N))
+Aux. Space Req. : O(N) for the recursion stack and currSubsequence (plus up to O(X * N) for the returned subsequences vector, where X is the number of valid subsequences, up to 2^N)
+Note : Generates all 2^N combinations without early stopping on sum > k, so it handles negative numbers and zeros too, but may produce duplicate subsequences if arr contains duplicate values.
+*/
 vector<vector<int>> subsequencesWithSumK(vector<int> &arr, int k)
 {
     int sum = 0;

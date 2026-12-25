@@ -1,11 +1,16 @@
 /*
-Problem Name : Maximum width of a binary tree
-Problem Description : Given the root of a binary tree , find the maximum width possible of the tree
-The maximum width of a tree is the maximum width among all levels.
+Problem Description : Given the root of a binary tree, find its maximum width across all levels. The width of a level is the length between its leftmost and rightmost non-null nodes, counting any null nodes that would appear between them in a complete binary tree at that level.
 
-The width of one level is defined as the length between the end-nodes (the leftmost and rightmost non-null
-nodes), where the null nodes between the end-nodes that would be present in a complete binary tree
-extending down to that level are also counted into the length calculation.
+for ex.
+        1
+       / \
+      2   3
+     /   / \
+    4   6   7
+
+4
+
+Note : Null positions before the leftmost non-null node or after the rightmost non-null node on a level are not counted (level 2 above is [4, null, 6, 7], which has width 4). If the tree is empty (root == nullptr), returns 0.
 */
 #include <iostream>
 using namespace std;
@@ -26,22 +31,10 @@ public:
 };
 
 /*
-Intuition : Use level order traversal , assign each node of each level an id
-if curr node has id i , left node will have id 2*i + 1
-and right node will have id 2*i + 2
-
-but it wil overflow limit if there are lots of nodes and lots of levels
-
-so we improve by using
-if curr node has id i , left node will have id 2* [i - mini of the level]+1
-and right node will have id 2*[i-mini of the level] + 1
-
-max width is calculated as max of all levels (left most node id - right most node id + 1)
-based on indexing of levels from 0
-
-Time Complexity : O(N)
-Aux. Space Req. : O(N)
-
+Algorithm Used : Breadth First Search (BFS) / Level Order Traversal with Normalized Heap-Style Indexing
+Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
+Aux. Space Req. : O(N) in the worst case for the BFS queue (holds at most one level, up to (N + 1) / 2 nodes)
+Note : Subtracts each level's minimum index to keep indices bounded on skewed trees, but signed 32-bit int overflow can still occur if 2 * currId + 2 exceeds INT_MAX (e.g., wide deep trees with >= 31 levels). Returns 0 if root is nullptr.
 */
 
 int getWidth(TreeNode *root)

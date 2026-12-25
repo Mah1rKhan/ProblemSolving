@@ -1,8 +1,12 @@
 /*
+Problem Description : Given an array of N integers, find and return all elements that appear strictly more than N/3 times.
 
-Program Name : Majority Element 2
-Program Description : Given array of size N, return the list of elements with frequency > N/3
+for ex.
+arr = [4, 3, 4, 2, 4, 2, 4, 2, 5, 2]
 
+Majority elements : [4, 2]
+
+Note : Uses integer division for N/3 (e.g., for N = 10, N/3 = 3, so elements must appear at least 4 times). At most two distinct elements can appear more than N/3 times. Returns an empty list if no such element exists or if the array is empty; the brute-force implementation may produce duplicate entries in its output.
 */
 
 #include <iostream>
@@ -19,12 +23,11 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Brute Force
-   Time Complexity : O(N^2)
-   Auxiliary Space Requirement : O(2)
-   Intuition : Compare each element with all other elements to find the frequency
+Algorithm Used : Brute Force (Nested Loops)
+Time Complexity : O(N^2), where N is the size of the array
+Aux. Space Req. : O(1) extra space (up to O(N) for the result vector due to missing deduplication)
+Note : Does not check whether ele is already in result, so an element appearing >= (N / 3) + 2 times is added multiple times to the output.
 */
-
 vector<int> majorityElement2_1(vector<int> &arr)
 {
     int n = arr.size();
@@ -49,12 +52,11 @@ vector<int> majorityElement2_1(vector<int> &arr)
 }
 
 /*
-2. Algorithm Used : Better
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(N) + O(2)
-   Intuition : Use unordered map to store every unique element and its frequency
+Algorithm Used : Hash Map (unordered_map Frequency Counting)
+Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the size of the array
+Aux. Space Req. : O(N) for the hash map (output vector holds at most 2 elements)
+Note : Adds each qualifying element once when its count reaches (N / 3) + 1 and stops early once 2 majority elements are found.
 */
-
 vector<int> majorityElement2_2(vector<int> &arr)
 {
     int n = arr.size(), min = (n / 3) + 1;
@@ -77,12 +79,11 @@ vector<int> majorityElement2_2(vector<int> &arr)
 }
 
 /*
-3. Algorithm Used : Optimal
-   Time Complexity : O(N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Use voting algorithm
+Algorithm Used : Extended Boyer-Moore Voting Algorithm
+Time Complexity : O(N), where N is the size of the array
+Aux. Space Req. : O(1) extra space (output vector holds at most 2 elements)
+Note : Uses INT_MIN as the initial sentinel for both candidates; if the array contains INT_MIN while ele2 remains INT_MIN, INT_MIN can be counted and pushed twice into the result.
 */
-
 vector<int> majorityElement2_3(vector<int> &arr)
 {
     int count1 = 0, count2 = 0, ele1 = INT_MIN, ele2 = INT_MIN;

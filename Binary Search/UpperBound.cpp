@@ -1,11 +1,12 @@
 /*
+Problem Description : Given a sorted array of integers and a target value, find the upper bound — the lowest index in the array such that arr[index] > target. If no such element exists, return the size of the array (N).
 
-Program Name : Lower Bound
-Program Description : Given a sorted array and a target value , find the lowest index in array
-such that arr[index] > target
-If no such index exists in array then return the lowest hypothetical index where the element
-arr[index] > target would exist
+for ex.
+arr = [1, 2, 3, 6, 7, 8, 16, 17, 18, 36, 37, 38], target = 8
 
+6  (arr[6] = 16 is the first element strictly greater than 8)
+
+Note : Uses 0-based indexing and requires the array to be sorted in non-decreasing order. If target is greater than or equal to all elements (or the array is empty), the array size N is returned.
 */
 
 #include <iostream>
@@ -21,10 +22,10 @@ void display(vector<int> &arr)
 }
 
 /*
-1. Algorithm Used : Optimal
-   Time Complexity : O(log N)
-   Auxiliary Space Requirement : O(1)
-   Intuition : Since the array is sorted , we can use binary search and update the answer accordingly
+Algorithm Used : Binary Search (Upper Bound)
+Time Complexity : O(log N), where N is the size of the array
+Aux. Space Req. : O(1)
+Note : Requires arr to be sorted in non-decreasing order.
 */
 
 int upperBound(vector<int> &arr, int target)

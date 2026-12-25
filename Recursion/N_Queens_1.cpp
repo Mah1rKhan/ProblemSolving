@@ -1,3 +1,23 @@
+/*
+Problem Description : Given an integer n, find all distinct ways to place n queens on an n x n chessboard so that no two queens attack each other (no two queens share the same row, column, or diagonal). Each board uses 'Q' for a queen and '_' for an empty square.
+
+for ex.
+n = 4
+
+Sol : 1
+__Q_
+Q___
+___Q
+_Q__
+
+Sol : 2
+_Q__
+___Q
+Q___
+__Q_
+
+Note : Uses 'Q' for queens and '_' for empty squares. Returns 0 solutions for n = 2 and n = 3; for n = 0 returns a single empty board [[]]. Passing n < 0 throws an exception when constructing the board vector. See function note for an out-of-bounds bug in isSafe.
+*/
 #include <iostream>
 #include <vector>
 #include <string>
@@ -64,6 +84,12 @@ void solve(int col, vector<string> &board, vector<vector<string>> &ans)
 }
 
 
+/*
+Algorithm Used : Recursion and Backtracking (Column-by-Column Placement)
+Time Complexity : O(N! * N^2) in the worst case, where N is the board size (at most O(N!) valid partial placements, each checking N rows with O(N) per isSafe scan, plus O(N^2) to copy each valid board into ans)
+Aux. Space Req. : O(N^2) for the board and O(N) for the recursion stack (plus O(S * N^2) for the returned ans, where S is the number of valid solutions)
+Note : In the helper isSafe, the lower-left diagonal loop condition uses row <= board.size() instead of row < board.size(), which can cause an out-of-bounds read on board[row][col] when row reaches board.size().
+*/
 vector<vector<string>> solveNQueens(int n)
 {
     vector<vector<string>> ans;
