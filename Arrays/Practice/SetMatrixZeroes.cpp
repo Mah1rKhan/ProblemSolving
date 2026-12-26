@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an M x N integer matrix, if an element in the matrix is 0, set its entire row and column to 0.
+Problem Description : Given an M x N integer matrix, if an element in the matrix is 0,
+set its entire row and column to 0.
 
 for ex.
 matrix :
@@ -12,7 +13,9 @@ Output :
 0 0 0
 1 0 1
 
-Note : Modifies the matrix in-place. All three functions assume a non-empty matrix (M >= 1, N >= 1). Note that setMatrixZeroes1 uses -1 as a temporary marker, so it assumes -1 does not appear in the original matrix.
+Note : Modifies the matrix in-place. All three functions assume a non-empty matrix
+(M >= 1, N >= 1). Note that setMatrixZeroes1 uses -1 as a temporary marker, so it
+assumes -1 does not appear in the original matrix.
 */
 #include <iostream>
 using namespace std;
@@ -57,9 +60,19 @@ void markCol(vector<vector<int>> &matrix, int colNo)
 
 /*
 Algorithm Used : Brute Force (Sentinel Marking with Row/Column Scans)
-Time Complexity : O((M * N) * (M + N)), where M is the number of rows and N is the number of columns (O(N^3) for an N x N matrix)
+Intuition : Traverse the matrix, and whenever a 0 is found, mark all non-zero elements
+in its row and column with -1 so newly marked cells do not trigger extra zeroes. In a
+second pass, replace every -1 with 0.
+
+Time Complexity : O((M * N) * (M + N))
+Where M is the number of rows and N is the number of columns (O(N^3) for an N x N
+matrix).
+
 Aux. Space Req. : O(1)
-Note : Modifies the input matrix in-place. Uses -1 as a sentinel marker, so any pre-existing -1 in the matrix is also turned into 0. Assumes a non-empty matrix (M >= 1, N >= 1).
+
+Note : Modifies the input matrix in-place. Uses -1 as a sentinel marker, so any
+pre-existing -1 in the matrix is also turned into 0. Assumes a non-empty matrix
+(M >= 1, N >= 1).
 */
 void setMatrixZeroes1(vector<vector<int>> &matrix)
 {
@@ -96,9 +109,18 @@ void setMatrixZeroes1(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : Auxiliary Row and Column Marker Arrays (Better Approach)
-Time Complexity : O(M * N), where M is the number of rows and N is the number of columns
-Aux. Space Req. : O(M + N) for the markedRows and markedCols boolean arrays
-Note : Modifies the input matrix in-place. Works for all integer values including negative numbers. Assumes a non-empty matrix (M >= 1, N >= 1).
+Intuition : Use two boolean arrays markedRows and markedCols to record which rows and
+columns contain a 0 during a first pass. In a second pass, set matrix[row][col] to 0
+if either its row or its column is marked.
+
+Time Complexity : O(M * N)
+Where M is the number of rows and N is the number of columns.
+
+Aux. Space Req. : O(M + N)
+For the markedRows and markedCols boolean arrays.
+
+Note : Modifies the input matrix in-place. Works for all integer values including
+negative numbers. Assumes a non-empty matrix (M >= 1, N >= 1).
 */
 void setMatrixZeroes2(vector<vector<int>> &matrix)
 {
@@ -131,9 +153,19 @@ void setMatrixZeroes2(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : In-Place First-Row and First-Column Markers (Optimal Approach)
-Time Complexity : O(M * N), where M is the number of rows and N is the number of columns
+Intuition : Reuse the first row and first column as marker arrays to save space, while
+tracking with two flags (firstRow, firstCol) whether row 0 or col 0 originally had a
+0. First mark zeroes, update the inner matrix using those markers, and then zero out
+the first row and first column if their flags are true.
+
+Time Complexity : O(M * N)
+Where M is the number of rows and N is the number of columns.
+
 Aux. Space Req. : O(1)
-Note : Modifies the input matrix in-place using the first row/column and two boolean flags. Works for all integer values including negative numbers. Assumes a non-empty matrix (M >= 1, N >= 1).
+
+Note : Modifies the input matrix in-place using the first row/column and two boolean
+flags. Works for all integer values including negative numbers. Assumes a non-empty
+matrix (M >= 1, N >= 1).
 */
 void setMatrixZeroes3(vector<vector<int>> &matrix)
 {

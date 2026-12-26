@@ -1,7 +1,7 @@
 /*
-Problem Description : Given an N x N adjacency matrix isConnected representing an undirected graph of N nodes,
-where isConnected[i][j] == 1 indicates a direct connection between node i and node j, count the total number of provinces
-(connected components).
+Problem Description : Given an N x N adjacency matrix isConnected representing an
+undirected graph of N nodes, where isConnected[i][j] == 1 indicates a direct connection
+between node i and node j, count the total number of provinces (connected components).
 
 for ex.
 isConnected (3 nodes, 0-based) :
@@ -11,8 +11,11 @@ isConnected (3 nodes, 0-based) :
 
 No. of provinces : 2
 
-Note : countProvinces expects a 0-based N x N adjacency matrix (nodes 0 to N - 1) and returns 0 for an empty matrix.
-In main(), the matrix is built from a 1-based adjacency list (vertices 1 to 5) with an empty dummy entry at index 0, so index 0 is counted as an extra isolated province (outputting 2 instead of 1).
+Note : countProvinces expects a 0-based N x N adjacency matrix (nodes 0 to N - 1) and
+returns 0 for an empty matrix.
+In main(), the matrix is built from a 1-based adjacency list (vertices 1 to 5) with an
+empty dummy entry at index 0, so index 0 is counted as an extra isolated province
+(outputting 2 instead of 1).
 */
 #include <iostream>
 using namespace std;
@@ -63,9 +66,19 @@ void bfs2(int startNode, vector<vector<int>> &adjacencyMatrix, vector<int> &visi
 
 /*
 Algorithm Used : Breadth First Search (BFS) on Adjacency Matrix (Connected Components)
-Time Complexity : O(N^2), where N is the number of nodes (isConnected.size()), since BFS scans an entire row of length N for each visited node
-Aux. Space Req. : O(N), for the visited array and BFS queue
-Note : Expects an N x N symmetric (undirected) adjacency matrix using 0-based node indices (0 to N - 1).
+Intuition : Maintain a visited array and iterate through all nodes from 0 to N - 1.
+Whenever an unvisited node is encountered, run BFS from that node to mark every node
+in its connected component as visited and increment the province count.
+
+Time Complexity : O(N^2)
+Where N is the number of nodes (isConnected.size()), since BFS scans an entire row of
+length N for each visited node.
+
+Aux. Space Req. : O(N)
+For the visited array and BFS queue.
+
+Note : Expects an N x N symmetric (undirected) adjacency matrix using 0-based node
+indices (0 to N - 1).
 */
 int countProvinces(vector<vector<int>> &isConnected)
 {

@@ -1,6 +1,7 @@
 /*
-Problem Description : Given an N x M grid of 1s (land) and 0s (water), count the total number of islands.
-An island is formed by connecting adjacent land cells in all 8 directions (horizontally, vertically, and diagonally).
+Problem Description : Given an N x M grid of 1s (land) and 0s (water), count the total
+number of islands. An island is formed by connecting adjacent land cells in all 8
+directions (horizontally, vertically, and diagonally).
 
 for ex.
 grid :
@@ -12,7 +13,8 @@ grid :
 No. of Islands : 4
 
 Note : Uses 8-directional connectivity (horizontal, vertical, and diagonal).
-Assumes the grid is non-empty (N >= 1, M >= 1); an empty grid causes out-of-bounds access on grid[0].
+Assumes the grid is non-empty (N >= 1, M >= 1); an empty grid causes out-of-bounds
+access on grid[0].
 */
 #include <iostream>
 using namespace std;
@@ -65,10 +67,20 @@ void bfs(vector<vector<int>> &grid, int row, int col, vector<vector<int>> &visit
 }
 
 /*
-Algorithm Used : Breadth First Search (BFS) on 2D Grid (8-Directional Connected Components)
-Time Complexity : O(N * M), where N is the number of rows and M is the number of columns
-Aux. Space Req. : O(N * M), for the visited matrix and BFS queue
-Note : Assumes grid has at least one row (grid.size() >= 1); does not mutate the input grid.
+Algorithm Used : Breadth First Search (BFS) on 2D Grid (8-Directional Connected
+Components)
+Intuition : Traverse every cell of the grid while maintaining a visited matrix.
+Whenever an unvisited land cell (1) is found, increment the island count and run BFS
+from that cell to mark all 8-directionally connected land cells as visited.
+
+Time Complexity : O(N * M)
+Where N is the number of rows and M is the number of columns.
+
+Aux. Space Req. : O(N * M)
+For the visited matrix and BFS queue.
+
+Note : Assumes grid has at least one row (grid.size() >= 1); does not mutate the input
+grid.
 */
 
 int countIslands(vector<vector<int>> &grid)

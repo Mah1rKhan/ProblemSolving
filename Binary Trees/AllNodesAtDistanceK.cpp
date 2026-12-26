@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree, a target node in the tree, and an integer k, find all node values that are at distance k from the target node (moving either downward to children or upward to parents).
+Problem Description : Given the root of a binary tree, a target node in the tree, and
+an integer k, find all node values that are at distance k from the target node (moving
+either downward to children or upward to parents).
 
 for ex.
         1
@@ -11,7 +13,9 @@ target = 7, k = 2
 
 6 1
 
-Note : Assumes root and target are non-null and target exists in the tree. Output order is not guaranteed (depends on BFS traversal order). If k = 0, returns the target node's value; if k < 0 or no nodes exist at distance k, returns an empty list.
+Note : Assumes root and target are non-null and target exists in the tree. Output order
+is not guaranteed (depends on BFS traversal order). If k = 0, returns the target node's
+value; if k < 0 or no nodes exist at distance k, returns an empty list.
 */
 #include <iostream>
 #include <unordered_map>
@@ -64,8 +68,18 @@ void markParents(TreeNode *root, unordered_map<TreeNode *, TreeNode *> &parentTr
 
 /*
 Algorithm Used : Breadth First Search (BFS) with Parent Pointers
-Time Complexity : O(N) on average, where N is the number of nodes in the tree (O(N^2) worst case due to unordered_map hash collisions)
-Aux. Space Req. : O(N) (parentTracker map, visited map, and BFS queue)
+Intuition : Firstly mark parent pointers and store them in a map so we can move in
+the upward direction also. Now use outward traversal from the target node: traverse
+outwards (up, left, right from the target node) and keep storing unvisited nodes in a
+queue. When we reach k distance, the nodes in the queue are the required nodes.
+
+Time Complexity : O(N)
+On average, where N is the number of nodes in the tree (O(N^2) worst case due to
+unordered_map hash collisions).
+
+Aux. Space Req. : O(N)
+For parentTracker map, visited map, and BFS queue.
+
 Note : Fails (null pointer dereference) if root or target is nullptr.
 */
 

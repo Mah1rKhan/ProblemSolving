@@ -1,5 +1,8 @@
 /*
-Problem Description : Given the root of a Binary Search Tree (BST) and two nodes p and q in the tree, find and return their Lowest Common Ancestor (LCA). The LCA of p and q is the deepest node in the BST that has both p and q as descendants (a node can be a descendant of itself).
+Problem Description : Given the root of a Binary Search Tree (BST) and two nodes p and
+q in the tree, find and return their Lowest Common Ancestor (LCA). The LCA of p and q
+is the deepest node in the BST that has both p and q as descendants (a node can be a
+descendant of itself).
 
 for ex.
 BST :
@@ -15,7 +18,9 @@ p = 3, q = 6
 
 Lowest Common Ancestor : 5
 
-Note : Assumes the tree is a valid BST with distinct node values and that both p and q exist in the BST. A node itself can be the LCA if one node is an ancestor of the other. Returns nullptr if root is nullptr.
+Note : Assumes the tree is a valid BST with distinct node values and that both p and q
+exist in the BST. A node itself can be the LCA if one node is an ancestor of the other.
+Returns nullptr if root is nullptr.
 */
 
 #include <iostream>
@@ -97,9 +102,21 @@ TreeNode *findNode(TreeNode *root, int value)
 
 /*
 Algorithm Used : BST Property (Recursive)
-Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST and O(N) in the worst case for a skewed tree, where N is the number of nodes)
-Aux. Space Req. : O(H) for the recursion call stack (O(log N) balanced, O(N) worst case)
-Note : Returns nullptr if root is nullptr. Assumes root is a valid BST and p, q are non-null pointers to nodes in the tree.
+Intuition : Use the BST property (binary search) to locate the common ancestor: if both
+nodes are smaller than the current node, the common ancestor lies in the left subtree;
+if both nodes are greater than the current node, it lies in the right subtree.
+Otherwise, the nodes diverge (or one equals the current node), so the current node is
+the closest common ancestor. Repeat these steps recursively.
+
+Time Complexity : O(H)
+Where H is the height of the BST (O(log N) for a balanced BST and O(N) in the worst
+case for a skewed tree, where N is the number of nodes).
+
+Aux. Space Req. : O(H)
+For the recursion call stack (O(log N) balanced, O(N) worst case).
+
+Note : Returns nullptr if root is nullptr. Assumes root is a valid BST and p, q are
+non-null pointers to nodes in the tree.
 */
 TreeNode *findCommonAncestor1(TreeNode *root, TreeNode *p, TreeNode *q)
 {
@@ -121,9 +138,20 @@ TreeNode *findCommonAncestor1(TreeNode *root, TreeNode *p, TreeNode *q)
 
 /*
 Algorithm Used : BST Property (Iterative)
-Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST and O(N) in the worst case for a skewed tree, where N is the number of nodes)
+Intuition : This is the iterative implementation of the previous BST-property algorithm
+to avoid using recursive stack space.
+
+Time Complexity : O(H)
+Where H is the height of the BST (O(log N) for a balanced BST and O(N) in the worst
+case for a skewed tree, where N is the number of nodes).
+
 Aux. Space Req. : O(1)
-Note : Returns nullptr if root is nullptr. Bug in this code: the second branch uses `if` instead of `else if`; after stepping left (`curr = curr->left`), it immediately tests `p->data > curr->data && q->data > curr->data` on the updated `curr` (causing a null-pointer dereference if `curr->left` is nullptr, or exiting early via `else` when both nodes are still smaller than `curr->left->data`).
+
+Note : Returns nullptr if root is nullptr. Bug in this code: the second branch uses
+`if` instead of `else if`; after stepping left (`curr = curr->left`), it immediately
+tests `p->data > curr->data && q->data > curr->data` on the updated `curr` (causing a
+null-pointer dereference if `curr->left` is nullptr, or exiting early via `else` when
+both nodes are still smaller than `curr->left->data`).
 */
 TreeNode *findCommonAncestor2(TreeNode *root, TreeNode *p, TreeNode *q)
 {

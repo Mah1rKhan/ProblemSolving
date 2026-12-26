@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an integer numRows, generate and return the first numRows rows of Pascal's Triangle.
+Problem Description : Given an integer numRows, generate and return the first numRows
+rows of Pascal's Triangle.
 
 for ex.
 numRows = 5
@@ -11,7 +12,8 @@ output :
 1 3 3 1
 1 4 6 4 1
 
-Note : Returns an empty 2D vector if numRows <= 0. Row and column calculations use 1-based loops mapped to (row - 1) C (col - 1).
+Note : Returns an empty 2D vector if numRows <= 0. Row and column calculations use
+1-based loops mapped to (row - 1) C (col - 1).
 */
 #include <iostream>
 using namespace std;
@@ -47,9 +49,20 @@ long long nCr(int n, int r)
 
 /*
 Algorithm Used : Cell-by-Cell Multiplicative nCr Formula
-Time Complexity : O(N^3), where N is numRows (computes nCr(row - 1, col - 1) in O(col) time for each of the O(N^2) cells)
-Aux. Space Req. : O(N) for the temporary row vector excluding the returned triangle (O(N^2) including the output), where N is numRows
-Note : Returns an empty triangle if numRows <= 0. Although nCr returns long long, values are stored in int, which overflows 32-bit int for numRows >= 35.
+Intuition : Iterate row from 1 to numRows to build each row of Pascal's Triangle.
+For every column col from 1 to row, compute the element as (row - 1) C (col - 1)
+using the multiplicative nCr helper and append the completed row to the answer.
+
+Time Complexity : O(N^3)
+Where N is numRows (computes nCr(row - 1, col - 1) in O(col) time for each of the
+O(N^2) cells).
+
+Aux. Space Req. : O(N)
+For the temporary row vector excluding the returned triangle (O(N^2) including the
+output), where N is numRows.
+
+Note : Returns an empty triangle if numRows <= 0. Although nCr returns long long,
+values are stored in int, which overflows 32-bit int for numRows >= 35.
 */
 vector<vector<int>> pascalsTriangle(int numRows)
 {

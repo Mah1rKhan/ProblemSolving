@@ -1,12 +1,14 @@
 /*
-Problem Description : Given the head of a singly linked list, return the first node where a cycle (loop) begins if a cycle exists; otherwise return nullptr.
+Problem Description : Given the head of a singly linked list, return the first node
+where a cycle (loop) begins if a cycle exists; otherwise return nullptr.
 
 for ex.
 List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 4 (7 points back to 4)
 
 Output : Node with data 4
 
-Note : Returns nullptr if the list is empty (head == nullptr) or contains no cycle. Identifies the cycle start by node pointer address, not node data. Supports self-loops.
+Note : Returns nullptr if the list is empty (head == nullptr) or contains no cycle.
+Identifies the cycle start by node pointer address, not node data. Supports self-loops.
 */
 
 #include <iostream>
@@ -34,8 +36,17 @@ public:
 
 /*
 Algorithm Used : Hash Map (Visited Node Address Tracking)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the number of nodes in the linked list
-Aux. Space Req. : O(N) for the unordered_map storing visited node pointers
+Intuition : Store all nodes in a map; whenever we find that a node is repeated in the
+iteration, we know that there is a cycle in the LL, and the first node that gets
+repeated is the starting point of the loop.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the number of nodes
+in the linked list.
+
+Aux. Space Req. : O(N)
+For the unordered_map storing visited node pointers.
+
 Note : Returns nullptr if the list is empty or has no cycle.
 */
 ListNode *getCycleStartPoint1(ListNode *head)
@@ -62,9 +73,23 @@ ListNode *getCycleStartPoint1(ListNode *head)
 
 /*
 Algorithm Used : Floyd's Cycle Detection (Slow and Fast Pointers)
-Time Complexity : O(N), where N is the number of nodes in the linked list (phase 1 detects the meeting point and phase 2 locates the cycle start)
+Intuition : This algorithm is similar to loop detection in an LL and combines it with
+the optimal solution for the intersection of two linked lists:
+1. Detect the loop using two pointers, slow and fast.
+2. When a loop is detected, treat the whole loop and the non-looped part as two
+   separate LLs by resetting slow to head.
+3. Advance slow and fast one step at a time to find their intersecting node, where the
+   non-looped LL ends and the loop starts (the starting point of the loop, which can
+   also be proved mathematically).
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (phase 1 detects the meeting point
+and phase 2 locates the cycle start).
+
 Aux. Space Req. : O(1)
-Note : Returns nullptr if the list is empty or has no cycle. Does not modify the linked list.
+
+Note : Returns nullptr if the list is empty or has no cycle. Does not modify the linked
+list.
 */
 ListNode *getCycleStartPoint2(ListNode *head)
 {

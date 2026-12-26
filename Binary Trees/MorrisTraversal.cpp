@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree, print its Preorder (Root, Left, Right) and Inorder (Left, Root, Right) traversals using O(1) auxiliary space (without recursion or an explicit stack).
+Problem Description : Given the root of a binary tree, print its Preorder (Root, Left,
+Right) and Inorder (Left, Root, Right) traversals using O(1) auxiliary space (without
+recursion or an explicit stack).
 
 for ex.
         1
@@ -11,7 +13,10 @@ for ex.
 Preorder traversal : 1 2 4 5 3 6 7
 Inorder traversal  : 4 2 5 1 6 3 7
 
-Note : Uses Morris Traversal (threaded binary tree links) to temporarily create and remove right-pointer links, leaving the tree structure unchanged afterward (not thread-safe during traversal). Prints directly to stdout; if root is nullptr, prints only a newline.
+Note : Uses Morris Traversal (threaded binary tree links) to temporarily create and
+remove right-pointer links, leaving the tree structure unchanged afterward (not
+thread-safe during traversal). Prints directly to stdout; if root is nullptr, prints
+only a newline.
 */
 
 #include <iostream>
@@ -34,9 +39,21 @@ public:
 
 /*
 Algorithm Used : Morris Inorder Traversal (Threaded Binary Tree)
-Time Complexity : O(N) amortized, where N is the number of nodes in the binary tree (each edge is traversed at most 3 times across all predecessor searches)
-Aux. Space Req. : O(1) (no recursion or extra stack; temporarily modifies and restores tree pointers)
-Note : Prints values directly to stdout followed by a newline; prints only a newline if root is nullptr.
+Intuition : Use a temporary thread connection to return to the current node without a
+stack. If curr has no left child, print curr and move right. Otherwise, find the
+rightmost node of the left subtree: if its right pointer is null, thread it to curr and
+move left; if it already points to curr, remove the thread, print curr, and move to the
+right subtree. This prints as Left, Root, Right.
+
+Time Complexity : O(N)
+Amortized, where N is the number of nodes in the binary tree (each edge is traversed at
+most 3 times across all predecessor searches).
+
+Aux. Space Req. : O(1)
+No recursion or extra stack; temporarily modifies and restores tree pointers.
+
+Note : Prints values directly to stdout followed by a newline; prints only a newline if
+root is nullptr.
 */
 
 void inOrder(TreeNode *root)
@@ -74,9 +91,21 @@ void inOrder(TreeNode *root)
 
 /*
 Algorithm Used : Morris Preorder Traversal (Threaded Binary Tree)
-Time Complexity : O(N) amortized, where N is the number of nodes in the binary tree (each edge is traversed at most 3 times across all predecessor searches)
-Aux. Space Req. : O(1) (no recursion or extra stack; temporarily modifies and restores tree pointers)
-Note : Prints values directly to stdout followed by a newline; prints only a newline if root is nullptr.
+Intuition : Use a temporary thread connection to return to the current node without a
+stack. If curr has no left child, print curr and move right. Otherwise, find the
+rightmost node of the left subtree: if its right pointer is null, print curr, thread it
+to curr, and move left; if it already points to curr, remove the thread and move to the
+right subtree. This prints as Root, Left, Right.
+
+Time Complexity : O(N)
+Amortized, where N is the number of nodes in the binary tree (each edge is traversed at
+most 3 times across all predecessor searches).
+
+Aux. Space Req. : O(1)
+No recursion or extra stack; temporarily modifies and restores tree pointers.
+
+Note : Prints values directly to stdout followed by a newline; prints only a newline if
+root is nullptr.
 */
 void preOrder(TreeNode *root)
 {

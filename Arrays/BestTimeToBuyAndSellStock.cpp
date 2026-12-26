@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an array of stock prices where prices[i] is the price on day i, find the maximum profit you can achieve from a single buy-and-sell transaction.
+Problem Description : Given an array of stock prices where prices[i] is the price on
+day i, find the maximum profit you can achieve from a single buy-and-sell transaction.
 
 for ex.
 prices = [4, 5, 1, 6, 8, 3, 9, 7, 2]
@@ -7,7 +8,9 @@ prices = [4, 5, 1, 6, 8, 3, 9, 7, 2]
 Buy at price : 1, Sell at price : 9
 Maximum Profit : 8
 
-Note : You must buy on an earlier day before selling on a later day. If no profit can be made (e.g., strictly decreasing prices), the maximum profit is 0. Both functions assume the input array is non-empty.
+Note : You must buy on an earlier day before selling on a later day. If no profit can
+be made (e.g., strictly decreasing prices), the maximum profit is 0. Both functions
+assume the input array is non-empty.
 */
 #include <iostream>
 using namespace std;
@@ -23,9 +26,16 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2), where N is the size of arr
+Intuition : For every cost price, find the highest sell price to maximize the profit
+using nested loops.
+
+Time Complexity : O(N^2)
+Where N is the size of arr.
+
 Aux. Space Req. : O(1)
-Note : Assumes arr is non-empty (accesses arr[0] directly). Prints the chosen buy and sell prices to stdout as a side effect.
+
+Note : Assumes arr is non-empty (accesses arr[0] directly). Prints the chosen buy and
+sell prices to stdout as a side effect.
 */
 
 int maxProfit1(vector<int> &arr)
@@ -58,9 +68,16 @@ int maxProfit1(vector<int> &arr)
 
 /*
 Algorithm Used : Single Pass (Running Minimum Tracking)
-Time Complexity : O(N), where N is the size of arr
+Intuition : Start from the left and keep updating the minimum price seen so far and
+the maximum profit.
+
+Time Complexity : O(N)
+Where N is the size of arr.
+
 Aux. Space Req. : O(1)
-Note : Assumes arr is non-empty (accesses arr[0] directly). Prints the chosen buy and sell prices to stdout as a side effect.
+
+Note : Assumes arr is non-empty (accesses arr[0] directly). Prints the chosen buy and
+sell prices to stdout as a side effect.
 */
 
 int maxProfit2(vector<int> &arr)

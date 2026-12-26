@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a Binary Search Tree (BST) where the values of exactly two nodes have been swapped by mistake, restore the BST in-place without changing its structure.
+Problem Description : Given the root of a Binary Search Tree (BST) where the values
+of exactly two nodes have been swapped by mistake, restore the BST in-place without
+changing its structure.
 
 for ex.
 Tree before recovery :
@@ -18,7 +20,9 @@ Tree after recovery :
     3
 (inorder : 1 2 3 4)
 
-Note : Modifies the BST in-place by swapping node values. Assumes the original BST had distinct node values and that two nodes were swapped (either adjacent or non-adjacent in inorder traversal).
+Note : Modifies the BST in-place by swapping node values. Assumes the original BST had
+distinct node values and that two nodes were swapped (either adjacent or non-adjacent
+in inorder traversal).
 */
 
 #include <iostream>
@@ -118,9 +122,22 @@ void recover(TreeNode *root, int &i, vector<int> &inord)
 }
 /*
 Algorithm Used : Brute Force (Inorder Traversal Storage and Value Repair)
-Time Complexity : O(N), where N is the number of nodes in the BST (collects inorder traversal, finds swapped pair, and updates mismatched nodes in linear passes)
-Aux. Space Req. : O(N) (stores the inorder vector of size N, plus O(H) recursion stack where H <= N)
-Note : Modifies the BST in-place. Assumes exactly two distinct nodes are out of order; if `root` is nullptr or the tree is already a valid BST (`ind1 == -1` and `ind2 == -1`), `swap(inord[ind1], inord[ind2])` causes an out-of-bounds access.
+Intuition : This is a brute force solution: get the inorder traversal of the
+unrecovered tree and store it in a vector, then find and swap the two out-of-order
+values so the vector holds the valid sorted inorder traversal. Traverse the tree
+again in order while matching node values against the vector, and overwrite any
+mismatching node value with the vector's value.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the BST (collects inorder traversal, finds the
+swapped pair, and updates mismatched nodes in linear passes).
+
+Aux. Space Req. : O(N)
+Stores the inorder vector of size N, plus O(H) recursion stack where H <= N.
+
+Note : Modifies the BST in-place. Assumes exactly two distinct nodes are out of order;
+if `root` is nullptr or the tree is already a valid BST (`ind1 == -1` and
+`ind2 == -1`), `swap(inord[ind1], inord[ind2])` causes an out-of-bounds access.
 */
 void recoverBST1(TreeNode *root)
 {
@@ -148,9 +165,22 @@ void recoverBST1(TreeNode *root)
 
 /*
 Algorithm Used : Morris Inorder Traversal
-Time Complexity : O(N), where N is the number of nodes in the BST (each edge is traversed a constant number of times)
-Aux. Space Req. : O(1) (no recursion or explicit stack; allocates one sentinel TreeNode)
-Note : Modifies the BST in-place by temporarily threading right pointers and restoring them before returning. Safely leaves the tree unchanged if `root` is nullptr or already a valid BST, though the sentinel `TreeNode(INT_MIN)` (`node`) is not deleted.
+Intuition : Use Morris inorder traversal while keeping track of the previous node
+(TreeNode *node). Whenever the first violation of increasing order occurs, store the
+violating node in `first` (`first = node`), and store the last violation in `second`
+(`second = curr`). After full traversal, swap the values of `first` and `second` to
+recover a valid BST.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the BST (each edge is traversed a constant number of
+times).
+
+Aux. Space Req. : O(1)
+No recursion or explicit stack; allocates one sentinel TreeNode.
+
+Note : Modifies the BST in-place by temporarily threading right pointers and restoring
+them before returning. Safely leaves the tree unchanged if `root` is nullptr or already
+a valid BST, though the sentinel `TreeNode(INT_MIN)` (`node`) is not deleted.
 */
 void recoverBST2(TreeNode *root)
 {

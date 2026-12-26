@@ -1,5 +1,8 @@
 /*
-Problem Description : Given two sorted integer arrays arr1 (of size M) and arr2 (of size N), merge and rearrange their elements in-place so that arr1 contains the smallest M elements in sorted order and arr2 contains the largest N elements in sorted order.
+Problem Description : Given two sorted integer arrays arr1 (of size M) and arr2 (of
+size N), merge and rearrange their elements in-place so that arr1 contains the
+smallest M elements in sorted order and arr2 contains the largest N elements in sorted
+order.
 
 for ex.
 arr1 = {1, 3, 7, 9}
@@ -8,7 +11,8 @@ arr2 = {0, 2, 4, 5, 6, 8}
 arr1 = {0, 1, 2, 3}
 arr2 = {4, 5, 6, 7, 8, 9}
 
-Note : Both input arrays must be sorted in non-decreasing order. Arrays may have different lengths and duplicate values, and both are modified in-place.
+Note : Both input arrays must be sorted in non-decreasing order. Arrays may have
+different lengths and duplicate values, and both are modified in-place.
 */
 #include <iostream>
 using namespace std;
@@ -24,9 +28,17 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Two Pointers with Temporary Array)
-Time Complexity : O(M + N), where M is the size of arr1 and N is the size of arr2
+Intuition : Use two pointers, one for each array, to compare element by element and
+insert into a temporary array arr3 in sorted order, then copy back into arr1 and arr2.
+
+Time Complexity : O(M + N)
+Where M is the size of arr1 and N is the size of arr2.
+
 Aux. Space Req. : O(M + N)
-Note : Requires both arrays to be sorted and modifies them in-place. Has out-of-bounds bugs in the implementation: arr1[i] <= arr2[j] is evaluated before checking i < m and j < n, and the copy-back loop uses i > m instead of i >= m.
+
+Note : Requires both arrays to be sorted and modifies them in-place. Has
+out-of-bounds bugs in the implementation: arr1[i] <= arr2[j] is evaluated before
+checking i < m and j < n, and the copy-back loop uses i > m instead of i >= m.
 */
 
 void merge2SortedArrays1(vector<int> &arr1, vector<int> &arr2)
@@ -75,9 +87,18 @@ void merge2SortedArrays1(vector<int> &arr1, vector<int> &arr2)
 
 /*
 Algorithm Used : Two Pointers (End-to-Start Swap) and Sorting
-Time Complexity : O(min(M, N) + M log M + N log N), where M is the size of arr1 and N is the size of arr2
-Aux. Space Req. : O(log M + log N) (recursion stack used by std::sort)
-Note : Requires both arrays to be sorted in non-decreasing order; modifies both arrays in-place.
+Intuition : Compare elements of both arrays: if an element of arr2 (from the start) is
+smaller than the last (or largest) element of arr1, swap them, and continue the same
+process for the second-last element of arr1 and so on, then sort both arrays.
+
+Time Complexity : O(min(M, N) + M log M + N log N)
+Where M is the size of arr1 and N is the size of arr2.
+
+Aux. Space Req. : O(log M + log N)
+Recursion stack used by std::sort.
+
+Note : Requires both arrays to be sorted in non-decreasing order; modifies both arrays
+in-place.
 */
 
 
@@ -117,9 +138,17 @@ void swapIfGreater(vector<int> &arr1, vector<int> &arr2, int ind1, int ind2)
 
 /*
 Algorithm Used : Optimal (Gap Method / Shell Sort Intuition)
-Time Complexity : O((M + N) log(M + N)), where M is the size of arr1 and N is the size of arr2
+Intuition : Use the gap method (Shell sort) across the combined arrays: compare pairs
+separated by gap across arr1 and arr2, swap if out of order, and keep halving gap
+(rounded up) until gap becomes 1.
+
+Time Complexity : O((M + N) log(M + N))
+Where M is the size of arr1 and N is the size of arr2.
+
 Aux. Space Req. : O(1)
-Note : Requires both arrays to be sorted in non-decreasing order; modifies both arrays in-place.
+
+Note : Requires both arrays to be sorted in non-decreasing order; modifies both arrays
+in-place.
 */
 void merge2SortedArrays3(vector<int> &arr1, vector<int> &arr2)
 {

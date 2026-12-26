@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an integer array, generate and return all possible subsequences (including the empty subsequence).
+Problem Description : Given an integer array, generate and return all possible
+subsequences (including the empty subsequence).
 
 for ex.
 arr = [1, 2, 3]
@@ -14,7 +15,11 @@ Subsequences :
 3
 (empty subsequence)
 
-Note : Uses pick-before-not-pick recursion, so subsequences are generated in pick-first order with the empty subsequence last (printed as a blank line by display). Treats elements by index without deduplicating, so duplicate values in arr produce duplicate subsequences. For an empty array (n = 0), returns a list containing one empty subsequence; in main, negative n throws NegativeArraySizeException.
+Note : Uses pick-before-not-pick recursion, so subsequences are generated in pick-first
+order with the empty subsequence last (printed as a blank line by display). Treats
+elements by index without deduplicating, so duplicate values in arr produce duplicate
+subsequences. For an empty array (n = 0), returns a list containing one empty
+subsequence; in main, negative n throws NegativeArraySizeException.
 */
 import java.util.*;
 
@@ -48,9 +53,20 @@ public class PrintAllSubsequences {
 
     /*
     Algorithm Used : Recursion and Backtracking (Pick / Not-Pick)
-    Time Complexity : O(N * 2^N), where N is arr.length (explores 2^N subsequences, each taking up to O(N) time to copy into subsequences)
-    Aux. Space Req. : O(N) for the recursion call stack and currentSubsequence vector (plus O(N * 2^N) for the returned subsequences list storing all 2^N subsequences)
-    Note : Assumes arr is non-null. Does not deduplicate when arr contains repeated values.
+    Intuition : Use pick and not-pick recursively on all elements of the array: at
+    each index, add the element to the current subsequence and recurse, then remove
+    it and recurse again, storing a copy when reaching the end of the array.
+
+    Time Complexity : O(N * 2^N)
+    Where N is arr.length (explores 2^N subsequences, each taking up to O(N) time to
+    copy into subsequences).
+
+    Aux. Space Req. : O(N)
+    For the recursion call stack and currentSubsequence vector (plus O(N * 2^N) for
+    the returned subsequences list storing all 2^N subsequences).
+
+    Note : Assumes arr is non-null. Does not deduplicate when arr contains repeated
+    values.
     */
     public static Vector<Vector<Integer>> generateSubsequences(int arr[]) {
         Vector<Vector<Integer>> subsequences = new Vector<>();

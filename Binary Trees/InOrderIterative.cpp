@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the root of a binary tree, print its inorder traversal (Left, Root, Right) iteratively without using recursion.
+Problem Description : Given the root of a binary tree, print its inorder traversal
+(Left, Root, Right) iteratively without using recursion.
 
 for ex.
         1
@@ -10,7 +11,8 @@ for ex.
 
 4 2 5 1 6 3 7
 
-Note : Prints the node values directly to stdout separated by spaces. If the tree is empty (root == nullptr), nothing is printed.
+Note : Prints the node values directly to stdout separated by spaces. If the tree is
+empty (root == nullptr), nothing is printed.
 */
 #include <iostream>
 using namespace std;
@@ -32,9 +34,20 @@ public:
 
 /*
 Algorithm Used : Iterative Depth First Search (Explicit Stack)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is pushed and popped once)
-Aux. Space Req. : O(H) for the explicit stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for a left-skewed tree)
-Note : Prints directly to stdout rather than returning a list; returns early without printing if root is nullptr.
+Intuition : Simulate the recursive call stack using a manually created stack: keep
+pushing nodes while moving left, then pop and print the top node and move to its
+right child.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is pushed and popped
+once).
+
+Aux. Space Req. : O(H)
+For the explicit stack, where H is the height of the tree (O(log N) for balanced
+trees, O(N) worst case for a left-skewed tree).
+
+Note : Prints directly to stdout rather than returning a list; returns early without
+printing if root is nullptr.
 */
 
 void traverseInOrder(TreeNode *root)

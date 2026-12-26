@@ -1,12 +1,14 @@
 /*
-Problem Description : Given a sorted array of integers and a target value x, find and return the 0-based index of x in the array. Return -1 if x is not found.
+Problem Description : Given a sorted array of integers and a target value x, find and
+return the 0-based index of x in the array. Return -1 if x is not found.
 
 for ex.
 arr = [2, 4, 6, 8, 10, 12], x = 8
 
 Index : 3
 
-Note : Uses 0-based indexing. Input array must be sorted in ascending (non-decreasing) order. If duplicate elements match x, any matching index may be returned.
+Note : Uses 0-based indexing. Input array must be sorted in ascending (non-decreasing)
+order. If duplicate elements match x, any matching index may be returned.
 */
 #include <iostream>
 using namespace std;
@@ -46,9 +48,21 @@ int bSR(vector<int> &arr, int x, int low, int high)
 
 /*
 Algorithm Used : Binary Search (Recursive)
-Time Complexity : O(log N), where N = arr.size()
-Aux. Space Req. : O(log N) (for the recursion call stack)
-Note : Requires arr to be sorted in ascending order. `mid = (low + high) / 2` may overflow for very large indices. Bug in this code: passes `high = n` instead of `n - 1` to `bSR`, causing an out-of-bounds read at `arr[n]` when arr is empty or x is greater than all elements.
+Intuition : Maintain search bounds low and high and check the middle element at mid. If
+arr[mid] equals x, return mid; if x < arr[mid], recursively search the left half
+[low, mid - 1], otherwise recursively search the right half [mid + 1, high], returning
+-1 when low > high.
+
+Time Complexity : O(log N)
+Where N = arr.size().
+
+Aux. Space Req. : O(log N)
+For the recursion call stack.
+
+Note : Requires arr to be sorted in ascending order. `mid = (low + high) / 2` may
+overflow for very large indices. Bug in this code: passes `high = n` instead of
+`n - 1` to `bSR`, causing an out-of-bounds read at `arr[n]` when arr is empty or x is
+greater than all elements.
 */
 int binarySearchRecursive(vector<int> &arr, int x)
 {
@@ -58,9 +72,18 @@ int binarySearchRecursive(vector<int> &arr, int x)
 
 /*
 Algorithm Used : Binary Search (Iterative)
-Time Complexity : O(log N), where N = arr.size()
+Intuition : Start with low = 0 and high = arr.size() - 1, and repeatedly check the
+middle element at mid while low <= high. If arr[mid] equals x, return mid; if
+x < arr[mid], move high to mid - 1, otherwise move low to mid + 1. Return -1 if x is
+not found.
+
+Time Complexity : O(log N)
+Where N = arr.size().
+
 Aux. Space Req. : O(1)
-Note : Requires arr to be sorted in ascending order. Handles an empty array safely by returning -1. `mid = (low + high) / 2` may overflow for very large indices.
+
+Note : Requires arr to be sorted in ascending order. Handles an empty array safely by
+returning -1. `mid = (low + high) / 2` may overflow for very large indices.
 */
 int binarySearchIterative(vector<int> &arr, int x)
 {

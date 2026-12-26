@@ -1,13 +1,15 @@
 /*
-Problem Description : Given a positive decimal (base-10) integer n, convert it into its binary (base-2) representation
-as a list of bits (0s and 1s) ordered from most significant bit to least significant bit.
+Problem Description : Given a positive decimal (base-10) integer n, convert it into its
+binary (base-2) representation as a list of bits (0s and 1s) ordered from most
+significant bit to least significant bit.
 
 for ex.
 n = 31
 
 binary = 1 1 1 1 1
 
-Note : Only supports positive integers (n >= 1). Passing n <= 0 causes an infinite loop.
+Note : Only supports positive integers (n >= 1). Passing n <= 0 causes an infinite
+loop.
 */
 #include <iostream>
 #include <vector>
@@ -24,9 +26,18 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Repeated Division by 2 (Modulo Bit Extraction)
-Time Complexity : O(log N), where N is the input decimal integer n
-Aux. Space Req. : O(log N) for the returned vector of bits (O(1) extra excluding output)
-Note : Only works for positive integers (n >= 1); fails with an infinite loop for n <= 0 because of the while (n != 1) condition.
+Intuition : Repeatedly divide n by 2 while n != 1, pushing the remainder (1 if odd, 0
+if even) into the result vector at each step. Push the final 1 when n reaches 1, then
+reverse the vector to order bits from most significant to least significant.
+
+Time Complexity : O(log N)
+Where N is the input decimal integer n.
+
+Aux. Space Req. : O(log N)
+For the returned vector of bits (O(1) extra excluding output).
+
+Note : Only works for positive integers (n >= 1); fails with an infinite loop for
+n <= 0 because of the while (n != 1) condition.
 */
 vector<int> decimalToBinary(int n)
 {

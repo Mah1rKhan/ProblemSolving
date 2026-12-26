@@ -1,12 +1,14 @@
 /*
-Problem Description : Given an integer array, find the maximum number of consecutive 1s present in the array.
+Problem Description : Given an integer array, find the maximum number of consecutive
+1s present in the array.
 
 for ex.
 arr = {1, 1, 0, 1, 1, 1}
 
 Maximum consecutive 1s = 3
 
-Note : Typically used with binary arrays (0s and 1s); any element not equal to 1 resets the current streak. Returns 0 for an empty array or when no 1s are present.
+Note : Typically used with binary arrays (0s and 1s); any element not equal to 1
+resets the current streak. Returns 0 for an empty array or when no 1s are present.
 */
 
 #include <iostream>
@@ -24,7 +26,12 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Linear Scan (Single Pass Counter)
-Time Complexity : O(N), where N is the size of the array
+Intuition : Traverse the array while counting consecutive 1s; whenever a non-1 element
+is encountered, update the maximum streak so far and reset the counter to 0.
+
+Time Complexity : O(N)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
 */
 int maxConsecutiveOnes(vector<int> &arr)

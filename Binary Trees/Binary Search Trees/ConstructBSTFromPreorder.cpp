@@ -1,12 +1,16 @@
 /*
-Problem Description : Given the preorder traversal of a Binary Search Tree (BST) as an array, reconstruct and return the root of the original BST.
+Problem Description : Given the preorder traversal of a Binary Search Tree (BST) as an
+array, reconstruct and return the root of the original BST.
 
 for ex.
 preOrder = [10, 5, 2, 1, 3, 8, 6, 9, 15, 12, 11, 14, 18, 16, 20]
 
 BST rooted at 10 with preorder traversal: 10 5 2 1 3 8 6 9 15 12 11 14 18 16 20
 
-Note : Assumes preOrder is a valid preorder traversal of a BST with distinct integer values (required by constructBST2; duplicate values are handled inconsistently across the three approaches). constructBST1 fails on an empty input array, whereas constructBST2 and constructBST3 return nullptr.
+Note : Assumes preOrder is a valid preorder traversal of a BST with distinct integer
+values (required by constructBST2; duplicate values are handled inconsistently across
+the three approaches). constructBST1 fails on an empty input array, whereas
+constructBST2 and constructBST3 return nullptr.
 */
 
 #include <iostream>
@@ -156,9 +160,18 @@ TreeNode *insertInBST(TreeNode *root, int value)
 
 /*
 Algorithm Used : Brute Force (Repeated Iterative BST Insertion)
-Time Complexity : O(N^2) in the worst case for a skewed BST (O(N * H), where N is the number of nodes and H is the height of the BST; O(N log N) on average if balanced)
-Aux. Space Req. : O(1) (excluding the output tree nodes)
-Note : Fails (out-of-bounds access on preOrder[0]) if preOrder is empty. Inserts duplicate values into the right subtree.
+Intuition : This is an extreme brute force solution: create the tree from the ground
+up and insert every node into its correct BST position.
+
+Time Complexity : O(N^2)
+In the worst case for a skewed BST (O(N * H), where N is the number of nodes and H is
+the height of the BST; O(N log N) on average if balanced).
+
+Aux. Space Req. : O(1)
+Excluding the output tree nodes.
+
+Note : Fails (out-of-bounds access on preOrder[0]) if preOrder is empty. Inserts
+duplicate values into the right subtree.
 */
 TreeNode *constructBST1(vector<int> &preOrder)
 {
@@ -190,9 +203,18 @@ TreeNode *construct(vector<int> &preOrder, int preStart, int preEnd, vector<int>
 }
 /*
 Algorithm Used : Sorting + Tree Reconstruction from Preorder and Inorder Traversals
-Time Complexity : O(N log N), where N is the number of nodes (sorting inorder and std::map insertions/lookups)
-Aux. Space Req. : O(N) (inorder array, inMap std::map, and O(H) recursion stack where H is tree height; excluding the output tree nodes)
-Note : Requires all values in preOrder to be distinct because inMap maps each value to a single inorder index. Returns nullptr for an empty input.
+Intuition : Get the inorder traversal by sorting the preorder traversal, then
+construct the unique binary tree using the preorder and inorder traversals combined.
+
+Time Complexity : O(N log N)
+Where N is the number of nodes (sorting inorder and std::map insertions/lookups).
+
+Aux. Space Req. : O(N)
+For the inorder array, inMap std::map, and O(H) recursion stack where H is tree
+height (excluding the output tree nodes).
+
+Note : Requires all values in preOrder to be distinct because inMap maps each value
+to a single inorder index. Returns nullptr for an empty input.
 */
 TreeNode *constructBST2(vector<int> &preOrder)
 {
@@ -223,9 +245,19 @@ TreeNode *build(vector<int> &preOrder, int &i, int bound)
 }
 /*
 Algorithm Used : Recursive Upper-Bound Traversal
-Time Complexity : O(N), where N is the number of nodes in preOrder
-Aux. Space Req. : O(H) for the recursion stack, where H is the height of the BST (O(N) in the worst case for a skewed tree; excluding the output tree nodes)
-Note : Returns nullptr for an empty input. Assumes distinct values for a strict BST (equal values would be placed in the left subtree).
+Intuition : Use the range concept from validate BST: insert elements recursively into
+the left subtree using currNode->data as the upper bound, and into the right subtree
+using the parent's upper bound condition, then backtrack to the root node.
+
+Time Complexity : O(N)
+Where N is the number of nodes in preOrder.
+
+Aux. Space Req. : O(H)
+For the recursion stack, where H is the height of the BST (O(N) in the worst case
+for a skewed tree; excluding the output tree nodes).
+
+Note : Returns nullptr for an empty input. Assumes distinct values for a strict BST
+(equal values would be placed in the left subtree).
 */
 TreeNode *constructBST3(vector<int> &preOrder)
 {

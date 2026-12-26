@@ -1,12 +1,14 @@
 /*
-Problem Description : Given an integer array and an integer k, find the total number of contiguous subarrays whose elements sum to k.
+Problem Description : Given an integer array and an integer k, find the total number
+of contiguous subarrays whose elements sum to k.
 
 for ex.
 arr = [1, 2, 3, -1, 1], k = 3
 
 Count : 3 (subarrays are [1, 2], [3], [3, -1, 1])
 
-Note : The array may contain positive, negative, and zero values. Empty subarrays are not counted, so an empty input array always returns 0 (even when k = 0).
+Note : The array may contain positive, negative, and zero values. Empty subarrays are
+not counted, so an empty input array always returns 0 (even when k = 0).
 */
 
 #include <iostream>
@@ -24,9 +26,17 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Three Nested Loops)
-Time Complexity : O(N^3) intended, where N is the size of arr (see Note)
+Intuition : Generate all subarrays and find the sum of each subarray, incrementing
+count whenever the sum equals k.
+
+Time Complexity : O(N^3)
+Intended complexity, where N is the size of arr (see Note).
+
 Aux. Space Req. : O(1)
-Note : Bug in the innermost loop condition: it checks k <= j instead of x <= j, causing an infinite loop / out-of-bounds access whenever k <= j and leaving sum at 0 when k > j.
+
+Note : Bug in the innermost loop condition: it checks k <= j instead of x <= j,
+causing an infinite loop / out-of-bounds access whenever k <= j and leaving sum at 0
+when k > j.
 */
 int countSubarraySumK1(vector<int> &arr, int k)
 {
@@ -56,9 +66,16 @@ int countSubarraySumK1(vector<int> &arr, int k)
 
 /*
 Algorithm Used : Brute Force / Running Subarray Sum (Nested Loops)
-Time Complexity : O(N^2), where N is the size of arr
+Intuition : For each starting index, keep adding every element of the subarray to a
+running sum and check if it equals k.
+
+Time Complexity : O(N^2)
+Where N is the size of arr.
+
 Aux. Space Req. : O(1)
-Note : Uses int for sum, which may overflow if subarray sums exceed INT_MAX or fall below INT_MIN.
+
+Note : Uses int for sum, which may overflow if subarray sums exceed INT_MAX or fall
+below INT_MIN.
 */
 
 int countSubarraySumK2(vector<int> &arr, int k)
@@ -86,9 +103,17 @@ int countSubarraySumK2(vector<int> &arr, int k)
 
 /*
 Algorithm Used : Prefix Sum with Hash Map (unordered_map)
-Time Complexity : O(N) average case (O(N^2) worst case due to hash collisions), where N is the size of arr
-Aux. Space Req. : O(N) for storing prefix sum frequencies in the unordered_map
-Note : Uses int for prefixSum, which may overflow for large values. Works with negative numbers and zeros because m[0] = 1 handles subarrays starting at index 0.
+Intuition : Keep adding every prefix sum and its frequency to the map; if
+other = prefixSum - k exists in the map, increase count by the frequency of other.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the size of arr.
+
+Aux. Space Req. : O(N)
+For storing prefix sum frequencies in the unordered_map.
+
+Note : Uses int for prefixSum, which may overflow for large values. Works with negative
+numbers and zeros because m[0] = 1 handles subarrays starting at index 0.
 */
 
 int countSubarraySumK3(vector<int> &arr, int k)

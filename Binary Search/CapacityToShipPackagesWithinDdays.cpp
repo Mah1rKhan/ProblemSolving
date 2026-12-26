@@ -1,5 +1,8 @@
 /*
-Problem Description : Given an array of package weights in shipping order and a number of days D, find the minimum ship weight capacity needed to ship all packages within D days. Packages must be loaded in the given order and cannot be split across days.
+Problem Description : Given an array of package weights in shipping order and a
+number of days D, find the minimum ship weight capacity needed to ship all packages
+within D days. Packages must be loaded in the given order and cannot be split across
+days.
 
 for ex.
 weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5
@@ -7,7 +10,8 @@ weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5
 Minimum ship capacity : 15
 (Packages per day: [1,2,3,4,5]=15, [6,7]=13, [8]=8, [9]=9, [10]=10)
 
-Note : Packages must be shipped sequentially without splitting. Assumes a non-empty array of positive weights and days >= 1.
+Note : Packages must be shipped sequentially without splitting. Assumes a non-empty
+array of positive weights and days >= 1.
 */
 
 #include <iostream>
@@ -52,9 +56,17 @@ int requiredDays(vector<int> &arr, int capacity, int days)
 
 /*
 Algorithm Used : Brute Force (Linear Search on Answer)
-Time Complexity : O((S - M + 1) * N), where N = arr.size(), M = max(arr), and S = sum(arr)
+Intuition : The capacity range is between max(arr) and sum(arr). Find the required
+days for each capacity in this range and check the condition; the first capacity with
+required days less than or equal to days is the minimum capacity.
+
+Time Complexity : O((S - M + 1) * N)
+Where N = arr.size(), M = max(arr), and S = sum(arr).
+
 Aux. Space Req. : O(1)
-Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes days >= 1 (returns -1 if days <= 0) and weights whose sum fits in int.
+
+Note : Accesses arr[0] before checking array size, so it fails on an empty array.
+Assumes days >= 1 (returns -1 if days <= 0) and weights whose sum fits in int.
 */
 int getWeightCapacity1(vector<int> &arr, int days)
 {
@@ -86,9 +98,17 @@ int getWeightCapacity1(vector<int> &arr, int days)
 
 /*
 Algorithm Used : Binary Search on Answer
-Time Complexity : O(N * log(S - M + 1)), where N = arr.size(), M = max(arr), and S = sum(arr)
+Intuition : The capacity range is between max(arr) and sum(arr). Use binary search to
+narrow down the range by lowering high when required days <= days and raising low
+otherwise.
+
+Time Complexity : O(N * log(S - M + 1))
+Where N = arr.size(), M = max(arr), and S = sum(arr).
+
 Aux. Space Req. : O(1)
-Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes days >= 1 (returns sum + 1 if days <= 0) and weights whose sum fits in int.
+
+Note : Accesses arr[0] before checking array size, so it fails on an empty array.
+Assumes days >= 1 (returns sum + 1 if days <= 0) and weights whose sum fits in int.
 */
 int getWeightCapacity2(vector<int> &arr, int days)
 {

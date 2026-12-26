@@ -1,5 +1,8 @@
 /*
-Problem Description : Given an integer array, rearrange its elements in-place into the next lexicographically greater permutation. If the array is already in its largest (descending) permutation, rearrange it into the smallest (ascending) permutation.
+Problem Description : Given an integer array, rearrange its elements in-place into
+the next lexicographically greater permutation. If the array is already in its
+largest (descending) permutation, rearrange it into the smallest (ascending)
+permutation.
 
 for ex.
 arr = {1, 4, 3}
@@ -7,7 +10,9 @@ arr = {1, 4, 3}
 output :
 3 1 4
 
-Note : Modifies the array in-place. Duplicate elements are allowed, and the permutation wraps around to sorted ascending order when no greater permutation exists.
+Note : Modifies the array in-place. Duplicate elements are allowed, and the
+permutation wraps around to sorted ascending order when no greater permutation
+exists.
 */
 #include <iostream>
 using namespace std;
@@ -92,10 +97,22 @@ vector<int> nextPermutationHelper(vector<int> &arr)
 }
 
 /*
-Algorithm Used : Brute Force (Sort Input, Generate All Permutations in Lexicographical Order, and Linear Search)
-Time Complexity : O(N! * N), where N is the size of arr
-Aux. Space Req. : O(N! * N) (to store all N! permutations of size N, plus O(N) recursion/helper space)
-Note : Modifies the array in-place and prints all generated permutations to stdout. If arr contains duplicates and equals the last distinct permutation, the while loop checks allPermutations[i + 1] before i < s, causing out-of-bounds access.
+Algorithm Used : Brute Force (Sort Input, Generate All Permutations in
+Lexicographical Order, and Linear Search)
+Intuition : Make a sorted copy of the array and recursively generate all permutations
+in lexicographical order using a frequency array. Then linearly search for the input
+array, skip any consecutive duplicates, and pick the next permutation (or wrap around
+to the first one if it is already the largest).
+
+Time Complexity : O(N! * N)
+Where N is the size of arr.
+
+Aux. Space Req. : O(N! * N)
+To store all N! permutations of size N, plus O(N) recursion/helper space.
+
+Note : Modifies the array in-place and prints all generated permutations to stdout.
+If arr contains duplicates and equals the last distinct permutation, the while loop
+checks allPermutations[i + 1] before i < s, causing out-of-bounds access.
 */
 void nextPermutation1(vector<int> &arr)
 {
@@ -103,10 +120,20 @@ void nextPermutation1(vector<int> &arr)
 }
 
 /*
-Algorithm Used : Optimal (Find Breakpoint, Swap Next Greater Element, and Reverse Suffix)
-Time Complexity : O(N), where N is the size of the array
+Algorithm Used : Optimal (Find Breakpoint, Swap Next Greater Element, and Reverse
+Suffix)
+Intuition : Scan from right to left to find the first breakpoint index where
+arr[i] < arr[i + 1]. If none exists, reverse the whole array to get the smallest
+permutation. Otherwise, swap arr[ind] with the rightmost element greater than it and
+reverse the suffix after ind to make it minimal.
+
+Time Complexity : O(N)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
-Note : Modifies the array in-place. Handles empty/single-element arrays, duplicate values, and descending wrap-around safely.
+
+Note : Modifies the array in-place. Handles empty/single-element arrays, duplicate
+values, and descending wrap-around safely.
 */
 void nextPermutation2(vector<int> &arr)
 {

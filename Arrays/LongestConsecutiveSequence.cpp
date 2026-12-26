@@ -1,12 +1,17 @@
 /*
-Problem Description : Given an unsorted array of integers, find the length of the longest sequence of consecutive integers (elements can appear anywhere in the array in any order).
+Problem Description : Given an unsorted array of integers, find the length of the
+longest sequence of consecutive integers (elements can appear anywhere in the array
+in any order).
 
 for ex.
 arr = [102, 4, 100, 1, 101, 3, 2, 1, 1]
 
 Length of longest consecutive sequence : 4
 
-Note : Elements of the consecutive sequence do not need to be contiguous in the array, and duplicates do not increase the sequence length (here [1, 2, 3, 4] has length 4). All functions in this file assume the array is non-empty (they return 1 for an empty array).
+Note : Elements of the consecutive sequence do not need to be contiguous in the
+array, and duplicates do not increase the sequence length (here [1, 2, 3, 4] has
+length 4). All functions in this file assume the array is non-empty (they return 1
+for an empty array).
 */
 #include <iostream>
 #include <unordered_set>
@@ -35,8 +40,14 @@ bool linearSearch(int n, vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Search using Linear Search)
-Time Complexity : O(N^3), where N is the size of the array
+Intuition : Check for all consecutive integer subsequences using linear search and
+keep updating the maximum length.
+
+Time Complexity : O(N^3)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
+
 Note : Returns 1 instead of 0 when the input array is empty.
 */
 int longestConsecutiveSequence1(vector<int> &arr)
@@ -64,9 +75,19 @@ int longestConsecutiveSequence1(vector<int> &arr)
 
 /*
 Algorithm Used : Sorting and Linear Scan
-Time Complexity : O(N log N), where N is the size of the array
-Aux. Space Req. : O(log N) for std::sort recursion stack
-Note : Modifies the input array in-place by sorting it. Returns 1 instead of 0 for an empty array, and initializing lastEle to INT_MIN can miscount sequences starting at INT_MIN.
+Intuition : Instead of counting the length of all consecutive integer subsequences,
+sort the array first and then scan through it to count the length of consecutive
+integers while updating the maximum length.
+
+Time Complexity : O(N log N)
+Where N is the size of the array.
+
+Aux. Space Req. : O(log N)
+For std::sort recursion stack.
+
+Note : Modifies the input array in-place by sorting it. Returns 1 instead of 0 for
+an empty array, and initializing lastEle to INT_MIN can miscount sequences starting
+at INT_MIN.
 */
 int longestConsecutiveSequence2(vector<int> &arr)
 {
@@ -92,8 +113,16 @@ int longestConsecutiveSequence2(vector<int> &arr)
 }
 /*
 Algorithm Used : Hash Set (unordered_set)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the size of the array
-Aux. Space Req. : O(N) for storing unique elements in the unordered_set
+Intuition : Use a hash set (unordered_set) for storing unique elements and finding
+consecutive elements starting from numbers that have no predecessor.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the size of the
+array.
+
+Aux. Space Req. : O(N)
+For storing unique elements in the unordered_set.
+
 Note : Returns 1 instead of 0 when the input array is empty.
 */
 int longestConsecutiveSequence3(vector<int> &arr)

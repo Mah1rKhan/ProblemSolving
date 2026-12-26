@@ -1,5 +1,8 @@
 /*
-Problem Description : Given the root of a binary tree and the value of a starting target node, find the minimum time required to burn the entire tree if fire starts at the target node at time 0. In each unit of time, fire spreads from every currently burning node to its unburned left child, right child, and parent.
+Problem Description : Given the root of a binary tree and the value of a starting
+target node, find the minimum time required to burn the entire tree if fire starts at
+the target node at time 0. In each unit of time, fire spreads from every currently
+burning node to its unburned left child, right child, and parent.
 
 for ex.
         1
@@ -13,7 +16,9 @@ start = 1
 
 3
 
-Note : Assumes root is non-null, the start value exists in the tree, and node values are unique (at least for identifying the target). If the tree has only a single node matching start, returns 0.
+Note : Assumes root is non-null, the start value exists in the tree, and node values
+are unique (at least for identifying the target). If the tree has only a single node
+matching start, returns 0.
 */
 #include <iostream>
 using namespace std;
@@ -72,9 +77,22 @@ void markParents(TreeNode *root, unordered_map<TreeNode *, TreeNode *> &parentTr
 
 /*
 Algorithm Used : Breadth First Search (BFS) with Parent Pointers
-Time Complexity : O(N) on average, where N is the number of nodes in the binary tree (O(N^2) worst case due to unordered_map hash collisions)
-Aux. Space Req. : O(N) (parentTracker map, visited map, and BFS queues)
-Note : Fails (null pointer dereference) if root is nullptr or if start does not exist in the tree. If duplicate nodes have value start, the last one seen in level-order traversal is chosen as the target.
+Intuition : First, mark parent pointers for every node using BFS so we can also move
+upward, and locate the target node with value start during this pass. Then run an
+outward level-order traversal (BFS) starting from the target node, spreading to each
+unvisited left child, right child, and parent; each level where fire spreads takes 1
+unit of time.
+
+Time Complexity : O(N)
+On average, where N is the number of nodes in the binary tree (O(N^2) worst case due
+to unordered_map hash collisions).
+
+Aux. Space Req. : O(N)
+For the parentTracker map, visited map, and BFS queues.
+
+Note : Fails (null pointer dereference) if root is nullptr or if start does not exist
+in the tree. If duplicate nodes have value start, the last one seen in level-order
+traversal is chosen as the target.
 */
 
 int minAmountOfTime(TreeNode *root, int start)

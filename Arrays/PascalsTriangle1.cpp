@@ -1,5 +1,7 @@
 /*
-Problem Description : Given a 1-based row number and column number, find the element at that position in Pascal's Triangle (also includes a function to print an entire row of Pascal's Triangle).
+Problem Description : Given a 1-based row number and column number, find the element
+at that position in Pascal's Triangle (also includes a function to print an entire row
+of Pascal's Triangle).
 
 for ex.
 row = 5, col = 3
@@ -45,9 +47,16 @@ int nCr2(int n, int r)
 
 /*
 Algorithm Used : Brute Force (Direct Factorials for (row - 1) C (col - 1))
-Time Complexity : O(row), where row is the 1-based row number
+Intuition : Let row = n and col = r; the nth row and rth col element is given by
+(n - 1) C (r - 1). Compute this directly using factorials via the nCr1 helper.
+
+Time Complexity : O(row)
+Where row is the 1-based row number.
+
 Aux. Space Req. : O(1)
-Note : Assumes 1 <= col <= row. Uses 32-bit int in factorial(), which overflows for row >= 14.
+
+Note : Assumes 1 <= col <= row. Uses 32-bit int in factorial(), which overflows for
+row >= 14.
 */
 
 int pascalsTriangle1(int row, int col)
@@ -57,9 +66,17 @@ int pascalsTriangle1(int row, int col)
 
 /*
 Algorithm Used : Multiplicative nCr Formula for (row - 1) C (col - 1)
-Time Complexity : O(col), where col is the 1-based column number
+Intuition : Let row = n and col = r; the nth row and rth col element is given by
+(n - 1) C (r - 1). In this we use a better multiplicative version of the nCr function
+(nCr2) that multiplies by (n - i) and divides by (i + 1) in each step.
+
+Time Complexity : O(col)
+Where col is the 1-based column number.
+
 Aux. Space Req. : O(1)
-Note : Assumes 1 <= col <= row. Computes intermediate products in long long, though the returned 32-bit int still overflows for large binomial coefficients.
+
+Note : Assumes 1 <= col <= row. Computes intermediate products in long long, though the
+returned 32-bit int still overflows for large binomial coefficients.
 */
 
 int pascalsTriangle2(int row, int col)
@@ -70,9 +87,16 @@ int pascalsTriangle2(int row, int col)
 
 /*
 Algorithm Used : Row Generation Using Multiplicative nCr Formula per Column
-Time Complexity : O(row^2), where row is the 1-based row number
+Intuition : Loop through each column c from 1 to row, and compute and print each
+element of the row as (row - 1) C (c - 1) using the multiplicative nCr2 helper.
+
+Time Complexity : O(row^2)
+Where row is the 1-based row number.
+
 Aux. Space Req. : O(1)
-Note : Assumes row >= 1; prints nothing when row <= 0. Individual entries overflow 32-bit int for large row values because nCr2 returns int.
+
+Note : Assumes row >= 1; prints nothing when row <= 0. Individual entries overflow
+32-bit int for large row values because nCr2 returns int.
 */
 void printPascalsTriangleRow(int row)
 {

@@ -1,12 +1,15 @@
 /*
-Problem Description : Given two integers n and m, find and return the integer nth root of m (an integer x such that x^n = m). Return -1 if the nth root of m is not an integer.
+Problem Description : Given two integers n and m, find and return the integer nth root
+of m (an integer x such that x^n = m). Return -1 if the nth root of m is not an
+integer.
 
 for ex.
 n = 5, m = 32
 
 2
 
-Note : Assumes n >= 1 and m >= 0. Returns -1 when m does not have an exact integer nth root.
+Note : Assumes n >= 1 and m >= 0. Returns -1 when m does not have an exact integer nth
+root.
 */
 
 #include <iostream>
@@ -32,9 +35,19 @@ long long power(int x, int exp)
 
 /*
 Algorithm Used : Binary Search with Recursive Binary Exponentiation
-Time Complexity : O(log m * log n) (O(1) when n == 1 or m == 1)
-Aux. Space Req. : O(log n) (for the recursion call stack of power)
-Note : Assumes n >= 1 and m >= 0. Storing `power(mid, n)` in an `int` and computing `x * A * A` in `long long` without bounding against m can overflow for larger n or m, leading to wrong comparisons. `(low + high) / 2` may also overflow for very large m.
+Intuition : Use the recursive `power` function to find `mid^n` and check if it equals
+`m`. Use binary search over `[0, m / 2]` (after handling `n == 1` or `m == 1`) to
+eliminate the lower or higher parts until the root is found or return -1.
+
+Time Complexity : O(log m * log n)
+O(1) when n == 1 or m == 1.
+
+Aux. Space Req. : O(log n)
+For the recursion call stack of power.
+
+Note : Assumes n >= 1 and m >= 0. Storing `power(mid, n)` in an `int` and computing
+`x * A * A` in `long long` without bounding against m can overflow for larger n or m,
+leading to wrong comparisons. `(low + high) / 2` may also overflow for very large m.
 */
 long long nthRoot(int n, int m)
 {

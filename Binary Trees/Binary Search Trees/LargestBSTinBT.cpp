@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the root of a Binary Tree, find the largest Binary Search Tree (BST) subtree inside it and return the number of nodes in that BST.
+Problem Description : Given the root of a Binary Tree, find the largest Binary Search
+Tree (BST) subtree inside it and return the number of nodes in that BST.
 
 for ex.
 Binary Tree:
@@ -9,9 +10,13 @@ Binary Tree:
      / \     \
     1   8     7
 
-Largest BST size = 3 (the subtree rooted at 5: nodes 1, 5, 8; the whole tree and right subtree rooted at 15 are not valid BSTs because 7 < 15)
+Largest BST size = 3 (the subtree rooted at 5: nodes 1, 5, 8; the whole tree and right
+subtree rooted at 15 are not valid BSTs because 7 < 15)
 
-Note : A single-node subtree is a valid BST of size 1, and an empty tree has size 0 (note: largestBST1 initializes ans = 1 and returns 1 for an empty tree, whereas largestBST2 returns 0). Assumes strictly unique values within any valid BST (left < root < right).
+Note : A single-node subtree is a valid BST of size 1, and an empty tree has size 0
+(note: largestBST1 initializes ans = 1 and returns 1 for an empty tree, whereas
+largestBST2 returns 0). Assumes strictly unique values within any valid BST
+(left < root < right).
 */
 #include <iostream>
 using namespace std;
@@ -121,9 +126,21 @@ void largest(TreeNode *root, int &ans)
 
 /*
 Algorithm Used : Brute Force (Top-Down BST Validation per Subtree)
-Time Complexity : O(N^2) in the worst case, where N is the number of nodes in the binary tree
-Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed) for the recursion call stack
-Note : Bug for empty tree: initializes ans = 1, so it returns 1 instead of 0 when root == nullptr. Uses INT_MIN and INT_MAX as exclusive range bounds in validateBST, so nodes with value INT_MIN or INT_MAX fail validation. Requires strict inequality (no duplicate values in a valid BST).
+Intuition : This is a brute force solution: validate every subtree for the BST
+condition; if a subtree is a valid BST, count the number of nodes in it and store the
+maximum node count in ans.
+
+Time Complexity : O(N^2)
+In the worst case, where N is the number of nodes in the binary tree.
+
+Aux. Space Req. : O(H)
+Where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed)
+for the recursion call stack.
+
+Note : Bug for empty tree: initializes ans = 1, so it returns 1 instead of 0 when
+root == nullptr. Uses INT_MIN and INT_MAX as exclusive range bounds in validateBST, so
+nodes with value INT_MIN or INT_MAX fail validation. Requires strict inequality (no
+duplicate values in a valid BST).
 */
 int largestBST1(TreeNode *root)
 {
@@ -173,9 +190,24 @@ NodeValue getLargestBST(TreeNode *root)
 
 /*
 Algorithm Used : Bottom-Up Postorder Traversal (Min/Max/Size Tracking)
-Time Complexity : O(N), where N is the number of nodes in the binary tree
-Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed) for the recursion call stack
-Note : Returns 0 for an empty tree (root == nullptr). Uses INT_MIN and INT_MAX as sentinel bounds for empty or invalid subtrees, so node values equal to INT_MIN or INT_MAX can break BST comparisons. Requires strict inequality (left.maxNode < root->data < right.minNode).
+Intuition : Use a data structure (NodeValue) to store the lower limit, upper limit, and
+maxSize of each subtree. If the current node is greater than the largest node in the
+left subtree and smaller than the smallest node in the right subtree, the subtree
+satisfies the BST condition; recursively do this in postorder for all subtrees and
+update the lower bound, upper bound, and maxSize (or propagate maxSize with invalid
+bounds otherwise).
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree.
+
+Aux. Space Req. : O(H)
+Where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed)
+for the recursion call stack.
+
+Note : Returns 0 for an empty tree (root == nullptr). Uses INT_MIN and INT_MAX as
+sentinel bounds for empty or invalid subtrees, so node values equal to INT_MIN or
+INT_MAX can break BST comparisons. Requires strict inequality
+(left.maxNode < root->data < right.minNode).
 */
 int largestBST2(TreeNode *root)
 {

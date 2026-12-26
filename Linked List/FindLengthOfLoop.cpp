@@ -1,12 +1,14 @@
 /*
-Problem Description : Given the head of a singly linked list, return the length (number of nodes) of the loop if a loop exists; otherwise return 0.
+Problem Description : Given the head of a singly linked list, return the length
+(number of nodes) of the loop if a loop exists; otherwise return 0.
 
 for ex.
 List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 4 (7 points back to 4)
 
 Output : 4 (loop nodes are 4, 5, 6, 7)
 
-Note : Returns 0 if the list is empty (head == nullptr) or contains no cycle. Supports self-loops (returns 1).
+Note : Returns 0 if the list is empty (head == nullptr) or contains no cycle. Supports
+self-loops (returns 1).
 */
 
 #include <iostream>
@@ -34,9 +36,19 @@ public:
 
 /*
 Algorithm Used : Hash Map (Node Address and Distance Tracking)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the number of nodes in the linked list
-Aux. Space Req. : O(N) for the unordered_map storing visited node pointers
-Note : Returns 0 if the list is empty or has no loop. Identifies loops by node pointer address, not node data.
+Intuition : Store each node along with its distance from the start of the list in a
+map. If a loop exists and a node is visited again, loop length = current distance of
+node - previous distance.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the number of nodes
+in the linked list.
+
+Aux. Space Req. : O(N)
+For the unordered_map storing visited node pointers.
+
+Note : Returns 0 if the list is empty or has no loop. Identifies loops by node pointer
+address, not node data.
 */
 int lengthOfLoop1(ListNode *head)
 {
@@ -76,8 +88,18 @@ int getLength(ListNode *slow, ListNode *fast)
 
 /*
 Algorithm Used : Floyd's Cycle Detection (Slow and Fast Pointers)
-Time Complexity : O(N), where N is the number of nodes in the linked list (at most O(N) to detect the cycle + O(L) to count the L nodes in the loop)
+Intuition : Use the two-pointer approach: if there is a loop in the LL, let the
+distance between slow and fast nodes be d. With every iteration, d decreases as slow
+moves 1 step and fast moves 2 steps; when d == 0, slow and fast overlap, meaning there
+is a loop. Once detected, find the length of the loop by traversing once again around
+the loop.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (at most O(N) to detect the cycle +
+O(L) to count the L nodes in the loop).
+
 Aux. Space Req. : O(1)
+
 Note : Returns 0 if the list is empty or has no loop. Supports self-loops of length 1.
 */
 int lengthOfLoop2(ListNode *head)

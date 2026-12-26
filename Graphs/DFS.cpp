@@ -1,5 +1,7 @@
 /*
-Problem Description : Given a graph represented as an adjacency list and a starting node, return the Depth First Search (DFS) traversal order of all nodes reachable from the starting node.
+Problem Description : Given a graph represented as an adjacency list and a starting
+node, return the Depth First Search (DFS) traversal order of all nodes reachable from
+the starting node.
 
 for ex.
 adjacencyList = {{}, {2, 3}, {4, 5}, {6, 7}, {}, {}, {}, {}}, startNode = 1
@@ -7,7 +9,12 @@ adjacencyList = {{}, {2, 3}, {4, 5}, {6, 7}, {}, {}, {}, {}}, startNode = 1
 
 DFS Traversal : 1 3 7 6 2 5 4
 
-Note : Uses 0-based indexing over adjacencyList (a 1-based graph requires a dummy empty list at index 0). Only nodes reachable from startNode are visited (disconnected components are ignored). Because neighbors are pushed onto a stack in forward order and popped LIFO, neighbors are explored in reverse order of their appearance in adjacencyList[node]. Assumes adjacencyList is non-empty and startNode and all neighbor indices are in [0, adjacencyList.size() - 1].
+Note : Uses 0-based indexing over adjacencyList (a 1-based graph requires a dummy empty
+list at index 0). Only nodes reachable from startNode are visited (disconnected
+components are ignored). Because neighbors are pushed onto a stack in forward order
+and popped LIFO, neighbors are explored in reverse order of their appearance in
+adjacencyList[node]. Assumes adjacencyList is non-empty and startNode and all neighbor
+indices are in [0, adjacencyList.size() - 1].
 */
 #include <iostream>
 
@@ -24,9 +31,21 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Iterative Depth First Search (Explicit Stack)
-Time Complexity : O(V + E), where V is adjacencyList.size() (number of vertices) and E is the number of edges (each reachable vertex and its adjacency list is visited once, plus O(V) for visited initialization)
-Aux. Space Req. : O(V) for the visited array and explicit stack (plus O(V) for the returned traversal vector)
-Note : Marks neighbors as visited when pushing onto the stack rather than when popping, and explores neighbors in reverse order of adjacencyList[node]. Assumes 0 <= startNode < adjacencyList.size() and valid neighbor indices.
+Intuition : Push startNode onto a stack and mark it visited. While the stack is not
+empty, pop the top node, record it in the traversal list, and push all unvisited
+neighbors onto the stack while marking them visited.
+
+Time Complexity : O(V + E)
+Where V is adjacencyList.size() (number of vertices) and E is the number of edges
+(each reachable vertex and its adjacency list is visited once, plus O(V) for visited
+initialization).
+
+Aux. Space Req. : O(V)
+For the visited array and explicit stack (plus O(V) for the returned traversal vector).
+
+Note : Marks neighbors as visited when pushing onto the stack rather than when popping,
+and explores neighbors in reverse order of adjacencyList[node]. Assumes 0 <= startNode
+< adjacencyList.size() and valid neighbor indices.
 */
 vector<int> dfs(int startNode, vector<vector<int>> &adjacencyList)
 {

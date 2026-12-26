@@ -1,5 +1,7 @@
 /*
-Problem Description : Given an integer array, count the total number of reverse pairs in the array. A reverse pair is a pair of indices (i, j) such that i < j and arr[i] > 2 * arr[j].
+Problem Description : Given an integer array, count the total number of reverse pairs
+in the array. A reverse pair is a pair of indices (i, j) such that i < j and
+arr[i] > 2 * arr[j].
 
 for ex.
 arr = {40, 25, 19, 12, 9, 6, 2}
@@ -7,7 +9,9 @@ arr = {40, 25, 19, 12, 9, 6, 2}
 Output :
 15
 
-Note : Uses 0-based indexing with strictly i < j. Works with negative numbers, zero, and duplicate values. Large values require 64-bit multiplication for 2 * arr[j] to prevent 32-bit integer overflow.
+Note : Uses 0-based indexing with strictly i < j. Works with negative numbers, zero,
+and duplicate values. Large values require 64-bit multiplication for 2 * arr[j] to
+prevent 32-bit integer overflow.
 */
 
 #include <iostream>
@@ -24,8 +28,14 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2), where N is the size of the array
+Intuition : Use nested loops to find all the reverse pairs and increase count as per
+the condition (arr[i] > 2 * arr[j]).
+
+Time Complexity : O(N^2)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
+
 Note : Casts elements to long long before doubling, avoiding 32-bit integer overflow.
 */
 int reversePairs1(vector<int> &arr)
@@ -61,9 +71,19 @@ int mergeSort(vector<int> &arr);
 
 /*
 Algorithm Used : Modified Merge Sort (Divide and Conquer with Two Pointers)
-Time Complexity : O(N log N), where N is the size of the array
-Aux. Space Req. : O(N) (for the copy of the input array, temporary merge vector, and O(log N) recursion stack)
-Note : Copies the input array so the original array is not modified. The helper countPairs computes 2 * arr[right] using 32-bit int arithmetic, which risks integer overflow when arr[right] > INT_MAX / 2 or < INT_MIN / 2 (and prints each reverse pair found).
+Intuition : Use the merge sort concept and count all the reverse pairs across the
+divided sorted halves before merging using a two-pointer approach.
+
+Time Complexity : O(N log N)
+Where N is the size of the array.
+
+Aux. Space Req. : O(N)
+For the copy of the input array, temporary merge vector, and O(log N) recursion stack.
+
+Note : Copies the input array so the original array is not modified. The helper
+countPairs computes 2 * arr[right] using 32-bit int arithmetic, which risks integer
+overflow when arr[right] > INT_MAX / 2 or < INT_MIN / 2 (and prints each reverse pair
+found).
 */
 int reversePairs2(vector<int> &arr)
 {

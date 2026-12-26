@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the root of a binary tree, determine whether it is a valid Binary Search Tree (BST). Return true if it is valid, and false otherwise.
+Problem Description : Given the root of a binary tree, determine whether it is a
+valid Binary Search Tree (BST). Return true if it is valid, and false otherwise.
 
 for ex.
 Binary Tree 1 :
@@ -20,7 +21,9 @@ Binary Tree 2 :
 
 Output : false (4 and 3 in the right subtree are smaller than root 5)
 
-Note : An empty tree (`nullptr`) or a single-node tree is considered a valid BST. Standard BSTs enforce strict ordering (`left < node < right`), whereas `validateBST` here uses non-strict range checks (`<=` / `>=`).
+Note : An empty tree (`nullptr`) or a single-node tree is considered a valid BST.
+Standard BSTs enforce strict ordering (`left < node < right`), whereas
+`validateBST` here uses non-strict range checks (`<=` / `>=`).
 */
 
 #include <iostream>
@@ -99,9 +102,23 @@ bool checkValidity(TreeNode *root, int leftRange, int rightRange)
 
 /*
 Algorithm Used : Top-Down DFS with Value Range Bounds
-Time Complexity : O(N), where N is the number of nodes in the binary tree
-Aux. Space Req. : O(H), where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed), for the recursion call stack
-Note : Returns true if `root` is nullptr. Uses non-strict comparisons (`value < leftRange || value > rightRange`), so equal values (`left <= node <= right`) are treated as valid instead of strictly `left < node < right`.
+Intuition : Use range parameters to check validity: a node is valid if its value is
+within the lower and upper limits (leftRange <= value <= rightRange). When moving
+left, the upper limit becomes the current node value; when moving right, the lower
+limit becomes the current node value. If the current node satisfies the condition,
+recursively verify the left and right halves with the updated limits and AND their
+results; otherwise return false.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree.
+
+Aux. Space Req. : O(H)
+Where H is the height of the binary tree (O(log N) balanced, O(N) worst case skewed),
+for the recursion call stack.
+
+Note : Returns true if `root` is nullptr. Uses non-strict comparisons
+(`value < leftRange || value > rightRange`), so equal values (`left <= node <= right`)
+are treated as valid instead of strictly `left < node < right`.
 */
 bool validateBST(TreeNode *root)
 {

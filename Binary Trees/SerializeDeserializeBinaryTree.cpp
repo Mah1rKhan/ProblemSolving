@@ -1,5 +1,7 @@
 /*
-Problem Description : Design functions to serialize a binary tree into a vector of integers (using level-order traversal with -1 as a marker for null pointers) and deserialize that vector back into the original binary tree.
+Problem Description : Design functions to serialize a binary tree into a vector of
+integers (using level-order traversal with -1 as a marker for null pointers) and
+deserialize that vector back into the original binary tree.
 
 for ex.
         1
@@ -11,7 +13,9 @@ for ex.
 Serialized   : 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1
 Deserialized : reconstructs the identical tree (Inorder : 4 2 5 1 6 3 7)
 
-Note : Uses -1 as a sentinel value to represent nullptr, so tree node values must not be -1. An empty tree serializes to an empty vector and deserializes back to nullptr. deSerialize assumes any non-empty input vector is valid output from serialize.
+Note : Uses -1 as a sentinel value to represent nullptr, so tree node values must not be
+-1. An empty tree serializes to an empty vector and deserializes back to nullptr.
+deSerialize assumes any non-empty input vector is valid output from serialize.
 */
 #include <iostream>
 #include <string>
@@ -44,9 +48,20 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Breadth First Search (Level Order Traversal using Queue)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (processes N non-null nodes and N + 1 null placeholders)
-Aux. Space Req. : O(N) for the BFS queue (up to O(W) nodes plus leaves' null children, O(N) worst case), excluding the returned serialized vector of size 2N + 1
-Note : Encodes nullptr children as -1, so node values cannot equal -1. Returns an empty vector if root is nullptr.
+Intuition : Use level order traversal using a queue; if a popped node (left or right
+child) is nullptr, insert -1 into the vector, otherwise insert the node's data and
+enqueue its left and right children in level-order form.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (processes N non-null nodes and N + 1
+null placeholders).
+
+Aux. Space Req. : O(N)
+For the BFS queue (up to O(W) nodes plus leaves' null children, O(N) worst case),
+excluding the returned serialized vector of size 2N + 1.
+
+Note : Encodes nullptr children as -1, so node values cannot equal -1. Returns an empty
+vector if root is nullptr.
 */
 
 vector<int> serialize(TreeNode *root)
@@ -79,9 +94,21 @@ vector<int> serialize(TreeNode *root)
 
 /*
 Algorithm Used : Breadth First Search (Level Order Reconstruction using Queue)
-Time Complexity : O(N), where N is the number of nodes in the reconstructed binary tree (linear scan over the 2N + 1 entries in data)
-Aux. Space Req. : O(W) for the BFS queue, where W is the maximum width of the tree (O(N) worst case), excluding the newly allocated tree nodes
-Note : Returns nullptr if data is empty. Assumes data is a valid level-order encoding produced by serialize (with -1 representing nullptr and data[0] != -1 when non-empty).
+Intuition : Use the same level order traversal to rebuild the tree: first create the
+root node from data[0] and push it to the queue. For each popped node, the next two
+elements in the vector are its left and right child values (if not -1, create the child
+node and push it to the queue), iteratively building the tree top to bottom level-wise.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the reconstructed binary tree (linear scan over the
+2N + 1 entries in data).
+
+Aux. Space Req. : O(W)
+For the BFS queue, where W is the maximum width of the tree (O(N) worst case),
+excluding the newly allocated tree nodes.
+
+Note : Returns nullptr if data is empty. Assumes data is a valid level-order encoding
+produced by serialize (with -1 representing nullptr and data[0] != -1 when non-empty).
 */
 
 TreeNode *deSerialize(vector<int> &data)

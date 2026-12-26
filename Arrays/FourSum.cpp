@@ -1,5 +1,7 @@
 /*
-Problem Description : Given an integer array and a target integer, find all unique quadruplets [a, b, c, d] from different indices in the array such that a + b + c + d == target.
+Problem Description : Given an integer array and a target integer, find all unique
+quadruplets [a, b, c, d] from different indices in the array such that
+a + b + c + d == target.
 
 for ex.
 arr = [10, 2, 3, 4, 5, 7, 8], target = 23
@@ -9,7 +11,10 @@ Quadruplets :
 [2, 4, 7, 10]
 [3, 5, 7, 8]
 
-Note : Each quadruplet must use four distinct indices, though duplicate array values at different indices may be used. Duplicate quadruplets (same four values) are excluded from the result. Returns an empty list if arr has fewer than 4 elements or no valid quadruplet exists.
+Note : Each quadruplet must use four distinct indices, though duplicate array values
+at different indices may be used. Duplicate quadruplets (same four values) are
+excluded from the result. Returns an empty list if arr has fewer than 4 elements or
+no valid quadruplet exists.
 */
 
 #include <iostream>
@@ -40,8 +45,16 @@ void display(vector<vector<int>> &arr)
 }
 /*
 Algorithm Used : Brute Force (Four Nested Loops with Set Deduplication)
-Time Complexity : O(N^4 * log U) worst case (O(N^4) ignoring set log factor), where N is the size of arr and U is the number of unique valid quadruplets
-Aux. Space Req. : O(U) for the deduplication set and output vector, where U is the number of unique valid quadruplets
+Intuition : Use four nested loops to find all quadruplets summing to target, sort
+them, and store them in a set to keep only unique ones.
+
+Time Complexity : O(N^4 * log U)
+Worst case (O(N^4) ignoring set log factor), where N is the size of arr and U is
+the number of unique valid quadruplets.
+
+Aux. Space Req. : O(U)
+For the deduplication set and output vector, where U is the number of unique valid
+quadruplets.
 */
 
 vector<vector<int>> fourSum1(vector<int> &arr, int target)
@@ -78,8 +91,16 @@ vector<vector<int>> fourSum1(vector<int> &arr, int target)
 
 /*
 Algorithm Used : Three Nested Loops with Hash Set (unordered_set) and Set Deduplication
-Time Complexity : O(N^3 * log U) average case (O(N^4) worst case due to unordered_set collisions), where N is the size of arr and U is the number of unique valid quadruplets
-Aux. Space Req. : O(N + U), where N is the size of arr (for unordered_set) and U is the number of unique valid quadruplets (for deduplication set and output)
+Intuition : Use nested loops for the first two elements and an unordered_set to find
+the fourth element, then sort and store valid quadruplets in a set for uniqueness.
+
+Time Complexity : O(N^3 * log U)
+Average case (O(N^4) worst case due to unordered_set collisions), where N is the
+size of arr and U is the number of unique valid quadruplets.
+
+Aux. Space Req. : O(N + U)
+Where N is the size of arr (for unordered_set) and U is the number of unique valid
+quadruplets (for deduplication set and output).
 */
 
 vector<vector<int>> fourSum2(vector<int> &arr, int target)
@@ -115,8 +136,16 @@ vector<vector<int>> fourSum2(vector<int> &arr, int target)
 
 /*
 Algorithm Used : Sorting + Two Pointers
-Time Complexity : O(N^3), where N is the size of arr (O(N log N) sorting + O(N^3) search)
-Aux. Space Req. : O(log N) for std::sort excluding the output vector (O(log N + U) including result, where U is the number of unique valid quadruplets)
+Intuition : Sort the array, fix the first two elements while skipping duplicates, and
+use the two-pointer approach on the remaining sorted array to find valid pairs.
+
+Time Complexity : O(N^3)
+Where N is the size of arr (O(N log N) sorting + O(N^3) search).
+
+Aux. Space Req. : O(log N)
+For std::sort excluding the output vector (O(log N + U) including result, where U
+is the number of unique valid quadruplets).
+
 Note : Sorts and modifies the input array arr in-place.
 */
 

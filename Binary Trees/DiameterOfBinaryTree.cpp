@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree, find and return its diameter, defined as the length (number of edges) of the longest path between any two nodes in the tree. The path may or may not pass through the root.
+Problem Description : Given the root of a binary tree, find and return its diameter,
+defined as the length (number of edges) of the longest path between any two nodes
+in the tree. The path may or may not pass through the root.
 
 for ex.
         1
@@ -14,7 +16,8 @@ for ex.
 
 6 (longest path is 4 -> 2 -> 1 -> 3 -> 6 -> 9 -> 10, which has 6 edges)
 
-Note : Diameter is measured in number of edges (not nodes). Returns 0 if the tree is empty (root == nullptr) or has only a single node.
+Note : Diameter is measured in number of edges (not nodes). Returns 0 if the tree is
+empty (root == nullptr) or has only a single node.
 */
 #include <iostream>
 using namespace std;
@@ -64,9 +67,20 @@ void getTreeDiameter(TreeNode *root, int &diameter)
 
 /*
 Algorithm Used : Brute Force Recursive DFS (Recomputing Subtree Heights at Every Node)
-Time Complexity : O(N^2) in the worst case for skewed trees (O(N log N) for balanced trees), where N is the number of nodes
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
-Note : Computes diameter in number of edges; returns 0 if root is nullptr or single-node.
+Intuition : The diameter at a node is max. left height + max. right height.
+Recursively find diameter for the left and right subtrees, and at every step keep
+checking for the maximum diameter.
+
+Time Complexity : O(N^2)
+In the worst case for skewed trees (O(N log N) for balanced trees), where N is the
+number of nodes.
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for
+balanced trees, O(N) worst case for skewed trees).
+
+Note : Computes diameter in number of edges; returns 0 if root is nullptr or
+single-node.
 */
 int getTreeDiameter1(TreeNode *root)
 {
@@ -93,9 +107,19 @@ int getMaxHeight(TreeNode *root, int &diameter)
 
 /*
 Algorithm Used : Single-Pass Postorder DFS (Height and Diameter Together)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
-Note : Computes diameter in number of edges; returns 0 if root is nullptr or single-node.
+Intuition : The diameter at any node is max. left height + max. right height. Modify
+the max height function (using 1 + max(leftHeight, rightHeight)) to update and track
+the maximum diameter recursively in a single pass.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is visited once).
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for
+balanced trees, O(N) worst case for skewed trees).
+
+Note : Computes diameter in number of edges; returns 0 if root is nullptr or
+single-node.
 */
 int getTreeDiameter2(TreeNode *root)
 {

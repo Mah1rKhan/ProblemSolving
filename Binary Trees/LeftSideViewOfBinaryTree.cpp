@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree, return the values of the nodes visible from the left side when looking at the tree from left to right (the first node at each level from top to bottom).
+Problem Description : Given the root of a binary tree, return the values of the
+nodes visible from the left side when looking at the tree from left to right (the
+first node at each level from top to bottom).
 
 for ex.
         1
@@ -58,8 +60,19 @@ void leftView(TreeNode *root, int level, vector<int> &ans)
 
 /*
 Algorithm Used : Recursive Depth First Search (Root-Left-Right Preorder Traversal)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees), excluding the output vector of size O(H)
+Intuition : Use recursive traversal from left to right while maintaining the current
+level and ans vector. Whenever we visit the first node of a new level, ans.size()
+equals the current level (e.g., at level 0, size == 0), so we push the first node of
+that level.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is visited once).
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for
+balanced trees, O(N) worst case for skewed trees), excluding the output vector of
+size O(H).
+
 Note : Returns an empty vector if root is nullptr.
 */
 
@@ -75,8 +88,19 @@ vector<int> getLeftSideView1(TreeNode *root)
 
 /*
 Algorithm Used : Breadth First Search (Level Order Traversal using Queue)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is enqueued and dequeued once)
-Aux. Space Req. : O(W) for the BFS queue, where W is the maximum width of the tree (O(N) in the worst case for a full/complete tree), excluding the output vector of size O(H)
+Intuition : Do level order traversal along with level numbers from 0 onwards,
+visiting left to right. Whenever level == ans.size(), push the node value; otherwise
+ignore it. This works because at every level, level == ans.size() holds only once,
+for the first node from the left.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is enqueued and
+dequeued once).
+
+Aux. Space Req. : O(W)
+For the BFS queue, where W is the maximum width of the tree (O(N) in the worst case
+for a full/complete tree), excluding the output vector of size O(H).
+
 Note : Returns an empty vector if root is nullptr.
 */
 

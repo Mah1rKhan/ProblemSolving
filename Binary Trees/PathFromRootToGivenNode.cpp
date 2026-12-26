@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the root of a binary tree and an integer x, find and return the path of node values from the root to the node with value x.
+Problem Description : Given the root of a binary tree and an integer x, find and return
+the path of node values from the root to the node with value x.
 
 for ex.
         1
@@ -11,7 +12,9 @@ for ex.
 x = 7
 Output : 1 3 7
 
-Note : Returns an empty vector if the tree is empty (root == nullptr) or if no node has value x. If multiple nodes have value x, the first path found in preorder (left subtree before right subtree) is returned.
+Note : Returns an empty vector if the tree is empty (root == nullptr) or if no node
+has value x. If multiple nodes have value x, the first path found in preorder (left
+subtree before right subtree) is returned.
 */
 #include <iostream>
 using namespace std;
@@ -61,9 +64,22 @@ bool getPath(TreeNode *root, int x, vector<int> &path)
 
 /*
 Algorithm Used : Recursive Depth First Search (Preorder Traversal with Backtracking)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited at most once)
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees), excluding the returned path vector of size O(H)
-Note : Returns an empty vector if root is nullptr or if x is not found in the tree; if duplicate values equal to x exist, returns the first path encountered in preorder.
+Intuition : Use recursive preorder traversal to go deep into paths. During traversal,
+keep taking nodes into the answer path; if we reach the end (null children) without
+finding x, the node does not exist in that path so we remove the added nodes and try a
+different path. If we find the correct path, we keep all the nodes that came during
+that path to get the path to the given node.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is visited at most once).
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for balanced
+trees, O(N) worst case for skewed trees), excluding the returned path vector of size
+O(H).
+
+Note : Returns an empty vector if root is nullptr or if x is not found in the tree; if
+duplicate values equal to x exist, returns the first path encountered in preorder.
 */
 vector<int> rootToNodePath(TreeNode *root, int x)
 {

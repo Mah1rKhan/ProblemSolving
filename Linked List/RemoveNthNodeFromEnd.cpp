@@ -1,12 +1,17 @@
 /*
-Problem Description : Given the head of a singly linked list and an integer n, remove the nth node from the end of the list (1-based) and return the head of the modified list.
+Problem Description : Given the head of a singly linked list and an integer n, remove
+the nth node from the end of the list (1-based) and return the head of the modified
+list.
 
 for ex.
 list = 9 -> 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1, n = 2
 
 output = 9 -> 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 1
 
-Note : Uses 1-based indexing from the end (n = 1 removes the last node). If the list is empty or n exceeds the list length, the list is returned unchanged. Note that removeNthFromEnd2 handles n <= 0 safely by returning head unchanged, whereas removeNthFromEnd1 requires n >= 1 (n == 0 causes a null-pointer dereference).
+Note : Uses 1-based indexing from the end (n = 1 removes the last node). If the list is
+empty or n exceeds the list length, the list is returned unchanged. Note that
+removeNthFromEnd2 handles n <= 0 safely by returning head unchanged, whereas
+removeNthFromEnd1 requires n >= 1 (n == 0 causes a null-pointer dereference).
 */
 #include <iostream>
 using namespace std;
@@ -60,9 +65,19 @@ ListNode *arrToLinkedList(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Two-Pass Length Counting)
-Time Complexity : O(N), where N is the number of nodes in the linked list (up to two passes)
+Intuition : Count the total number of nodes (removing the head directly if n equals
+the count). Otherwise, traverse from the start and keep decreasing the count; when it
+reaches n, delete the next node.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (up to two passes).
+
 Aux. Space Req. : O(1)
-Note : Uses 1-based indexing from the end. Returns head unchanged if head is nullptr or n > length; requires n >= 1 (n == 0 causes a null-pointer dereference at the tail, while n < 0 leaves the list unchanged). Modifies the list in-place and deletes the removed node.
+
+Note : Uses 1-based indexing from the end. Returns head unchanged if head is nullptr or
+n > length; requires n >= 1 (n == 0 causes a null-pointer dereference at the tail,
+while n < 0 leaves the list unchanged). Modifies the list in-place and deletes the
+removed node.
 */
 ListNode *removeNthFromEnd1(ListNode *head, int n)
 {
@@ -114,9 +129,18 @@ ListNode *removeNthFromEnd1(ListNode *head, int n)
 
 /*
 Algorithm Used : Optimal (Two Pointers with N-Step Gap)
-Time Complexity : O(N), where N is the number of nodes in the linked list (single pass)
+Intuition : Use two pointers and move the fast pointer n nodes ahead of the slow
+pointer (if fast becomes nullptr, delete head). Advance both until fast reaches the
+last node so slow reaches one node before the nth node from the end, then delete the
+nth node and return head.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (single pass).
+
 Aux. Space Req. : O(1)
-Note : Uses 1-based indexing from the end. Safely returns head unchanged if head is nullptr, n <= 0, or n > length. Modifies the list in-place and deletes the removed node.
+
+Note : Uses 1-based indexing from the end. Safely returns head unchanged if head is
+nullptr, n <= 0, or n > length. Modifies the list in-place and deletes the removed node.
 */
 ListNode *removeNthFromEnd2(ListNode *head, int n)
 {

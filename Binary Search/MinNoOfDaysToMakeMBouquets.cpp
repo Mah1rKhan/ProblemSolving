@@ -1,13 +1,20 @@
 /*
-Problem Description : Given an array `arr` where `arr[i]` is the day the i-th flower blooms, an integer `flowers` (adjacent bloomed flowers needed per bouquet), and an integer `bouquets` (number of bouquets required), find the minimum number of days needed to make `bouquets` bouquets. Return -1 if it is impossible.
+Problem Description : Given an array `arr` where `arr[i]` is the day the i-th flower
+blooms, an integer `flowers` (adjacent bloomed flowers needed per bouquet), and an
+integer `bouquets` (number of bouquets required), find the minimum number of days
+needed to make `bouquets` bouquets. Return -1 if it is impossible.
 
 for ex.
 arr = [1, 2, 3, 12, 13, 2, 3, 4, 14, 15], flowers = 3, bouquets = 2
 
 Minimum days required to make 2 bouquets with 3 consecutive bloomed flowers : 4
-(By day 4, bloomed flowers at indices [0, 1, 2] and [5, 6, 7] form 2 bouquets of 3 adjacent flowers)
+(By day 4, bloomed flowers at indices [0, 1, 2] and [5, 6, 7] form 2 bouquets of 3
+adjacent flowers)
 
-Note : Each bouquet must use `flowers` consecutive (adjacent) bloomed flowers, and each flower can be used in at most one bouquet. Returns -1 if total flowers are fewer than `flowers * bouquets`. Assumes `flowers >= 1`, `bouquets >= 1`, and positive bloom days.
+Note : Each bouquet must use `flowers` consecutive (adjacent) bloomed flowers, and
+each flower can be used in at most one bouquet. Returns -1 if total flowers are fewer
+than `flowers * bouquets`. Assumes `flowers >= 1`, `bouquets >= 1`, and positive bloom
+days.
 */
 
 #include <iostream>
@@ -50,9 +57,18 @@ bool possibleDay(vector<int> &arr, int day, int flowers, int bouquets)
 
 /*
 Algorithm Used : Brute Force (Linear Search on Answer)
-Time Complexity : O((D_max - D_min + 1) * N), where N = arr.size(), D_min = min(arr), and D_max = max(arr)
+Intuition : The answer range is from min(arr) to max(arr). Check for every i-th day
+in the range whether it is possible to make the required bouquets or not; the first
+valid answer found is the minimum number of days.
+
+Time Complexity : O((D_max - D_min + 1) * N)
+Where N = arr.size(), D_min = min(arr), and D_max = max(arr).
+
 Aux. Space Req. : O(1)
-Note : `flowers * bouquets` uses `int` multiplication and can overflow for large inputs. If `arr` is empty and `flowers * bouquets <= 0`, accesses `arr[0]` out of bounds. Assumes `flowers >= 1` (division by zero if `flowers == 0`) and `bouquets >= 1`.
+
+Note : `flowers * bouquets` uses `int` multiplication and can overflow for large
+inputs. If `arr` is empty and `flowers * bouquets <= 0`, accesses `arr[0]` out of
+bounds. Assumes `flowers >= 1` (division by zero if `flowers == 0`) and `bouquets >= 1`.
 */
 int minDays1(vector<int> &arr, int flowers, int bouquets)
 {
@@ -90,9 +106,18 @@ int minDays1(vector<int> &arr, int flowers, int bouquets)
 
 /*
 Algorithm Used : Binary Search on Answer
-Time Complexity : O(N * log(D_max - D_min + 1)) (O(N) when D_max == D_min), where N = arr.size(), D_min = min(arr), and D_max = max(arr)
+Intuition : The answer range is from min(arr) to max(arr); use binary search to
+narrow down the range to the minimum day on which all bouquets can be made.
+
+Time Complexity : O(N * log(D_max - D_min + 1))
+O(N) when D_max == D_min, where N = arr.size(), D_min = min(arr), and D_max = max(arr).
+
 Aux. Space Req. : O(1)
-Note : `flowers * bouquets` and `mid = (low + high) / 2` use `int` arithmetic and can overflow for large inputs. If `arr` is empty and `flowers * bouquets <= 0`, accesses `arr[0]` out of bounds. Assumes `flowers >= 1` (division by zero if `flowers == 0`) and `bouquets >= 1`.
+
+Note : `flowers * bouquets` and `mid = (low + high) / 2` use `int` arithmetic and can
+overflow for large inputs. If `arr` is empty and `flowers * bouquets <= 0`, accesses
+`arr[0]` out of bounds. Assumes `flowers >= 1` (division by zero if `flowers == 0`) and
+`bouquets >= 1`.
 */
 int minDays2(vector<int> &arr, int flowers, int bouquets)
 {

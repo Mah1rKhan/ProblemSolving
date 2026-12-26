@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an M x N integer matrix, if any element is 0, set its entire row and column to 0 in-place.
+Problem Description : Given an M x N integer matrix, if any element is 0, set its
+entire row and column to 0 in-place.
 
 for ex.
 matrix :
@@ -12,7 +13,10 @@ after setting zeroes :
 0 0 0
 1 0 1
 
-Note : The matrix is modified in-place. All functions assume a non-empty matrix (M >= 1 and N >= 1) since arr[0].size() is accessed directly. Additionally, setMatrixZeroes1 uses -1 as a temporary marker and will fail if -1 is present in the input matrix.
+Note : The matrix is modified in-place. All functions assume a non-empty matrix
+(M >= 1 and N >= 1) since arr[0].size() is accessed directly. Additionally,
+setMatrixZeroes1 uses -1 as a temporary marker and will fail if -1 is present in the
+input matrix.
 */
 
 #include <iostream>
@@ -58,9 +62,17 @@ void setColumnZeroes(vector<vector<int>> &arr, int j)
 }
 /*
 Algorithm Used : Brute Force (Mark Affected Rows and Columns with -1)
-Time Complexity : O(M * N * (M + N)) where M is the number of rows and N is the number of columns
+Intuition : Traverse the matrix and whenever a 0 is found, temporarily mark all
+non-zero elements in its row and column as -1 (so they do not affect subsequent zero
+checks), then make a second pass to replace every -1 with 0.
+
+Time Complexity : O(M * N * (M + N))
+Where M is the number of rows and N is the number of columns.
+
 Aux. Space Req. : O(1)
-Note : Fails if the input matrix contains -1, since -1 is used as a temporary marker. Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
+
+Note : Fails if the input matrix contains -1, since -1 is used as a temporary marker.
+Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
 */
 void setMatrixZeroes1(vector<vector<int>> &arr)
 {
@@ -102,8 +114,15 @@ void display2(vector<int> &arr)
 
 /*
 Algorithm Used : Better (Row and Column Marker Arrays)
-Time Complexity : O(M * N) where M is the number of rows and N is the number of columns
+Intuition : Maintain two separate marker arrays for rows and columns. Traverse the
+matrix to record which rows and columns contain a 0, then traverse again and set
+arr[i][j] to 0 whenever row[i] or col[j] is marked.
+
+Time Complexity : O(M * N)
+Where M is the number of rows and N is the number of columns.
+
 Aux. Space Req. : O(M + N)
+
 Note : Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
 */
 void setMatrixZeroes2(vector<vector<int>> &arr)
@@ -138,8 +157,16 @@ void setMatrixZeroes2(vector<vector<int>> &arr)
 }
 /*
 Algorithm Used : Optimal (In-Place First Row and First Column Markers)
-Time Complexity : O(M * N) where M is the number of rows and N is the number of columns
+Intuition : Reuse the first row and first column of the matrix as in-place markers
+(with an extra variable col0 for the first column so arr[0][0] is not conflicted).
+Update the inner submatrix using these markers first, then zero out the first row and
+first column if needed.
+
+Time Complexity : O(M * N)
+Where M is the number of rows and N is the number of columns.
+
 Aux. Space Req. : O(1)
+
 Note : Assumes a non-empty matrix (M >= 1, N >= 1) and modifies arr in-place.
 */
 void setMatrixZeroes3(vector<vector<int>> &arr)

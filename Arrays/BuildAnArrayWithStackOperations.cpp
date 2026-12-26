@@ -1,13 +1,19 @@
 /*
-Problem Description : Given a strictly increasing target array arr of integers from the stream 1 to n, return the sequence of stack operations ("Push" and "Pop") needed to build arr from the stream.
-At each integer i from 1 to n, push i onto the stack; if i is not in arr, immediately pop it.
+Problem Description : Given a strictly increasing target array arr of integers from
+the stream 1 to n, return the sequence of stack operations ("Push" and "Pop") needed to
+build arr from the stream.
+At each integer i from 1 to n, push i onto the stack; if i is not in arr, immediately
+pop it.
 
 for ex.
 arr = [1, 3], n = 3
 
 Operations : ["Push", "Push", "Pop", "Push"]
 
-Note : Assumes arr is strictly increasing with elements in the range [1, n]. Because this implementation does not stop when all elements of arr are matched or check bounds on arr[start], arr must be non-empty and its last element must equal n (otherwise arr[start] goes out of bounds).
+Note : Assumes arr is strictly increasing with elements in the range [1, n]. Because
+this implementation does not stop when all elements of arr are matched or check bounds
+on arr[start], arr must be non-empty and its last element must equal n (otherwise
+arr[start] goes out of bounds).
 */
 #include <iostream>
 using namespace std;
@@ -32,9 +38,17 @@ void display(vector<string> &stack)
 
 /*
 Algorithm Used : Linear Stream Simulation (Greedy Two-Pointer Matching)
-Time Complexity : O(n), where n is the upper bound of the integer stream [1, n]
-Aux. Space Req. : O(1) excluding the output vector (O(n) including ans, up to 2n operations)
-Note : Does not check start < arr.size() before indexing arr[start]; if arr is empty or arr.back() < n, accessing arr[start] causes out-of-bounds access.
+Intuition : Use a pointer start for arr and iterate i from 1 to n. If arr[start]
+equals i, push i and advance start; otherwise push and immediately pop i.
+
+Time Complexity : O(n)
+Where n is the upper bound of the integer stream [1, n].
+
+Aux. Space Req. : O(1)
+Excluding the output vector (O(n) including ans, up to 2n operations).
+
+Note : Does not check start < arr.size() before indexing arr[start]; if arr is empty
+or arr.back() < n, accessing arr[start] causes out-of-bounds access.
 */
 vector<string> buildArray(vector<int> &arr, int n)
 {

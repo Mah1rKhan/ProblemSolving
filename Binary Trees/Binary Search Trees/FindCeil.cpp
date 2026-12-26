@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a Binary Search Tree (BST) and an integer key, find the ceil of key in the BST. The ceil is the smallest node value in the BST that is greater than or equal to key. Return -1 if no such value exists.
+Problem Description : Given the root of a Binary Search Tree (BST) and an integer key,
+find the ceil of key in the BST. The ceil is the smallest node value in the BST that
+is greater than or equal to key. Return -1 if no such value exists.
 
 for ex.
 BST:
@@ -12,7 +14,9 @@ key = 13
 
 Ceil = 15 (smallest value >= 13)
 
-Note : Returns -1 if the tree is empty or if all values in the BST are smaller than key. Because -1 is used as the "not found" sentinel, a genuine ceil value of -1 cannot be distinguished from a missing ceil.
+Note : Returns -1 if the tree is empty or if all values in the BST are smaller than
+key. Because -1 is used as the "not found" sentinel, a genuine ceil value of -1 cannot
+be distinguished from a missing ceil.
 */
 #include <iostream>
 using namespace std;
@@ -76,9 +80,19 @@ TreeNode *buildTree(vector<int> &data)
 
 /*
 Algorithm Used : Iterative Binary Search on BST
-Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST, where N is the number of nodes)
+Intuition : Use binary search in BST: if at any node, node->data == key, node->data
+is the ceil. If key > node->data, search for a bigger value (ceil) in the right
+subtree. Else mark the current node's value as ceil and try to find the smallest
+value >= key in the left subtree.
+
+Time Complexity : O(H)
+Where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a
+skewed BST, where N is the number of nodes).
+
 Aux. Space Req. : O(1)
-Note : Returns -1 if root == nullptr or if no node has value >= key. Assumes -1 is not relied upon as a valid ceil value since -1 indicates "not found".
+
+Note : Returns -1 if root == nullptr or if no node has value >= key. Assumes -1 is not
+relied upon as a valid ceil value since -1 indicates "not found".
 */
 int findCeil(TreeNode *root, int key)
 {

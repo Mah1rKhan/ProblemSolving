@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an integer n and an array of size n - 1 containing distinct integers from 1 to n with one number missing, find the missing number.
+Problem Description : Given an integer n and an array of size n - 1 containing
+distinct integers from 1 to n with one number missing, find the missing number.
 
 for ex.
 arr = {5, 2, 3, 1, 6, 7}, n = 7
@@ -7,7 +8,8 @@ arr = {5, 2, 3, 1, 6, 7}, n = 7
 output :
 4
 
-Note : Values are 1-based in the range [1, n] (not 0 to n), and the array is expected to have size n - 1 with no duplicates.
+Note : Values are 1-based in the range [1, n] (not 0 to n), and the array is expected
+to have size n - 1 with no duplicates.
 */
 #include <iostream>
 using namespace std;
@@ -23,8 +25,14 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2), where N is n (more precisely O(N * M) where M is arr.size())
+Intuition : For each number i from 1 to n, linearly search the array to check if i
+is present. Return the first number that is not found in the array.
+
+Time Complexity : O(N^2)
+Where N is n (more precisely O(N * M) where M is arr.size()).
+
 Aux. Space Req. : O(1)
+
 Note : Returns -1 if no number in [1, n] is missing or if n <= 0.
 */
 int missingNumber1(vector<int> &arr, int n)
@@ -49,9 +57,17 @@ int missingNumber1(vector<int> &arr, int n)
 
 /*
 Algorithm Used : Hashing (Frequency Array)
-Time Complexity : O(N), where N is n (assuming arr.size() <= n)
+Intuition : Mark each element present in the array inside a frequency array, then scan
+the frequency array to find and return the unmarked number.
+
+Time Complexity : O(N)
+Where N is n (assuming arr.size() <= n).
+
 Aux. Space Req. : O(N)
-Note : Bug in current implementation: allocates found of size n (indices 0..n-1) instead of n + 1, causing out-of-bounds access at found[arr[i]] when arr contains n and at found[i + 1] when i == n - 1.
+
+Note : Bug in current implementation: allocates found of size n (indices 0..n-1)
+instead of n + 1, causing out-of-bounds access at found[arr[i]] when arr contains n
+and at found[i + 1] when i == n - 1.
 */
 int missingNumber2(vector<int> &arr, int n)
 {
@@ -72,9 +88,17 @@ int missingNumber2(vector<int> &arr, int n)
 
 /*
 Algorithm Used : Math (Sum of First N Natural Numbers)
-Time Complexity : O(M), where M is arr.size() (O(N) when M = n - 1)
+Intuition : Compute the expected sum of the first n natural numbers using n*(n+1)/2
+and subtract every element of the array from it; the remaining value is the missing
+number.
+
+Time Complexity : O(M)
+Where M is arr.size() (O(N) when M = n - 1).
+
 Aux. Space Req. : O(1)
-Note : Assumes arr contains n - 1 distinct values in [1, n]. Uses 32-bit int for n * (n + 1) / 2, which can overflow for large n.
+
+Note : Assumes arr contains n - 1 distinct values in [1, n]. Uses 32-bit int for
+n * (n + 1) / 2, which can overflow for large n.
 */
 int missingNumber3(vector<int> &arr, int n)
 {
@@ -88,9 +112,17 @@ int missingNumber3(vector<int> &arr, int n)
 
 /*
 Algorithm Used : Bit Manipulation (XOR)
-Time Complexity : O(N), where N is n
+Intuition : Compute the XOR of all array elements and the XOR of all numbers from 1 to
+n. Since x ^ x = 0, XORing the two results cancels out every present number and leaves
+only the missing number.
+
+Time Complexity : O(N)
+Where N is n.
+
 Aux. Space Req. : O(1)
-Note : Assumes arr has size at least n - 1 (loops i from 0 to n - 2 accessing arr[i]); causes out-of-bounds access if arr.size() < n - 1.
+
+Note : Assumes arr has size at least n - 1 (loops i from 0 to n - 2 accessing arr[i]);
+causes out-of-bounds access if arr.size() < n - 1.
 */
 int missingNumber4(vector<int> &arr, int n)
 {

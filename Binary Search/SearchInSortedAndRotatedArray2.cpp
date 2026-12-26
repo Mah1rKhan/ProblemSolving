@@ -1,12 +1,16 @@
 /*
-Problem Description : Given a sorted and rotated array of integers (which may contain duplicate elements) and a target value x, determine whether x is present in the array. Return true if x exists in the array, or false otherwise.
+Problem Description : Given a sorted and rotated array of integers (which may contain
+duplicate elements) and a target value x, determine whether x is present in the array.
+Return true if x exists in the array, or false otherwise.
 
 for ex.
 arr = [4, 5, 6, 6, 7, 0, 1, 2, 4, 4], x = 0
 
 0 is present in the array (true)
 
-Note : Assumes the input array is sorted in ascending (non-decreasing) order and rotated 0 or more times, with duplicate values allowed. Returns false if the array is empty or x is not present.
+Note : Assumes the input array is sorted in ascending (non-decreasing) order and
+rotated 0 or more times, with duplicate values allowed. Returns false if the array is
+empty or x is not present.
 */
 #include <iostream>
 using namespace std;
@@ -22,9 +26,21 @@ void display(vector<int>& arr)
 
 /*
 Algorithm Used : Modified Binary Search
-Time Complexity : O(log N) average, O(N) worst case (when duplicates cause arr[low] == arr[mid] == arr[high]), where N = arr.size()
+Intuition : Using binary search, if arr[mid] == x return true; if
+arr[low] == arr[mid] == arr[high], shrink the bounds (low++, high--) and continue.
+Otherwise, check if the left half is sorted and whether the element is present in the
+left half or right half; else the right half is sorted, so check if the element is
+present in the right half or left half.
+
+Time Complexity : O(log N)
+On average, O(N) worst case (when duplicates cause arr[low] == arr[mid] == arr[high]),
+where N = arr.size().
+
 Aux. Space Req. : O(1)
-Note : Assumes arr is sorted in ascending (non-decreasing) order and rotated, and handles duplicate elements by shrinking `low` and `high` when `arr[low] == arr[mid] == arr[high]`. Safely returns false for an empty array.
+
+Note : Assumes arr is sorted in ascending (non-decreasing) order and rotated, and
+handles duplicate elements by shrinking `low` and `high` when
+`arr[low] == arr[mid] == arr[high]`. Safely returns false for an empty array.
 */
 bool search(vector<int>& arr, int x)
 {

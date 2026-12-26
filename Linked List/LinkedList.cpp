@@ -1,16 +1,19 @@
 /*
-Problem Description : Implement a generic templated singly linked list class supporting insertion at head and end,
-deletion at head and end, and deletion of the k-th node from the end of the list.
+Problem Description : Implement a generic templated singly linked list class supporting
+insertion at head and end, deletion at head and end, and deletion of the k-th node from
+the end of the list.
 
 for ex.
 List : 1 -> 2 -> 3 -> ... -> 19 -> 20
 deleteKthNodeFromEnd(3)
 
-Updated List : 1 -> 2 -> 3 -> ... -> 17 -> 19 -> 20 (deletes 18, the 3rd node from the end)
+Updated List : 1 -> 2 -> 3 -> ... -> 17 -> 19 -> 20
+(deletes 18, the 3rd node from the end)
 
-Note : k is 1-based from the end (k = 1 deletes the tail, k = N deletes the head; k > N does nothing).
-Implementation caveats: insertAtEnd leaves temp->next uninitialized when appending to a non-empty list,
-deleteBegin requires a non-empty list, deleteAtEnd requires at least 2 nodes, and deleteKthNodeFromEnd requires k >= 1.
+Note : k is 1-based from the end (k = 1 deletes the tail, k = N deletes the head; k > N
+does nothing). Implementation caveats: insertAtEnd leaves temp->next uninitialized when
+appending to a non-empty list, deleteBegin requires a non-empty list, deleteAtEnd
+requires at least 2 nodes, and deleteKthNodeFromEnd requires k >= 1.
 */
 #include <iostream>
 using namespace std;
@@ -56,8 +59,14 @@ public:
 
 /*
 Algorithm Used : Singly Linked List Head Insertion
+Intuition : Allocate a new node, set its data and point its next to the current head,
+then update head to this new node.
+
 Time Complexity : O(1)
-Aux. Space Req. : O(1) (allocates one ListNode)
+
+Aux. Space Req. : O(1)
+Allocates one ListNode.
+
 Note : Handles empty lists (head == nullptr) properly.
 */
 template <typename T>
@@ -71,9 +80,18 @@ void LinkedList<T>::insertAtHead(T value)
 
 /*
 Algorithm Used : Singly Linked List Tail Insertion (Linear Traversal)
-Time Complexity : O(N), where N is the number of nodes in the linked list
-Aux. Space Req. : O(1) (allocates one ListNode)
-Note : When appending to a non-empty list, temp->next is not initialized to nullptr, leaving it indeterminate unless memory is already zeroed.
+Intuition : If the list is empty, create a new node and make it head. Otherwise
+traverse to the last node where next is null, create a new node with the value, and
+attach it after the last node.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list.
+
+Aux. Space Req. : O(1)
+Allocates one ListNode.
+
+Note : When appending to a non-empty list, temp->next is not initialized to nullptr,
+leaving it indeterminate unless memory is already zeroed.
 */
 template <typename T>
 void LinkedList<T>::insertAtEnd(T value)
@@ -97,9 +115,16 @@ void LinkedList<T>::insertAtEnd(T value)
 
 /*
 Algorithm Used : Singly Linked List Tail Deletion (Linear Traversal)
-Time Complexity : O(N), where N is the number of nodes in the linked list
+Intuition : Traverse until reaching the second-to-last node (where c->next->next is
+null), delete the last node c->next, and set c->next to NULL.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list.
+
 Aux. Space Req. : O(1)
-Note : Assumes the list has at least 2 nodes (N >= 2); causes null pointer dereference on empty or single-node lists.
+
+Note : Assumes the list has at least 2 nodes (N >= 2); causes null pointer dereference
+on empty or single-node lists.
 */
 template <typename T>
 void LinkedList<T>::deleteAtEnd()
@@ -116,9 +141,15 @@ void LinkedList<T>::deleteAtEnd()
 
 /*
 Algorithm Used : Singly Linked List Head Deletion
+Intuition : Store the current head in a temporary pointer, advance head to head->next,
+and delete the old head node.
+
 Time Complexity : O(1)
+
 Aux. Space Req. : O(1)
-Note : Assumes the list is non-empty (head != nullptr); causes null pointer dereference on an empty list.
+
+Note : Assumes the list is non-empty (head != nullptr); causes null pointer dereference
+on an empty list.
 */
 template <typename T>
 void LinkedList<T>::deleteBegin()
@@ -130,9 +161,19 @@ void LinkedList<T>::deleteBegin()
 
 /*
 Algorithm Used : Two Pointers (Fast and Slow Offset by K Steps)
-Time Complexity : O(N), where N is the number of nodes in the linked list
+Intuition : Use two pointers c1 and c2 starting at head. Move c2 ahead by k steps; if
+c2 becomes NULL right after k steps, delete the head node. Otherwise move both pointers
+together until c2 reaches the last node, so c1 stops just before the target node to
+delete.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list.
+
 Aux. Space Req. : O(1)
-Note : Uses 1-based indexing from the end (k = 1 deletes tail, k = N deletes head). Safely returns if head == nullptr or k > N. Requires k >= 1 (k <= 0 causes null pointer dereference on temp->next).
+
+Note : Uses 1-based indexing from the end (k = 1 deletes tail, k = N deletes head).
+Safely returns if head == nullptr or k > N. Requires k >= 1 (k <= 0 causes null pointer
+dereference on temp->next).
 */
 template <typename T>
 void LinkedList<T>::deleteKthNodeFromEnd(int k)

@@ -1,5 +1,6 @@
 /*
-Problem Description : Given a sorted doubly linked list and a target integer sum, find all pairs of nodes whose data values add up to sum.
+Problem Description : Given a sorted doubly linked list and a target integer sum, find
+all pairs of nodes whose data values add up to sum.
 
 for ex.
 DLL : 0 <-> 1 <-> 2 <-> 3 <-> 4 <-> 5 <-> 6 <-> 7 <-> 8 <-> 9
@@ -7,9 +8,11 @@ sum = 8
 
 Output : {0,8} {1,7} {2,6} {3,5}
 
-Note : Assumes the doubly linked list is sorted in ascending order. Returns an empty vector if fewer than 2 nodes exist.
-findPairs1 breaks early when val1 > sum (fails with negative numbers) and can emit duplicate pairs when duplicate values exist,
-whereas findPairs2 crashes on an empty list (head == nullptr) and stops when left->data >= right->data (missing equal-value pairs and duplicate combinations).
+Note : Assumes the doubly linked list is sorted in ascending order. Returns an empty
+vector if fewer than 2 nodes exist. findPairs1 breaks early when val1 > sum (fails with
+negative numbers) and can emit duplicate pairs when duplicate values exist, whereas
+findPairs2 crashes on an empty list (head == nullptr) and stops when
+left->data >= right->data (missing equal-value pairs and duplicate combinations).
 */
 
 #include <iostream>
@@ -61,9 +64,20 @@ ListNode *arrayToDLL(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops with Sorted Early Pruning)
-Time Complexity : O(N^2) in the worst case, where N is the number of nodes in the doubly linked list
-Aux. Space Req. : O(1) excluding the output vector (up to O(N^2) including ans when duplicates form quadratic pairs)
-Note : Requires the list to be sorted in ascending order. Breaks early if val1 > sum, which misses valid pairs if negative values exist (e.g., val1 = -2, val2 = -1, sum = -3). May overflow 32-bit int on val1 + val2 for extreme values.
+Intuition : Fix one node c1 at a time and scan every subsequent node c2 to check if
+val1 + val2 equals sum, recording matching pairs and breaking early when val1 or
+val1 + val2 exceeds sum since the list is sorted.
+
+Time Complexity : O(N^2)
+In the worst case, where N is the number of nodes in the doubly linked list.
+
+Aux. Space Req. : O(1)
+Excluding the output vector (up to O(N^2) including ans when duplicates form quadratic
+pairs).
+
+Note : Requires the list to be sorted in ascending order. Breaks early if val1 > sum,
+which misses valid pairs if negative values exist (e.g., val1 = -2, val2 = -1,
+sum = -3). May overflow 32-bit int on val1 + val2 for extreme values.
 */
 vector<pair<int, int>> findPairs1(ListNode *head, int sum)
 {
@@ -117,9 +131,22 @@ ListNode *findTail(ListNode *head)
 
 /*
 Algorithm Used : Two Pointers (Opposite Ends Convergence)
-Time Complexity : O(N), where N is the number of nodes in the doubly linked list (O(N) to find tail + O(N) two-pointer scan)
-Aux. Space Req. : O(1) excluding the output vector (O(N) including ans)
-Note : Requires a non-empty doubly linked list sorted in strictly increasing (distinct) order. Dereferences nullptr if head == nullptr. Stops when left->data >= right->data, so pairs of equal values (e.g., sum/2 + sum/2) and duplicate combinations are skipped. May overflow 32-bit int on val1 + val2 for extreme values.
+Intuition : Use two pointers starting at the head (left) and tail (right) of the sorted
+doubly linked list. If left->data + right->data equals sum, record the pair and move
+both pointers inward; if smaller, advance left forward; otherwise, move right
+backward until left->data >= right->data.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the doubly linked list (O(N) to find tail + O(N)
+two-pointer scan).
+
+Aux. Space Req. : O(1)
+Excluding the output vector (O(N) including ans).
+
+Note : Requires a non-empty doubly linked list sorted in strictly increasing (distinct)
+order. Dereferences nullptr if head == nullptr. Stops when left->data >= right->data,
+so pairs of equal values (e.g., sum/2 + sum/2) and duplicate combinations are skipped.
+May overflow 32-bit int on val1 + val2 for extreme values.
 */
 vector<pair<int, int>> findPairs2(ListNode *head, int sum)
 {

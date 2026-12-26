@@ -1,6 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree, return its vertical order traversal
-from leftmost column to rightmost column, and from top to bottom within each column.
+Problem Description : Given the root of a binary tree, return its vertical order
+traversal from leftmost column to rightmost column, and from top to bottom within each
+column.
 
 for ex.
 Tree :
@@ -17,9 +18,10 @@ Vertical Order Traversal :
 3
 7
 
-Note : Root starts at coordinate (x = 0, y = 0); moving left gives (x - 1, y + 1) and moving right gives (x + 1, y + 1).
-If multiple nodes share the same (x, y) coordinate (e.g., 5 and 6 above), they are ordered by ascending node value.
-Assumes root is non-null (passing nullptr will cause a null pointer dereference).
+Note : Root starts at coordinate (x = 0, y = 0); moving left gives (x - 1, y + 1) and
+moving right gives (x + 1, y + 1). If multiple nodes share the same (x, y) coordinate
+(e.g., 5 and 6 above), they are ordered by ascending node value. Assumes root is
+non-null (passing nullptr will cause a null pointer dereference).
 */
 #include <iostream>
 #include <map>
@@ -55,10 +57,25 @@ void display(vector<vector<int>> &levels)
 }
 
 /*
-Algorithm Used : Breadth First Search (BFS) with Coordinate Mapping (std::map + std::multiset)
-Time Complexity : O(N log N), where N is the number of nodes (each node performs map and multiset insertions taking O(log N) total)
-Aux. Space Req. : O(N), for the queue, coordinate map, and output vector
-Note : Does not check for root == nullptr; passing an empty tree will dereference a null pointer.
+Algorithm Used : Breadth First Search (BFS) with Coordinate Mapping
+(std::map + std::multiset)
+Intuition : Use a coordinate system to map tree nodes by their (x, y) coordinates,
+with the root at (0, 0): moving left decreases x, moving right increases x, and moving
+down increases y. Use level-order traversal (BFS) and store a multiset of node values
+in a map along with their coordinates. The map ensures nodes are ordered from left to
+right (lowest to highest order). A multiset is used because multiple nodes can share
+the same value, and overlapping nodes at the same coordinate are stored in
+smaller-to-larger order.
+
+Time Complexity : O(N log N)
+Where N is the number of nodes (each node performs map and multiset insertions taking
+O(log N) total).
+
+Aux. Space Req. : O(N)
+For the queue, coordinate map, and output vector.
+
+Note : Does not check for root == nullptr; passing an empty tree will dereference a
+null pointer.
 */
 
 vector<vector<int>> verticalTraversal(TreeNode *root)

@@ -1,5 +1,6 @@
 /*
-Problem Description : Given a vector containing the heads of k sorted singly linked lists, merge all k lists into a single sorted linked list and return its head.
+Problem Description : Given a vector containing the heads of k sorted singly linked
+lists, merge all k lists into a single sorted linked list and return its head.
 
 for ex.
 lists = [
@@ -11,7 +12,10 @@ lists = [
 
 output = 1 -> 1 -> 1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 8 -> 9 -> 16 -> 16 -> 25 -> 27
 
-Note : Assumes each input list is sorted in non-decreasing order. Merges nodes in-place by relinking pointers. Individual entries in lists may be nullptr; however, mergeKSortedLists1 requires lists to be non-empty (lists.size() >= 1), whereas mergeKSortedLists2 handles an empty vector as well.
+Note : Assumes each input list is sorted in non-decreasing order. Merges nodes in-place
+by relinking pointers. Individual entries in lists may be nullptr; however,
+mergeKSortedLists1 requires lists to be non-empty (lists.size() >= 1), whereas
+mergeKSortedLists2 handles an empty vector as well.
 */
 #include <iostream>
 using namespace std;
@@ -103,9 +107,20 @@ ListNode *merge(ListNode *head1, ListNode *head2)
 
 /*
 Algorithm Used : Sequential Two-Way Merge (Iterative Merging using merge helper)
-Time Complexity : O(k * N), where k is the number of lists and N is the total number of nodes across all lists (equivalent to O(k^2 * L) when each list has average length L)
-Aux. Space Req. : O(1) extra pointer space for relinking nodes (note: the merge helper allocates k - 1 unfreed dummy ListNode objects on the heap)
-Note : Assumes lists is non-empty (accesses lists[0], so lists.size() == 0 causes out-of-bounds access). Requires each input list to be sorted in non-decreasing order and modifies input lists in-place.
+Intuition : Merge all remaining lists one by one into the first list in sorted order
+using the two-sorted-list merge helper.
+
+Time Complexity : O(k * N)
+Where k is the number of lists and N is the total number of nodes across all lists
+(equivalent to O(k^2 * L) when each list has average length L).
+
+Aux. Space Req. : O(1)
+Extra pointer space for relinking nodes (note: the merge helper allocates k - 1 unfreed
+dummy ListNode objects on the heap).
+
+Note : Assumes lists is non-empty (accesses lists[0], so lists.size() == 0 causes
+out-of-bounds access). Requires each input list to be sorted in non-decreasing order
+and modifies input lists in-place.
 */
 ListNode *mergeKSortedLists1(vector<ListNode *> &lists)
 {
@@ -121,9 +136,22 @@ ListNode *mergeKSortedLists1(vector<ListNode *> &lists)
 
 /*
 Algorithm Used : Min-Heap / Priority Queue (K-Way Merge)
-Time Complexity : O(k + N log k), where k is the number of lists and N is the total number of nodes across all lists (simplifies to O(N log k) when lists are non-empty)
-Aux. Space Req. : O(k), for storing at most one node per list in the priority queue (plus one unfreed dummy node)
-Note : Safely handles an empty lists vector and nullptr list entries. Requires each input list to be sorted in non-decreasing order and modifies input lists in-place by relinking pointers.
+Intuition : Use a min priority queue to store the head of each non-empty list so the
+node with the smallest value is always on top. Repeatedly pop the smallest node, link it
+to the merged chain, and push its next node into the priority queue until all nodes are
+linked into a single sorted list.
+
+Time Complexity : O(k + N log k)
+Where k is the number of lists and N is the total number of nodes across all lists
+(simplifies to O(N log k) when lists are non-empty).
+
+Aux. Space Req. : O(k)
+For storing at most one node per list in the priority queue (plus one unfreed dummy
+node).
+
+Note : Safely handles an empty lists vector and nullptr list entries. Requires each
+input list to be sorted in non-decreasing order and modifies input lists in-place by
+relinking pointers.
 */
 ListNode *mergeKSortedLists2(vector<ListNode *> &lists)
 {

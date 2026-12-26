@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the heads of two sorted singly linked lists, merge both lists into a single sorted linked list and return the head of the merged list.
+Problem Description : Given the heads of two sorted singly linked lists, merge both
+lists into a single sorted linked list and return the head of the merged list.
 
 for ex.
 List1 = 0 -> 2 -> 4 -> 5 -> 6 -> 7 -> 9 -> NULL
@@ -7,7 +8,9 @@ List2 = 1 -> 3 -> 5 -> 8 -> NULL
 
 Merged List = 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 5 -> 6 -> 7 -> 8 -> 9 -> NULL
 
-Note : Assumes both input lists are sorted in non-decreasing order. Handles empty lists (nullptr) and duplicate values, and merges nodes in-place by relinking existing pointers.
+Note : Assumes both input lists are sorted in non-decreasing order. Handles empty lists
+(nullptr) and duplicate values, and merges nodes in-place by relinking existing
+pointers.
 */
 #include <iostream>
 using namespace std;
@@ -61,9 +64,19 @@ ListNode *arrayToLL(vector<int> &arr)
 
 /*
 Algorithm Used : Two Pointers (In-Place Merge with Dummy Node)
-Time Complexity : O(N1 + N2), where N1 and N2 are the number of nodes in the first and second linked lists
-Aux. Space Req. : O(1) (relinks existing nodes in-place; allocates one unfreed dummy node on the heap)
-Note : Requires both input lists to be sorted in non-decreasing order. Returns the other list (or nullptr if both are empty) when either head is nullptr, and breaks ties in favor of the first list.
+Intuition : Instead of forming a new linked list, change the links/pointers of the
+existing nodes in-place to merge both lists without extra node space, using a dummy node
+to simplify determining the start node.
+
+Time Complexity : O(N1 + N2)
+Where N1 and N2 are the number of nodes in the first and second linked lists.
+
+Aux. Space Req. : O(1)
+Relinks existing nodes in-place; allocates one unfreed dummy node on the heap.
+
+Note : Requires both input lists to be sorted in non-decreasing order. Returns the other
+list (or nullptr if both are empty) when either head is nullptr, and breaks ties in
+favor of the first list.
 */
 ListNode *mergeTwoSortedLL(ListNode *head1, ListNode *head2)
 {

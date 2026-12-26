@@ -1,5 +1,8 @@
 /*
-Problem Description : Given the root of a binary tree, modify the tree in-place so that every non-leaf node satisfies the children sum property: each node's value equals the sum of its left and right child values (treating a missing child as 0), using only +1 increments (no decrements allowed).
+Problem Description : Given the root of a binary tree, modify the tree in-place so
+that every non-leaf node satisfies the children sum property: each node's value equals
+the sum of its left and right child values (treating a missing child as 0), using only
++1 increments (no decrements allowed).
 
 for ex.
         1
@@ -15,7 +18,9 @@ Modified tree :
      / \   / \
     4   5 6   7
 
-Note : Modifies the tree in-place. Leaf nodes have no children and remain unchanged. If the tree is empty (root == nullptr), nothing is changed. Assumes non-negative node values.
+Note : Modifies the tree in-place. Leaf nodes have no children and remain unchanged. If
+the tree is empty (root == nullptr), nothing is changed. Assumes non-negative node
+values.
 */
 
 #include <iostream>
@@ -37,10 +42,25 @@ public:
 };
 
 /*
-Algorithm Used : Recursive Depth First Search (Top-Down Adjustment with Bottom-Up Reassignment)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited once)
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
-Note : Modifies the tree in-place; does nothing if root is nullptr. Caveat in this implementation: when sum < root->data, existing children are assigned sum instead of root->data, which can cause root->data (and children if negative values are present) to decrease on backtracking instead of only incrementing.
+Algorithm Used : Recursive Depth First Search (Top-Down Adjustment with Bottom-Up
+Reassignment)
+Intuition : Recursively adjust nodes top-down and reassign parent values while
+backtracking. Compute the sum of child values at root: if sum >= root->data, set
+root->data = sum; otherwise update existing children (intended to copy root->data so
+values only increase, though this implementation assigns sum). Recurse on both
+subtrees, then reassign non-leaf root->data to the new sum of its children.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is visited once).
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for balanced
+trees, O(N) worst case for skewed trees).
+
+Note : Modifies the tree in-place; does nothing if root is nullptr. Caveat in this
+implementation: when sum < root->data, existing children are assigned sum instead of
+root->data, which can cause root->data (and children if negative values are present) to
+decrease on backtracking instead of only incrementing.
 */
 void modifyTree(TreeNode *root)
 {

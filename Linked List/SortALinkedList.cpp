@@ -1,12 +1,15 @@
 /*
-Problem Description : Given the head of a singly linked list, sort its elements in ascending (non-decreasing) order and return the head of the sorted list.
+Problem Description : Given the head of a singly linked list, sort its elements in
+ascending (non-decreasing) order and return the head of the sorted list.
 
 for ex.
 List : 9 -> 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> NULL
 
 Sorted List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> NULL
 
-Note : Handles empty lists (nullptr), single-node lists, duplicate values, and negative integers. sortList1 sorts by overwriting node data values, whereas sortList2 sorts by re-linking node pointers in-place.
+Note : Handles empty lists (nullptr), single-node lists, duplicate values, and negative
+integers. sortList1 sorts by overwriting node data values, whereas sortList2 sorts by
+re-linking node pointers in-place.
 */
 
 #include <iostream>
@@ -59,9 +62,18 @@ ListNode *arrayToLL(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Copy to Vector and std::sort)
-Time Complexity : O(N log N), where N is the number of nodes in the linked list
-Aux. Space Req. : O(N) for the temporary vector storing all N node values (plus O(log N) stack space used by std::sort)
-Note : Sorts by overwriting node data values in-place rather than re-linking node pointers, so node memory addresses remain in their original sequence.
+Intuition : Store all elements in an array, sort the array, and re-assign the
+elements to nodes from head in sequence.
+
+Time Complexity : O(N log N)
+Where N is the number of nodes in the linked list.
+
+Aux. Space Req. : O(N)
+For the temporary vector storing all N node values (plus O(log N) stack space used by
+std::sort).
+
+Note : Sorts by overwriting node data values in-place rather than re-linking node
+pointers, so node memory addresses remain in their original sequence.
 */
 ListNode *sortList1(ListNode *head)
 {
@@ -162,9 +174,20 @@ ListNode *mergeSort(ListNode *head)
 
 /*
 Algorithm Used : Merge Sort (Top-Down Recursive Divide and Conquer)
-Time Complexity : O(N log N), where N is the number of nodes in the linked list (log N recursion levels, with O(N) work per level for finding the middle and merging)
-Aux. Space Req. : O(N) due to N - 1 unfreed dummy ListNode heap allocations across mergeTwoSortedLists calls (O(log N) for the recursion call stack)
-Note : Sorts the linked list stably by re-linking node next pointers in-place without modifying node data values.
+Intuition : Use the merge sort concept:
+1. Recursively divide the list into two parts until single elements remain.
+2. Merge the two parts using the merge two sorted lists function during backtracking.
+
+Time Complexity : O(N log N)
+Where N is the number of nodes in the linked list (log N recursion levels, with O(N)
+work per level for finding the middle and merging).
+
+Aux. Space Req. : O(N)
+Due to N - 1 unfreed dummy ListNode heap allocations across mergeTwoSortedLists calls
+(O(log N) for the recursion call stack).
+
+Note : Sorts the linked list stably by re-linking node next pointers in-place without
+modifying node data values.
 */
 
 ListNode *sortList2(ListNode *head)

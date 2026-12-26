@@ -1,12 +1,15 @@
 /*
-Problem Description : Given a floating-point base X and an integer exponent N, calculate and return the value of X^N (X raised to the power N).
+Problem Description : Given a floating-point base X and an integer exponent N,
+calculate and return the value of X^N (X raised to the power N).
 
 for ex.
 X = 4, N = 7
 
 16384
 
-Note : Supports positive, zero, and negative integer exponents (X^0 returns 1, including 0^0 = 1). If X == 0 and N < 0, computing 1 / X produces division by zero (inf).
+Note : Supports positive, zero, and negative integer exponents (X^0 returns 1,
+including 0^0 = 1). If X == 0 and N < 0, computing 1 / X produces division by zero
+(inf).
 */
 #include <iostream>
 using namespace std;
@@ -33,9 +36,20 @@ double power(double base, int exponent)
 
 /*
 Algorithm Used : Binary Exponentiation (Recursive Divide and Conquer)
-Time Complexity : O(log |N|), where N is the integer exponent
-Aux. Space Req. : O(log |N|) for the recursion call stack
-Note : Handles negative exponents via base = 1 / base (results in inf if base == 0 and exponent < 0). Returns 1 when exponent == 0. Although calculatePower negates exponent into a long long, helper power accepts an int parameter, so exponent == INT_MIN undergoes signed narrowing when passed to power.
+Intuition : For negative exponents, invert the base (1 / base) and negate the
+exponent. Recursively, X^N can be broken into X^(N/2) * X^(N/2) when N is even, and
+X * X^(N/2) * X^(N/2) when N is odd, with base case X^0 = 1.
+
+Time Complexity : O(log |N|)
+Where N is the integer exponent.
+
+Aux. Space Req. : O(log |N|)
+For the recursion call stack.
+
+Note : Handles negative exponents via base = 1 / base (results in inf if base == 0
+and exponent < 0). Returns 1 when exponent == 0. Although calculatePower negates
+exponent into a long long, helper power accepts an int parameter, so
+exponent == INT_MIN undergoes signed narrowing when passed to power.
 */
 double calculatePower(double base, int exponent)
 {

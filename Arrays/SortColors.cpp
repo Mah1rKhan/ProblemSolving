@@ -1,12 +1,15 @@
 /*
-Problem Description : Given an array containing only 0s, 1s, and 2s, sort the array in-place in ascending order.
+Problem Description : Given an array containing only 0s, 1s, and 2s, sort the array
+in-place in ascending order.
 
 for ex.
 arr = [1, 2, 1, 0, 2, 0, 1]
 
 output = [0, 0, 1, 1, 1, 2, 2]
 
-Note : Modifies the array in-place. Empty arrays are handled safely with no changes. sortColors2 and sortColors3 assume the input only contains 0, 1, and 2 (any other integer is treated as 2).
+Note : Modifies the array in-place. Empty arrays are handled safely with no changes.
+sortColors2 and sortColors3 assume the input only contains 0, 1, and 2 (any other
+integer is treated as 2).
 */
 
 #include<iostream>
@@ -24,8 +27,13 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Standard Library Sort / std::sort)
-Time Complexity : O(N log N) where N is the size of arr
+Intuition : Simply sort the array directly using the built-in std::sort function.
+
+Time Complexity : O(N log N)
+Where N is the size of arr.
+
 Aux. Space Req. : O(log N)
+
 Note : Modifies arr in-place; works for arbitrary integers, not just 0, 1, and 2.
 */
 
@@ -37,9 +45,16 @@ void sortColors1(vector<int> &arr)
 
 /*
 Algorithm Used : Better (Counting Sort / Frequency Counting)
-Time Complexity : O(N) (two passes over arr) where N is the size of arr
+Intuition : Count the number of 0s, 1s, and 2s in a single pass, then overwrite the
+array with that many 0s, 1s, and 2s in order.
+
+Time Complexity : O(N)
+Two passes over arr, where N is the size of arr.
+
 Aux. Space Req. : O(1)
-Note : Modifies arr in-place. Assumes arr contains only 0, 1, and 2 (any other value is counted as 2).
+
+Note : Modifies arr in-place. Assumes arr contains only 0, 1, and 2 (any other value
+is counted as 2).
 */
 void sortColors2(vector<int> &arr)
 {
@@ -77,9 +92,17 @@ void sortColors2(vector<int> &arr)
 
 /*
 Algorithm Used : Optimal (Dutch National Flag Algorithm / Three Pointers)
-Time Complexity : O(N) (single pass) where N is the size of arr
+Intuition : Use three pointers (low, mid, high) to partition the array into 0s before
+low, 1s between low and mid, unknown elements between mid and high, and 2s after high;
+swap arr[mid] to its partition until mid passes high.
+
+Time Complexity : O(N)
+Single pass, where N is the size of arr.
+
 Aux. Space Req. : O(1)
-Note : Modifies arr in-place. Assumes arr contains only 0, 1, and 2 (any other value is treated as 2 and moved to the high partition).
+
+Note : Modifies arr in-place. Assumes arr contains only 0, 1, and 2 (any other value
+is treated as 2 and moved to the high partition).
 */
 void sortColors3(vector<int> &arr)
 {

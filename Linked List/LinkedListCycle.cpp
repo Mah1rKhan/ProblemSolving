@@ -1,12 +1,16 @@
 /*
-Problem Description : Given the head of a singly linked list, determine whether the list contains a cycle (a node whose next pointer points back to an earlier node in the list, including itself). Return true if a cycle exists, or false otherwise.
+Problem Description : Given the head of a singly linked list, determine whether the list
+contains a cycle (a node whose next pointer points back to an earlier node in the list,
+including itself). Return true if a cycle exists, or false otherwise.
 
 for ex.
 list = 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 4 (node 7 points back to node 4)
 
 output = true (LL have a cycle)
 
-Note : Returns false for an empty list (nullptr) or a single node with next == nullptr. Cycle detection checks node memory addresses (not node values), so duplicate values alone do not create a cycle. Does not modify the list.
+Note : Returns false for an empty list (nullptr) or a single node with next == nullptr.
+Cycle detection checks node memory addresses (not node values), so duplicate values
+alone do not create a cycle. Does not modify the list.
 */
 #include <iostream>
 #include <unordered_map>
@@ -44,9 +48,19 @@ public:
 
 /*
 Algorithm Used : Hash Map (Visited Node Address Tracking)
-Time Complexity : O(N) on average (O(N^2) worst case due to unordered_map hash collisions), where N is the number of nodes in the linked list
-Aux. Space Req. : O(N), for storing visited node pointers in the hash map
-Note : Compares node pointers rather than node values, so duplicate data values are handled safely. Returns false if head is nullptr.
+Intuition : Store every visited node in a hash map (with its exact memory address) while
+traversing the list. Whenever a node already exists in the map with the same memory
+address, there is a loop in the list.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to unordered_map hash collisions), where N is the
+number of nodes in the linked list.
+
+Aux. Space Req. : O(N)
+For storing visited node pointers in the hash map.
+
+Note : Compares node pointers rather than node values, so duplicate data values are
+handled safely. Returns false if head is nullptr.
 */
 bool checkCycle1(ListNode *head)
 {
@@ -72,9 +86,18 @@ bool checkCycle1(ListNode *head)
 
 /*
 Algorithm Used : Floyd's Cycle Detection (Slow and Fast Pointers / Tortoise and Hare)
-Time Complexity : O(N), where N is the number of nodes in the linked list
+Intuition : Use a two-pointer approach where slow moves 1 step and fast moves 2 steps
+per iteration. If there is a loop, the distance d between fast and slow decreases by 1
+each step until d == 0 and they overlap, confirming a cycle. If there is no loop, fast
+or fast->next reaches nullptr.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list.
+
 Aux. Space Req. : O(1)
-Note : Does not modify the linked list. Returns false if head is nullptr or has only one node without a self-loop.
+
+Note : Does not modify the linked list. Returns false if head is nullptr or has only
+one node without a self-loop.
 */
 bool checkCycle2(ListNode *head)
 {

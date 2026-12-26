@@ -1,12 +1,18 @@
 /*
-Problem Description : Given the head of a singly linked list where each node has both a next pointer and a random pointer (pointing to any node in the list or nullptr), create and return a deep copy of the list.
+Problem Description : Given the head of a singly linked list where each node has both
+a next pointer and a random pointer (pointing to any node in the list or nullptr),
+create and return a deep copy of the list.
 
 for ex.
-7 (random -> NULL) -> 13 (random -> 7) -> 11 (random -> 1) -> 10 (random -> 11) -> 1 (random -> 7) -> NULL
+7 (random -> NULL) -> 13 (random -> 7) -> 11 (random -> 1)
+-> 10 (random -> 11) -> 1 (random -> 7) -> NULL
 
-A newly allocated list with identical node values and equivalent next and random pointer structure (none of the copied nodes point to nodes in the original list).
+A newly allocated list with identical node values and equivalent next and random
+pointer structure (none of the copied nodes point to nodes in the original list).
 
-Note : If head is nullptr, returns nullptr. Random pointers may be nullptr or point to any node in the list (including earlier nodes, later nodes, or the node itself). The original list must remain intact with its original next and random pointers restored.
+Note : If head is nullptr, returns nullptr. Random pointers may be nullptr or point to
+any node in the list (including earlier nodes, later nodes, or the node itself). The
+original list must remain intact with its original next and random pointers restored.
 */
 
 #include <iostream>
@@ -51,9 +57,20 @@ void display(ListNode *head)
 
 /*
 Algorithm Used : Hash Map (Original-to-Copy Node Mapping)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the number of nodes in the linked list
-Aux. Space Req. : O(N) for the hash map (plus O(N) for the newly allocated deep-copied linked list)
-Note : Does not modify the original list. Handles nullptr head and nullptr next/random pointers because unordered_map::operator[] default-initializes missing pointer values to nullptr.
+Intuition : Firstly make a new node for each node in the given linked list and store
+it in a map with key = original node, value = new node. In a second traversal, make
+connections for next and random pointers using the nodes stored in the map.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the number of nodes
+in the linked list.
+
+Aux. Space Req. : O(N)
+For the hash map (plus O(N) for the newly allocated deep-copied linked list).
+
+Note : Does not modify the original list. Handles nullptr head and nullptr next/random
+pointers because unordered_map::operator[] default-initializes missing pointer values
+to nullptr.
 */
 
 ListNode *makeDeepCopy1(ListNode *head)
@@ -136,9 +153,22 @@ ListNode *getDeepCopyList(ListNode *head)
 
 /*
 Algorithm Used : Interweaving Copied Nodes (In-Place List Weaving without Extra Map)
-Time Complexity : O(N), where N is the number of nodes in the linked list (three linear passes)
-Aux. Space Req. : O(1) extra working space (plus O(N) for the newly allocated deep-copied linked list)
-Note : Temporarily modifies next pointers in the original list while weaving copied nodes, then restores the original list before returning. Leaks the temporary dummy node created in getDeepCopyList.
+Intuition : Follow these steps:
+1. Create deep copy nodes in between the existing nodes to preserve the relative
+   positions.
+2. Connect deep copy nodes to their respective random pointers based on original
+   random pointers.
+3. Remove the connections with original nodes to make two separate entities.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (three linear passes).
+
+Aux. Space Req. : O(1)
+Extra working space (plus O(N) for the newly allocated deep-copied linked list).
+
+Note : Temporarily modifies next pointers in the original list while weaving copied
+nodes, then restores the original list before returning. Leaks the temporary dummy node
+created in getDeepCopyList.
 */
 ListNode *makeDeepCopy2(ListNode *head)
 {

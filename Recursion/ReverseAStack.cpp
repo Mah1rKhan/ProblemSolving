@@ -1,12 +1,15 @@
 /*
-Problem Description : Given a stack of integers, reverse the order of its elements using recursion so that the original bottom element becomes the new top element.
+Problem Description : Given a stack of integers, reverse the order of its elements
+using recursion so that the original bottom element becomes the new top element.
 
 for ex.
 stack (top to bottom) : 4 3 2 1
 
 Reversed stack (top to bottom) : 1 2 3 4
 
-Note : Modifies the stack in-place using only standard stack operations (top, pop, push, empty) and recursive call frames without any auxiliary container. If the stack is empty or contains a single element, it remains unchanged.
+Note : Modifies the stack in-place using only standard stack operations (top, pop,
+push, empty) and recursive call frames without any auxiliary container. If the stack
+is empty or contains a single element, it remains unchanged.
 */
 #include <iostream>
 using namespace std;
@@ -54,9 +57,20 @@ void insertAtBottom(std::stack<int> &st, int item)
 
 /*
 Algorithm Used : Recursion (Pop Top, Reverse Remaining, Insert at Bottom)
-Time Complexity : O(N^2), where N is the number of elements in the stack (each of the N elements calls the O(N) insertAtBottom helper)
-Aux. Space Req. : O(N) for the recursion call stack (combined depth of reverseStack and insertAtBottom is at most N + 1 frames)
-Note : Modifies st in-place. Very large stacks can cause stack overflow due to O(N) recursion depth.
+Intuition : Pop the top element and hold it on the call stack, recursively reverse
+the remaining stack, and then insert the held element at the bottom by popping
+elements until empty, pushing the item, and pushing the popped elements back.
+
+Time Complexity : O(N^2)
+Where N is the number of elements in the stack (each of the N elements calls the
+O(N) insertAtBottom helper).
+
+Aux. Space Req. : O(N)
+For the recursion call stack (combined depth of reverseStack and insertAtBottom is at
+most N + 1 frames).
+
+Note : Modifies st in-place. Very large stacks can cause stack overflow due to O(N)
+recursion depth.
 */
 void reverseStack(stack<int> &st)
 {

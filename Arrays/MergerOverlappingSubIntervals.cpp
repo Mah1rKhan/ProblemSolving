@@ -1,12 +1,15 @@
 /*
-Problem Description : Given a list of intervals {start, end}, merge all overlapping intervals and return the resulting list of non-overlapping intervals.
+Problem Description : Given a list of intervals {start, end}, merge all overlapping
+intervals and return the resulting list of non-overlapping intervals.
 
 for ex.
 intervals = {{1, 4}, {4, 8}, {10, 12}, {0, 3}}
 
 Merged intervals = {{0, 8}, {10, 12}}
 
-Note : Intervals may be given in any order, and touching endpoints (e.g., {1, 4} and {4, 8}) are treated as overlapping and merged. Assumes each interval has 2 elements with start <= end; empty input returns an empty list.
+Note : Intervals may be given in any order, and touching endpoints (e.g., {1, 4} and
+{4, 8}) are treated as overlapping and merged. Assumes each interval has 2 elements
+with start <= end; empty input returns an empty list.
 */
 
 #include <iostream>
@@ -39,8 +42,17 @@ void displayIntervals(vector<vector<int>> &arr)
 
 /*
 Algorithm Used : Brute Force (Sorting + Nested Overlap Check)
-Time Complexity : O(N log N), where N is the number of intervals (sorting takes O(N log N) and the nested loop skips already-merged intervals in O(N) total)
-Aux. Space Req. : O(N) (for the output vector, plus O(log N) for std::sort recursion stack; O(log N) extra excluding output)
+Intuition : Sort the intervals and start iterating over them, using a nested loop to
+merge overlapping ones while skipping already-merged intervals.
+
+Time Complexity : O(N log N)
+Where N is the number of intervals (sorting takes O(N log N) and the nested loop skips
+already-merged intervals in O(N) total).
+
+Aux. Space Req. : O(N)
+For the output vector, plus O(log N) for std::sort recursion stack; O(log N) extra
+excluding output.
+
 Note : Modifies the input intervals vector in-place by sorting it.
 */
 
@@ -81,8 +93,16 @@ vector<vector<int>> mergeIntervals1(vector<vector<int>> &intervals)
 
 /*
 Algorithm Used : Optimal (Sorting + Single Pass Merge)
-Time Complexity : O(N log N), where N is the number of intervals (dominated by sorting; merging takes O(N))
-Aux. Space Req. : O(N) (for the output vector, plus O(log N) for std::sort recursion stack; O(log N) extra excluding output)
+Intuition : Sort the intervals and start iterating over them in a single pass, merging
+overlapping ones into the last interval stored in the result.
+
+Time Complexity : O(N log N)
+Where N is the number of intervals (dominated by sorting; merging takes O(N)).
+
+Aux. Space Req. : O(N)
+For the output vector, plus O(log N) for std::sort recursion stack; O(log N) extra
+excluding output.
+
 Note : Modifies the input intervals vector in-place by sorting it.
 */
 

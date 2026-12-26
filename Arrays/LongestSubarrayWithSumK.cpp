@@ -1,12 +1,16 @@
 /*
-Problem Description : Given an array of positive integers and an integer k, find the length of the longest contiguous subarray whose elements sum to k.
+Problem Description : Given an array of positive integers and an integer k, find the
+length of the longest contiguous subarray whose elements sum to k.
 
 for ex.
 arr = [2, 3, 1, 1, 2, 3, 1, 2], k = 4
 
 Length of longest subarray with sum 4 : 3
 
-Note : A subarray is a contiguous part of the array. Returns 0 if no non-empty subarray sums to k. The brute-force and hash-map solutions also handle zeros and negative numbers, whereas the sliding-window solution requires non-negative elements and a non-empty array.
+Note : A subarray is a contiguous part of the array. Returns 0 if no non-empty
+subarray sums to k. The brute-force and hash-map solutions also handle zeros and
+negative numbers, whereas the sliding-window solution requires non-negative elements
+and a non-empty array.
 */
 #include <iostream>
 using namespace std;
@@ -22,9 +26,16 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2), where N is the size of the array
+Intuition : Find the sum of all subarrays using nested loops and maximize the length
+whenever the sum equals k.
+
+Time Complexity : O(N^2)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
-Note : Works with positive, zero, and negative integers (assuming subarray sums fit in int).
+
+Note : Works with positive, zero, and negative integers (assuming subarray sums fit
+in int).
 */
 int longestSubarray1(vector<int> &arr, int k)
 {
@@ -48,9 +59,19 @@ int longestSubarray1(vector<int> &arr, int k)
 
 /*
 Algorithm Used : Prefix Sum with Hash Map (unordered_map)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the size of the array
-Aux. Space Req. : O(N) for storing earliest prefix sum indices in the hash map
-Note : Works with positive, zero, and negative integers because only the first index of each prefix sum is stored.
+Intuition : Use a hash map to store the earliest index of each prefix sum, and check
+at each step if there exists a previous prefix sum (sum - k) to form a subarray
+summing to k and maximize the length.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the size of the
+array.
+
+Aux. Space Req. : O(N)
+For storing earliest prefix sum indices in the hash map.
+
+Note : Works with positive, zero, and negative integers because only the first index
+of each prefix sum is stored.
 */
 int longestSubarray2(vector<int> &arr, int k)
 {
@@ -82,9 +103,17 @@ int longestSubarray2(vector<int> &arr, int k)
 
 /*
 Algorithm Used : Two Pointers (Sliding Window)
-Time Complexity : O(N), where N is the size of the array
+Intuition : Use the two-pointer approach; whenever the current sum goes above k,
+start shrinking the window from the left end, and whenever it equals k, maximize the
+length.
+
+Time Complexity : O(N)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
-Note : Requires all array elements to be non-negative (>= 0) and assumes a non-empty array (accesses arr[0] unconditionally; fails on empty input).
+
+Note : Requires all array elements to be non-negative (>= 0) and assumes a non-empty
+array (accesses arr[0] unconditionally; fails on empty input).
 */
 int longestSubarray3(vector<int> &arr, int k)
 {

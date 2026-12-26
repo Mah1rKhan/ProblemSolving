@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an array of integers that may contain duplicates, find and return all unique subsets (subsequences) of the array.
+Problem Description : Given an array of integers that may contain duplicates, find and
+return all unique subsets (subsequences) of the array.
 
 for ex.
 arr = [1, 2, 3, 2]
@@ -17,7 +18,10 @@ arr = [1, 2, 3, 2]
 2 3
 3
 
-Note : Includes the empty subset ({}); if the input array is empty, returns [[]]. Sorts the input array in-place to skip duplicate elements at the same recursion level, so elements inside each subset appear in non-decreasing order and the caller's array is mutated.
+Note : Includes the empty subset ({}); if the input array is empty, returns [[]]. Sorts
+the input array in-place to skip duplicate elements at the same recursion level, so
+elements inside each subset appear in non-decreasing order and the caller's array is
+mutated.
 */
 #include <iostream>
 using namespace std;
@@ -69,9 +73,21 @@ void generateSubsets(int index, vector<int> &arr, vector<int> &currSubset, vecto
 
 /*
 Algorithm Used : Sorting with Recursion and Backtracking (Duplicate Skipping)
-Time Complexity : O(N * 2^N) in the worst case (when all elements are distinct), where N = arr.size() (O(N log N) to sort arr, plus generating up to 2^N unique subsets and copying each into ans)
-Aux. Space Req. : O(N) for the recursion call stack and currSubset, plus O(log N) for std::sort (and up to O(N * 2^N) for the returned ans vector)
-Note : Sorts arr in-place as a prerequisite for duplicate skipping, modifying the caller's input order.
+Intuition : Sort the array first so duplicate values sit next to each other. At each
+recursive call, add currSubset to ans, then loop i from index to the end: skip
+duplicates at the same recursion level (i > index && arr[i] == arr[i - 1]), pick
+arr[i] into currSubset, recurse with i + 1, and pop it to backtrack.
+
+Time Complexity : O(N * 2^N)
+In the worst case (when all elements are distinct), where N = arr.size() (O(N log N) to
+sort arr, plus generating up to 2^N unique subsets and copying each into ans).
+
+Aux. Space Req. : O(N)
+For the recursion call stack and currSubset, plus O(log N) for std::sort (and up to
+O(N * 2^N) for the returned ans vector).
+
+Note : Sorts arr in-place as a prerequisite for duplicate skipping, modifying the
+caller's input order.
 */
 vector<vector<int>> getUniqueSubsets(vector<int> &arr)
 {

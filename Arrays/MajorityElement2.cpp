@@ -1,12 +1,16 @@
 /*
-Problem Description : Given an array of N integers, find and return all elements that appear strictly more than N/3 times.
+Problem Description : Given an array of N integers, find and return all elements that
+appear strictly more than N/3 times.
 
 for ex.
 arr = [4, 3, 4, 2, 4, 2, 4, 2, 5, 2]
 
 Majority elements : [4, 2]
 
-Note : Uses integer division for N/3 (e.g., for N = 10, N/3 = 3, so elements must appear at least 4 times). At most two distinct elements can appear more than N/3 times. Returns an empty list if no such element exists or if the array is empty; the brute-force implementation may produce duplicate entries in its output.
+Note : Uses integer division for N/3 (e.g., for N = 10, N/3 = 3, so elements must
+appear at least 4 times). At most two distinct elements can appear more than N/3
+times. Returns an empty list if no such element exists or if the array is empty; the
+brute-force implementation may produce duplicate entries in its output.
 */
 
 #include <iostream>
@@ -24,9 +28,17 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2), where N is the size of the array
-Aux. Space Req. : O(1) extra space (up to O(N) for the result vector due to missing deduplication)
-Note : Does not check whether ele is already in result, so an element appearing >= (N / 3) + 2 times is added multiple times to the output.
+Intuition : Compare each element with all other elements to find the frequency, and
+add it to the result if its count exceeds N/3.
+
+Time Complexity : O(N^2)
+Where N is the size of the array.
+
+Aux. Space Req. : O(1)
+Extra space (up to O(N) for the result vector due to missing deduplication).
+
+Note : Does not check whether ele is already in result, so an element appearing >=
+(N / 3) + 2 times is added multiple times to the output.
 */
 vector<int> majorityElement2_1(vector<int> &arr)
 {
@@ -53,9 +65,18 @@ vector<int> majorityElement2_1(vector<int> &arr)
 
 /*
 Algorithm Used : Hash Map (unordered_map Frequency Counting)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the size of the array
-Aux. Space Req. : O(N) for the hash map (output vector holds at most 2 elements)
-Note : Adds each qualifying element once when its count reaches (N / 3) + 1 and stops early once 2 majority elements are found.
+Intuition : Use an unordered map to store every unique element and its frequency,
+adding an element to the result as soon as its count reaches (N / 3) + 1.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the size of the
+array.
+
+Aux. Space Req. : O(N)
+For the hash map (output vector holds at most 2 elements).
+
+Note : Adds each qualifying element once when its count reaches (N / 3) + 1 and
+stops early once 2 majority elements are found.
 */
 vector<int> majorityElement2_2(vector<int> &arr)
 {
@@ -80,9 +101,18 @@ vector<int> majorityElement2_2(vector<int> &arr)
 
 /*
 Algorithm Used : Extended Boyer-Moore Voting Algorithm
-Time Complexity : O(N), where N is the size of the array
-Aux. Space Req. : O(1) extra space (output vector holds at most 2 elements)
-Note : Uses INT_MIN as the initial sentinel for both candidates; if the array contains INT_MIN while ele2 remains INT_MIN, INT_MIN can be counted and pushed twice into the result.
+Intuition : Use the extended voting algorithm by tracking two candidate elements and
+their counts in a first pass, then verify their actual frequencies in a second pass.
+
+Time Complexity : O(N)
+Where N is the size of the array.
+
+Aux. Space Req. : O(1)
+Extra space (output vector holds at most 2 elements).
+
+Note : Uses INT_MIN as the initial sentinel for both candidates; if the array
+contains INT_MIN while ele2 remains INT_MIN, INT_MIN can be counted and pushed twice
+into the result.
 */
 vector<int> majorityElement2_3(vector<int> &arr)
 {

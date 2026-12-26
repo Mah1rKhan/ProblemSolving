@@ -1,12 +1,14 @@
 /*
-Problem Description : Given a sorted array where every element appears exactly twice except for one element that appears only once, find and return that single element.
+Problem Description : Given a sorted array where every element appears exactly twice
+except for one element that appears only once, find and return that single element.
 
 for ex.
 arr = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6]
 
 Single Element : 5
 
-Note : Assumes the array is non-empty, sorted, and contains an odd number of elements with exactly one unique element and all others appearing in pairs.
+Note : Assumes the array is non-empty, sorted, and contains an odd number of elements
+with exactly one unique element and all others appearing in pairs.
 */
 
 #include <iostream>
@@ -23,9 +25,20 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Binary Search (Index Parity)
-Time Complexity : O(log N), where N is the size of the array
+Intuition : First handle edge cases where n == 1 or the single element is at index 0
+or n - 1, then binary search over [1, n - 2]. Before the single element, pairs start at
+even indices (arr[even] == arr[even + 1]); after it, pairs start at odd indices
+(arr[odd] == arr[odd + 1]). Use mid's parity and comparison with arr[mid + 1] to move
+low or high until the loop ends, and return arr[low].
+
+Time Complexity : O(log N)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
-Note : Fails on an empty array (N == 0). Requires the array to be sorted with every element appearing twice except one. Uses (low + high) / 2, which may overflow for extremely large arrays.
+
+Note : Fails on an empty array (N == 0). Requires the array to be sorted with every
+element appearing twice except one. Uses (low + high) / 2, which may overflow for
+extremely large arrays.
 */
 int singleElement(vector<int> &arr)
 {

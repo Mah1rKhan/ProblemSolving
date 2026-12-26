@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the preorder and inorder traversals of a binary tree, construct and return the unique binary tree that produces those traversals.
+Problem Description : Given the preorder and inorder traversals of a binary tree,
+construct and return the unique binary tree that produces those traversals.
 
 for ex.
 Preorder : 1 2 4 5 3 6 7
@@ -12,7 +13,9 @@ Constructed Binary Tree :
      / \ / \
     4  5 6  7
 
-Note : Assumes all node values in the tree are unique (duplicate values cannot uniquely determine subtree boundaries) and that both traversals represent the same valid binary tree. Returns nullptr if both traversals are empty.
+Note : Assumes all node values in the tree are unique (duplicate values cannot
+uniquely determine subtree boundaries) and that both traversals represent the same
+valid binary tree. Returns nullptr if both traversals are empty.
 */
 
 #include <iostream>
@@ -127,9 +130,22 @@ TreeNode *buildTree(vector<int> &preOrder, int preStart, int preEnd, vector<int>
 
 /*
 Algorithm Used : Recursive Divide and Conquer using Ordered Map (std::map)
-Time Complexity : O(N log N), where N is the number of nodes (O(N log N) to build std::map and O(log N) per lookup across N recursive node constructions)
-Aux. Space Req. : O(N) (O(N) for inMap storing inorder indices, plus O(H) for the recursion call stack where H is the tree height, up to O(N))
-Note : Assumes preOrder and inOrder have equal size and contain the same unique values (does not validate mismatched sizes or missing elements; duplicate values overwrite earlier indices in inMap).
+Intuition : Use the concept that preorder always starts from the root for any tree or
+subtree, and inorder always has the root in the middle with left subtree elements on
+the left and right subtree elements on the right. Combining these two facts, store
+inorder indices in a map and recursively build the tree.
+
+Time Complexity : O(N log N)
+Where N is the number of nodes (O(N log N) to build std::map and O(log N) per lookup
+across N recursive node constructions).
+
+Aux. Space Req. : O(N)
+O(N) for inMap storing inorder indices, plus O(H) for the recursion call stack where
+H is the tree height, up to O(N).
+
+Note : Assumes preOrder and inOrder have equal size and contain the same unique values
+(does not validate mismatched sizes or missing elements; duplicate values overwrite
+earlier indices in inMap).
 */
 TreeNode *getTree(vector<int> &preOrder, vector<int> &inOrder)
 {

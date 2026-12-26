@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the root of a binary tree, return the nodes visible in its bottom view, ordered from leftmost to rightmost horizontal position.
+Problem Description : Given the root of a binary tree, return the nodes visible in
+its bottom view, ordered from leftmost to rightmost horizontal position.
 
 for ex.
 Binary Tree :
@@ -11,7 +12,10 @@ Binary Tree :
 
 Bottom View : [4, 2, 6, 3, 7]
 
-Note : Nodes are ordered by vertical line (horizontal distance from root, from smallest to largest). When multiple nodes share the same vertical line and depth (such as 5 and 6 at line 0), the rightmost/later node in level-order traversal is kept. Returns an empty vector if the tree is empty.
+Note : Nodes are ordered by vertical line (horizontal distance from root, from
+smallest to largest). When multiple nodes share the same vertical line and depth
+(such as 5 and 6 at line 0), the rightmost/later node in level-order traversal is
+kept. Returns an empty vector if the tree is empty.
 */
 #include <iostream>
 #include <map>
@@ -42,10 +46,25 @@ void display(vector<int> &arr)
 }
 
 /*
-Algorithm Used : Breadth First Search (BFS / Level Order Traversal) with Vertical Line Mapping
-Time Complexity : O(N log W), where N is the number of nodes and W <= N is the number of distinct vertical lines (O(N log N) worst case due to `std::map` lookups/insertions)
-Aux. Space Req. : O(N) (queue holds up to O(N) nodes at a level, plus `std::map` and output vector of size W <= N)
-Note : Returns an empty vector if `root` is nullptr. Because BFS processes each level from left to right and overwrites `mpp[line]`, ties at the same vertical line and depth keep the rightmost node.
+Algorithm Used : Breadth First Search (BFS / Level Order Traversal) with Vertical Line
+Mapping
+Intuition : Use the vertical traversal and top view concepts with level-order BFS
+and horizontal line numbers (line - 1 for left, line + 1 for right). Whenever
+another node comes at the same vertical line, replace the previous node value in the
+map with the new node. The ordered map stores nodes from the leftmost line number
+(lowest) to the rightmost line number (highest).
+
+Time Complexity : O(N log W)
+Where N is the number of nodes and W <= N is the number of distinct vertical lines
+(O(N log N) worst case due to `std::map` lookups/insertions).
+
+Aux. Space Req. : O(N)
+Queue holds up to O(N) nodes at a level, plus `std::map` and output vector of size
+W <= N.
+
+Note : Returns an empty vector if `root` is nullptr. Because BFS processes each level
+from left to right and overwrites `mpp[line]`, ties at the same vertical line and
+depth keep the rightmost node.
 */
 vector<int> getBottomView(TreeNode *root)
 {

@@ -1,12 +1,14 @@
 /*
-Problem Description : Given an integer array, sort its elements in ascending (non-decreasing) order using Merge Sort.
+Problem Description : Given an integer array, sort its elements in ascending
+(non-decreasing) order using Merge Sort.
 
 for ex.
 arr = {2, 1, 6, 5, 9, 8, 4, 3, 7, 0}
 
 Sorted array = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 
-Note : The array is sorted in-place. Works for negative numbers, duplicates, single-element arrays, and empty arrays.
+Note : The array is sorted in-place. Works for negative numbers, duplicates,
+single-element arrays, and empty arrays.
 */
 
 #include <iostream>
@@ -74,9 +76,18 @@ void mS(vector<int> &arr,int low, int high)
 
 /*
 Algorithm Used : Merge Sort (Divide and Conquer)
-Time Complexity : O(N log N), where N is the size of the array
-Aux. Space Req. : O(N) (temporary vector during merging, plus O(log N) recursion stack)
-Note : Modifies the input array in-place; the merge helper uses strict '<', so equal elements may not preserve their original relative order (unstable).
+Intuition : Recursively divide the array into two halves until single-element
+subarrays remain, then merge each pair of sorted halves back together in
+ascending order using a temporary vector.
+
+Time Complexity : O(N log N)
+Where N is the size of the array.
+
+Aux. Space Req. : O(N)
+Temporary vector during merging, plus O(log N) recursion stack.
+
+Note : Modifies the input array in-place; the merge helper uses strict '<', so equal
+elements may not preserve their original relative order (unstable).
 */
 void mergeSort(vector<int> &arr)
 {

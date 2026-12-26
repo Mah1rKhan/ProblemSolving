@@ -1,5 +1,6 @@
 /*
-Problem Description : Given two sorted arrays `arr1` and `arr2` and an integer `k`, find the k-th smallest element (1-based) in the sorted combination of both arrays.
+Problem Description : Given two sorted arrays `arr1` and `arr2` and an integer `k`,
+find the k-th smallest element (1-based) in the sorted combination of both arrays.
 
 for ex.
 arr1 = [1, 2, 4, 8, 16, 32], arr2 = [1, 3, 9, 27, 81], k = 10
@@ -7,7 +8,9 @@ arr1 = [1, 2, 4, 8, 16, 32], arr2 = [1, 3, 9, 27, 81], k = 10
 10th Element after sorted combination of Arr1 and Arr2 : 32
 (Combined sorted array: [1, 1, 2, 3, 4, 8, 9, 16, 27, 32, 81])
 
-Note : Both input arrays must be sorted in ascending (non-decreasing) order. `k` uses 1-based indexing (`1 <= k <= arr1.size() + arr2.size()`). Duplicate values across or within arrays are counted separately.
+Note : Both input arrays must be sorted in ascending (non-decreasing) order. `k` uses
+1-based indexing (`1 <= k <= arr1.size() + arr2.size()`). Duplicate values across or
+within arrays are counted separately.
 */
 
 #include <iostream>
@@ -24,9 +27,19 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Merge Step of Merge Sort)
-Time Complexity : O(N + M) (specifically O(k) when 1 <= k <= N + M), where N = arr1.size() and M = arr2.size()
+Intuition : Use a similar technique to merge sort to merge the arrays and keep count
+of how many elements have been merged. When the count reaches k, we find the k-th
+element in the sorted combination of the two sorted arrays.
+
+Time Complexity : O(N + M)
+Specifically O(k) when 1 <= k <= N + M, where N = arr1.size() and M = arr2.size().
+
 Aux. Space Req. : O(1)
-Note : Requires both arrays to be sorted in ascending order and 1 <= k <= N + M. If either array is empty, accessing `arr1[n1 - 1]` or `arr2[n2 - 1]` causes an out-of-bounds read. If k is out of range (k < 1 or k > N + M), returns `min(arr1[n1 - 1], arr2[n2 - 1])`.
+
+Note : Requires both arrays to be sorted in ascending order and 1 <= k <= N + M. If
+either array is empty, accessing `arr1[n1 - 1]` or `arr2[n2 - 1]` causes an
+out-of-bounds read. If k is out of range (k < 1 or k > N + M), returns
+`min(arr1[n1 - 1], arr2[n2 - 1])`.
 */
 int kthElement1(vector<int> &arr1, vector<int> &arr2, int k)
 {
@@ -83,9 +96,19 @@ int kthElement1(vector<int> &arr1, vector<int> &arr2, int k)
 
 /*
 Algorithm Used : Binary Search on Partition
-Time Complexity : O(log(min(N, M))), where N = arr1.size() and M = arr2.size()
-Aux. Space Req. : O(1) (at most one recursive swap call when N > M)
-Note : Requires both arrays to be sorted in ascending order and 1 <= k <= N + M (returns INT_MIN if k == 0 and 0 if k > N + M). Handles one empty array safely as long as 1 <= k <= N + M.
+Intuition : Use binary search to split both arrays so that exactly k elements lie on
+the left side. If the split is valid (l1 <= r2 and l2 <= r1), the answer is
+max(l1, l2). Otherwise, adjust the split using binary search.
+
+Time Complexity : O(log(min(N, M)))
+Where N = arr1.size() and M = arr2.size().
+
+Aux. Space Req. : O(1)
+At most one recursive swap call when N > M.
+
+Note : Requires both arrays to be sorted in ascending order and 1 <= k <= N + M
+(returns INT_MIN if k == 0 and 0 if k > N + M). Handles one empty array safely as long
+as 1 <= k <= N + M.
 */
 int kthElement2(vector<int> &arr1, vector<int> &arr2, int k)
 {

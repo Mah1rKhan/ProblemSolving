@@ -1,5 +1,6 @@
 /*
-Problem Description : Given two sorted arrays, find their union as a sorted array containing all unique elements that appear in either or both arrays.
+Problem Description : Given two sorted arrays, find their union as a sorted array
+containing all unique elements that appear in either or both arrays.
 
 for ex.
 arr1 = [1, 2, 2, 3, 5]
@@ -7,7 +8,8 @@ arr2 = [0, 2, 4, 5, 6]
 
 Union : [0, 1, 2, 3, 4, 5, 6]
 
-Note : Input arrays are assumed to be sorted in non-decreasing order and may contain duplicates. The output contains unique elements in sorted order. Handles empty arrays.
+Note : Input arrays are assumed to be sorted in non-decreasing order and may contain
+duplicates. The output contains unique elements in sorted order. Handles empty arrays.
 */
 #include <iostream>
 #include <set>
@@ -24,9 +26,18 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Hash / Balanced BST Set (std::set)
-Time Complexity : O((N1 + N2) * log(N1 + N2)), where N1 = arr1.size() and N2 = arr2.size()
-Aux. Space Req. : O(N1 + N2) (for the set and returned result vector)
-Note : Also works if the input arrays are unsorted, since std::set stores unique elements in sorted order.
+Intuition : Mathematically, a union (A U B) does not contain duplicates and includes
+unique elements present in either A, B, or both. Use a std::set to store unique,
+sorted elements from both arrays.
+
+Time Complexity : O((N1 + N2) * log(N1 + N2))
+Where N1 = arr1.size() and N2 = arr2.size().
+
+Aux. Space Req. : O(N1 + N2)
+For the set and returned result vector.
+
+Note : Also works if the input arrays are unsorted, since std::set stores unique
+elements in sorted order.
 */
 vector<int> unionOfTwoSortedArrays1(vector<int> &arr1, vector<int> &arr2)
 {
@@ -49,9 +60,20 @@ vector<int> unionOfTwoSortedArrays1(vector<int> &arr1, vector<int> &arr2)
 
 /*
 Algorithm Used : Two Pointers
-Time Complexity : O(N1 + N2), where N1 = arr1.size() and N2 = arr2.size()
-Aux. Space Req. : O(N1 + N2) for the returned result vector (O(1) extra space excluding output)
-Note : Requires both input arrays to be sorted in non-decreasing order. Bug in this code: the second branch inside the loop uses `if` instead of `else if` without re-checking `i < n1`, so if `i` reaches `n1` in the first branch, `arr2[j] <= arr1[i]` reads `arr1[n1]` out of bounds.
+Intuition : Use two pointers to traverse both sorted arrays simultaneously, picking
+the smaller element and adding it only if it differs from the last element added,
+then appending any remaining unique elements.
+
+Time Complexity : O(N1 + N2)
+Where N1 = arr1.size() and N2 = arr2.size().
+
+Aux. Space Req. : O(N1 + N2)
+For the returned result vector (O(1) extra space excluding output).
+
+Note : Requires both input arrays to be sorted in non-decreasing order. Bug in this
+code: the second branch inside the loop uses `if` instead of `else if` without
+re-checking `i < n1`, so if `i` reaches `n1` in the first branch, `arr2[j] <= arr1[i]`
+reads `arr1[n1]` out of bounds.
 */
 vector<int> unionOfTwoSortedArrays2(vector<int> &arr1, vector<int> &arr2)
 {

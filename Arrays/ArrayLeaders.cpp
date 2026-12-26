@@ -7,7 +7,10 @@ arr = [10, 22, 12, 3, 0, 6]
 
 Leaders : [22, 12, 6]
 
-Note : The last element of a non-empty array is always a leader because there are no elements to its right. Duplicate maximums are not both leaders (if an equal element appears to the right, the earlier one is not a leader). Leaders are returned in left-to-right order, and an empty array returns an empty vector.
+Note : The last element of a non-empty array is always a leader because there are no
+elements to its right. Duplicate maximums are not both leaders (if an equal element
+appears to the right, the earlier one is not a leader). Leaders are returned in
+left-to-right order, and an empty array returns an empty vector.
 */
 #include <iostream>
 using namespace std;
@@ -23,8 +26,14 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2), where N is the size of arr
-Aux. Space Req. : O(1) excluding the output vector (O(N) worst case including result)
+Intuition : Check every element ahead of the current element; if no larger or equal
+element is found, the current element is a leader.
+
+Time Complexity : O(N^2)
+Where N is the size of arr.
+
+Aux. Space Req. : O(1)
+Excluding the output vector (O(N) worst case including result).
 */
 vector<int> arrayLeaders1(vector<int> &arr)
 {
@@ -51,9 +60,17 @@ vector<int> arrayLeaders1(vector<int> &arr)
 
 /*
 Algorithm Used : Right-to-Left Running Maximum
-Time Complexity : O(N), where N is the size of arr (single backward pass plus reversing result)
-Aux. Space Req. : O(1) excluding the output vector (O(N) worst case including result)
-Note : Initializes MAX to INT_MIN and checks arr[i] > MAX, so an element equal to INT_MIN will be skipped if no larger element to its right has updated MAX yet.
+Intuition : Start from the right and find the running max element; every new max
+element is a leader, then reverse the collected leaders.
+
+Time Complexity : O(N)
+Where N is the size of arr (single backward pass plus reversing result).
+
+Aux. Space Req. : O(1)
+Excluding the output vector (O(N) worst case including result).
+
+Note : Initializes MAX to INT_MIN and checks arr[i] > MAX, so an element equal to
+INT_MIN will be skipped if no larger element to its right has updated MAX yet.
 */
 vector<int> arrayLeaders2(vector<int> &arr)
 {

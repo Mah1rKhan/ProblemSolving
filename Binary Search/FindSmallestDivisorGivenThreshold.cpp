@@ -1,5 +1,8 @@
 /*
-Problem Description : Given an array of positive integers and a threshold integer, find the smallest positive integer divisor such that dividing each array element by the divisor, rounding each result up to the nearest integer (ceiling), and summing the results gives a total less than or equal to the threshold.
+Problem Description : Given an array of positive integers and a threshold integer, find
+the smallest positive integer divisor such that dividing each array element by the
+divisor, rounding each result up to the nearest integer (ceiling), and summing the
+results gives a total less than or equal to the threshold.
 
 for ex.
 arr = [1, 2, 5, 9], threshold = 6
@@ -7,7 +10,8 @@ arr = [1, 2, 5, 9], threshold = 6
 Smallest divisor : 5
 (ceil(1/5) + ceil(2/5) + ceil(5/5) + ceil(9/5) = 1 + 1 + 1 + 2 = 5 <= 6)
 
-Note : Assumes a non-empty array of positive integers and threshold >= array size so that a valid divisor exists within [1, max(arr)].
+Note : Assumes a non-empty array of positive integers and threshold >= array size so
+that a valid divisor exists within [1, max(arr)].
 */
 
 #include <iostream>
@@ -38,9 +42,19 @@ int getThreshold(vector<int> &arr, int divisor)
 
 /*
 Algorithm Used : Brute Force (Linear Search on Answer)
-Time Complexity : O(N * M), where N = arr.size() and M = max(arr)
+Intuition : The range for the divisor is 1 to max(arr). Compute the threshold sum for
+each value in this range and check the condition; the first divisor with sum <=
+threshold is the smallest divisor.
+
+Time Complexity : O(N * M)
+Where N = arr.size() and M = max(arr).
+
 Aux. Space Req. : O(1)
-Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes positive integers and threshold >= N (returns -1 if no divisor up to max(arr) works). Casting to float in getThreshold can lose precision for large integers (> 2^24).
+
+Note : Accesses arr[0] before checking array size, so it fails on an empty array.
+Assumes positive integers and threshold >= N (returns -1 if no divisor up to max(arr)
+works). Casting to float in getThreshold can lose precision for large integers
+(> 2^24).
 */
 int smallestDivisor1(vector<int> &arr, int threshold)
 {
@@ -70,9 +84,18 @@ int smallestDivisor1(vector<int> &arr, int threshold)
 
 /*
 Algorithm Used : Binary Search on Answer
-Time Complexity : O(N * log M), where N = arr.size() and M = max(arr)
+Intuition : The range for the divisor is 1 to max(arr). Use binary search to compute
+the threshold sum at mid and narrow down the range: decrease the divisor when sum <=
+threshold, and increase it otherwise.
+
+Time Complexity : O(N * log M)
+Where N = arr.size() and M = max(arr).
+
 Aux. Space Req. : O(1)
-Note : Accesses arr[0] before checking array size, so it fails on an empty array. Assumes positive integers and threshold >= N (returns max(arr) + 1 if impossible). Casting to float in getThreshold can lose precision for large integers (> 2^24).
+
+Note : Accesses arr[0] before checking array size, so it fails on an empty array.
+Assumes positive integers and threshold >= N (returns max(arr) + 1 if impossible).
+Casting to float in getThreshold can lose precision for large integers (> 2^24).
 */
 int smallestDivisor2(vector<int> &arr, int threshold)
 {

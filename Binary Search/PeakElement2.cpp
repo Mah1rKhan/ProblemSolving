@@ -1,5 +1,8 @@
 /*
-Problem Description : Given an M x N 2D matrix where no two adjacent elements (top, left, bottom, right) are equal and all elements outside the matrix are treated as -1, find any peak element and return its 0-based {row, col} coordinates. A peak element is strictly greater than all four of its adjacent neighbors.
+Problem Description : Given an M x N 2D matrix where no two adjacent elements (top,
+left, bottom, right) are equal and all elements outside the matrix are treated as -1,
+find any peak element and return its 0-based {row, col} coordinates. A peak element is
+strictly greater than all four of its adjacent neighbors.
 
 for ex.
 matrix = [[1, 2, 1],
@@ -8,7 +11,9 @@ matrix = [[1, 2, 1],
 
 Peak element coordinates : 2 1
 
-Note : Uses 0-based indexing. Assumes the matrix is non-empty, no two 4-directionally adjacent elements are equal, and matrix values are greater than -1 (since out-of-bounds cells are treated as -1). Returns {-1, -1} if no peak element exists.
+Note : Uses 0-based indexing. Assumes the matrix is non-empty, no two 4-directionally
+adjacent elements are equal, and matrix values are greater than -1 (since
+out-of-bounds cells are treated as -1). Returns {-1, -1} if no peak element exists.
 */
 
 #include <iostream>
@@ -29,9 +34,18 @@ void display(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : Brute Force (Full Matrix Traversal)
-Time Complexity : O(M * N), where M = number of rows, N = number of columns
+Intuition : Traverse through all elements in the matrix and check the peak element
+condition against top, left, bottom, and right neighbors (defaulting out-of-bounds
+neighbors to -1).
+
+Time Complexity : O(M * N)
+Where M = number of rows, N = number of columns.
+
 Aux. Space Req. : O(1)
-Note : Assumes matrix is non-empty (M >= 1, N >= 1). Out-of-bounds neighbors default to -1, so any boundary element <= -1 cannot be recognized as a peak. Returns {-1, -1} if no element satisfies the peak condition.
+
+Note : Assumes matrix is non-empty (M >= 1, N >= 1). Out-of-bounds neighbors default
+to -1, so any boundary element <= -1 cannot be recognized as a peak. Returns {-1, -1}
+if no element satisfies the peak condition.
 */
 vector<int> peakElement2D1(vector<vector<int>> &matrix)
 {
@@ -92,9 +106,21 @@ int getMaxEleRow(vector<vector<int>> &matrix, int col)
 
 /*
 Algorithm Used : Binary Search on Columns
-Time Complexity : O(M * log N), where M = number of rows, N = number of columns
+Intuition : Use binary search on columns and find the max element in column `mid`.
+This already satisfies being greater than its top and bottom neighbors. Then check
+its left and right neighbors; if greater than both, return its coordinates. If the
+current element is less than its left neighbor, a peak lies in the left half; else a
+peak lies in the right half.
+
+Time Complexity : O(M * log N)
+Where M = number of rows, N = number of columns.
+
 Aux. Space Req. : O(1)
-Note : Assumes matrix is non-empty (M >= 1, N >= 1) and no two 4-directionally adjacent elements are equal. Out-of-bounds left/right neighbors default to -1, so boundary elements <= -1 will not be treated as peaks. Returns {-1, -1} if no peak element is found.
+
+Note : Assumes matrix is non-empty (M >= 1, N >= 1) and no two 4-directionally
+adjacent elements are equal. Out-of-bounds left/right neighbors default to -1, so
+boundary elements <= -1 will not be treated as peaks. Returns {-1, -1} if no peak
+element is found.
 */
 vector<int> peakElement2D2(vector<vector<int>> &matrix)
 {

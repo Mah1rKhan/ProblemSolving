@@ -1,5 +1,7 @@
 /*
-Problem Description : Given a multi-level linked list where each top-level node has a next pointer to the next top-level node and a child pointer to a sorted vertical sub-list, flatten all nodes into a single sorted list connected via child pointers.
+Problem Description : Given a multi-level linked list where each top-level node has a
+next pointer to the next top-level node and a child pointer to a sorted vertical
+sub-list, flatten all nodes into a single sorted list connected via child pointers.
 
 for ex.
 List :
@@ -13,7 +15,9 @@ List :
 
 Flattened List (via child pointers) : 1 -> 2 -> 3 -> 7 -> 10 -> 11 -> 12
 
-Note : Assumes each vertical child sub-list is already sorted in ascending order. Modifies links in-place and chains the flattened result along child pointers (not next pointers). Returns nullptr if head is nullptr.
+Note : Assumes each vertical child sub-list is already sorted in ascending order.
+Modifies links in-place and chains the flattened result along child pointers (not next
+pointers). Returns nullptr if head is nullptr.
 */
 
 #include <iostream>
@@ -99,9 +103,21 @@ ListNode *merge(ListNode *head1, ListNode *head2)
 
 /*
 Algorithm Used : Recursion and Two-Way Sorted List Merge
-Time Complexity : O(M^2 * K) = O(M * T), where M is the number of top-level (next) nodes, K is the maximum length of a child sub-list, and T is the total number of nodes
-Aux. Space Req. : O(M) for the recursion stack along next pointers (also allocates M - 1 unfreed dummy nodes in merge)
-Note : Assumes each child sub-list is sorted in ascending order. Modifies the input structure in-place; if head1 is never advanced in merge, its original next pointer may remain non-null on the tail node.
+Intuition : Recursively go to the last parent chain and merge the last two parent
+chains into one parent chain. Recursively repeat this for all chains so that in the
+end, all chains get merged into a single chain.
+
+Time Complexity : O(M^2 * K) = O(M * T)
+Where M is the number of top-level (next) nodes, K is the maximum length of a child
+sub-list, and T is the total number of nodes.
+
+Aux. Space Req. : O(M)
+For the recursion stack along next pointers (also allocates M - 1 unfreed dummy nodes
+in merge).
+
+Note : Assumes each child sub-list is sorted in ascending order. Modifies the input
+structure in-place; if head1 is never advanced in merge, its original next pointer may
+remain non-null on the tail node.
 */
 ListNode *flattenLL(ListNode *head)
 {

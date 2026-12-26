@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an array of integers, generate and return all possible permutations (arrangements) of its elements.
+Problem Description : Given an array of integers, generate and return all possible
+permutations (arrangements) of its elements.
 
 for ex.
 arr = {1, 2, 3}
@@ -12,7 +13,9 @@ Permutations :
 3 1 2
 3 2 1
 
-Note : Treats elements by index rather than value, so duplicate elements in arr produce duplicate permutations. For an empty array, returns a list containing one empty permutation {{}}.
+Note : Treats elements by index rather than value, so duplicate elements in arr produce
+duplicate permutations. For an empty array, returns a list containing one empty
+permutation {{}}.
 */
 
 #include <iostream>
@@ -60,8 +63,19 @@ void f1(vector<int> &arr, vector<bool> &visited, vector<int> &permutation, vecto
 
 /*
 Algorithm Used : Recursion and Backtracking (Visited Boolean Array)
-Time Complexity : O(N! * N), where N is arr.size() (generates N! permutations, scanning N elements at each recursive call and copying N elements per completed permutation)
-Aux. Space Req. : O(N) for the visited array, current permutation vector, and recursion call stack (plus O(N! * N) for the returned ans matrix storing all N! permutations)
+Intuition : Maintain a visited boolean array to track which indices are already used in
+the current permutation. At each recursive step, loop through arr, pick any unvisited
+element, mark it visited, recurse to build the rest, and then backtrack by popping it
+and unmarking visited. When permutation reaches arr.size(), add it to ans.
+
+Time Complexity : O(N! * N)
+Where N is arr.size() (generates N! permutations, scanning N elements at each
+recursive call and copying N elements per completed permutation)
+
+Aux. Space Req. : O(N)
+For the visited array, current permutation vector, and recursion call stack (plus
+O(N! * N) for the returned ans matrix storing all N! permutations)
+
 Note : Does not deduplicate when arr contains repeated values.
 */
 vector<vector<int>> permutations1(vector<int> &arr)

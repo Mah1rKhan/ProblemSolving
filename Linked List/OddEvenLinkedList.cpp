@@ -1,12 +1,17 @@
 /*
-Problem Description : Given the head of a singly linked list, reorder the list so that all nodes at odd positions appear before all nodes at even positions while preserving the relative order within both groups, and return the head.
+Problem Description : Given the head of a singly linked list, reorder the list so that
+all nodes at odd positions appear before all nodes at even positions while preserving
+the relative order within both groups, and return the head.
 
 for ex.
 list = 12 -> 5 -> 7 -> 3 -> 2 -> 11 -> 16
 
 output = 12 -> 7 -> 2 -> 16 -> 5 -> 3 -> 11
 
-Note : Grouping is based on 1-based node positions (1st, 3rd, 5th... before 2nd, 4th, 6th...), not on whether node values are odd or even. Empty and single-node lists are returned unchanged. Both functions modify the list in-place (oddEvenList1 reassigns node data, while oddEvenList2 relinks pointers).
+Note : Grouping is based on 1-based node positions (1st, 3rd, 5th... before 2nd, 4th,
+6th...), not on whether node values are odd or even. Empty and single-node lists are
+returned unchanged. Both functions modify the list in-place (oddEvenList1 reassigns
+node data, while oddEvenList2 relinks pointers).
 */
 #include <iostream>
 using namespace std;
@@ -60,9 +65,17 @@ ListNode *arrToLinkedList(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Auxiliary Array Value Reassignment)
-Time Complexity : O(N), where N is the number of nodes in the linked list (two passes over the list)
-Aux. Space Req. : O(N), for storing all node values in the auxiliary vector
-Note : Modifies node data values in-place without altering node links. Groups by 1-based position and returns head unchanged if the list has 0 or 1 nodes.
+Intuition : Store all odd-position elements first in an array, then all even-position
+elements. Assign the values to all nodes from the array.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (two passes over the list).
+
+Aux. Space Req. : O(N)
+For storing all node values in the auxiliary vector.
+
+Note : Modifies node data values in-place without altering node links. Groups by
+1-based position and returns head unchanged if the list has 0 or 1 nodes.
 */
 ListNode *oddEvenList1(ListNode *head)
 {
@@ -112,9 +125,18 @@ ListNode *oddEvenList1(ListNode *head)
 
 /*
 Algorithm Used : Optimal (In-Place Odd and Even Pointer Relinking)
-Time Complexity : O(N), where N is the number of nodes in the linked list (single pass)
+Intuition : Link all odd-position elements to the odd pointer and all even-position
+elements to the even pointer, then link the last element of odd to the first element
+of even.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list (single pass).
+
 Aux. Space Req. : O(1)
-Note : Modifies the list in-place by relinking next pointers while preserving relative order within odd and even position groups. Returns head unchanged if the list has 0 or 1 nodes.
+
+Note : Modifies the list in-place by relinking next pointers while preserving relative
+order within odd and even position groups. Returns head unchanged if the list has 0 or
+1 nodes.
 */
 ListNode *oddEvenList2(ListNode *head)
 {

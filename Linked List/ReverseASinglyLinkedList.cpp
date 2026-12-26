@@ -1,12 +1,15 @@
 /*
-Problem Description : Given the head of a singly linked list, reverse the linked list and return the head of the reversed list.
+Problem Description : Given the head of a singly linked list, reverse the linked list
+and return the head of the reversed list.
 
 for ex.
 List : 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> NULL
 
 Reversed List : 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> NULL
 
-Note : Returns head unchanged if the list is empty (nullptr) or has only a single node. reverseSinglyLinkedList1 reverses by overwriting node data values, whereas reverseSinglyLinkedList2 reverses node pointers in-place.
+Note : Returns head unchanged if the list is empty (nullptr) or has only a single node.
+reverseSinglyLinkedList1 reverses by overwriting node data values, whereas
+reverseSinglyLinkedList2 reverses node pointers in-place.
 */
 #include <iostream>
 using namespace std;
@@ -60,9 +63,18 @@ ListNode *arrToLinkedList(vector<int> &arr)
 
 /*
 Algorithm Used : Stack-Based Value Reversal (Two-Pass Traversal)
-Time Complexity : O(N), where N is the number of nodes in the linked list
-Aux. Space Req. : O(N) for storing node values in a stack
-Note : Modifies node data values in-place without changing node links or pointers; returns head unchanged if the list is empty or has a single node.
+Intuition : Store all node values of the linked list in a stack during the first
+traversal. In a second traversal, pop values from the stack and overwrite each node's
+data from start to end.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list.
+
+Aux. Space Req. : O(N)
+For storing node values in a stack.
+
+Note : Modifies node data values in-place without changing node links or pointers;
+returns head unchanged if the list is empty or has a single node.
 */
 ListNode *reverseSinglyLinkedList1(ListNode *head)
 {
@@ -92,9 +104,18 @@ ListNode *reverseSinglyLinkedList1(ListNode *head)
 
 /*
 Algorithm Used : Iterative Three-Pointer Reversal (In-Place Pointer Manipulation)
-Time Complexity : O(N), where N is the number of nodes in the linked list
+Intuition : Traverse the list using three pointers (lastNode, currNode, and nextNode).
+At each node, save the next node, point currNode->next to lastNode, and advance both
+lastNode and currNode forward until currNode becomes nullptr.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the linked list.
+
 Aux. Space Req. : O(1)
-Note : Reverses the linked list in-place by re-linking node next pointers without modifying node data values; returns head unchanged if the list is empty or has a single node.
+
+Note : Reverses the linked list in-place by re-linking node next pointers without
+modifying node data values; returns head unchanged if the list is empty or has a
+single node.
 */
 ListNode *reverseSinglyLinkedList2(ListNode *head)
 {

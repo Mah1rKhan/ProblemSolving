@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a Binary Search Tree (BST) and an integer value, insert a new node with that value into the BST such that the resulting tree remains a valid BST, and return the root.
+Problem Description : Given the root of a Binary Search Tree (BST) and an integer
+value, insert a new node with that value into the BST such that the resulting tree
+remains a valid BST, and return the root.
 
 for ex.
 BST:
@@ -19,7 +21,9 @@ Resulting BST:
              /
             17
 
-Note : Modifies the BST in-place and always inserts the new node at a leaf position without rebalancing. Handles an empty tree (root == nullptr) by returning a new single-node BST. Duplicate values (>= curr->data) are inserted into the right subtree.
+Note : Modifies the BST in-place and always inserts the new node at a leaf position
+without rebalancing. Handles an empty tree (root == nullptr) by returning a new
+single-node BST. Duplicate values (>= curr->data) are inserted into the right subtree.
 */
 #include <iostream>
 using namespace std;
@@ -117,9 +121,22 @@ void levelOrderTraversal(TreeNode *root)
 
 /*
 Algorithm Used : Iterative Binary Search on BST
-Time Complexity : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST, where N is the number of nodes)
-Aux. Space Req. : O(1) (excluding the newly allocated TreeNode)
-Note : Modifies the BST in-place by inserting the new node as a leaf without rebalancing. Handles root == nullptr by returning a new single-node BST. Duplicate values (>= curr->data) are inserted into the right subtree.
+Intuition : If the tree is already a valid BST, the new node can be easily inserted at
+its appropriate leaf node position. Use iterative binary search to find its valid
+parent position, and insert the node to its left or right as per its value. This
+algorithm is simple and intuitive to implement, though inserting at a leaf increases the
+height of the tree.
+
+Time Complexity : O(H)
+Where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a
+skewed BST, where N is the number of nodes).
+
+Aux. Space Req. : O(1)
+Excluding the newly allocated TreeNode.
+
+Note : Modifies the BST in-place by inserting the new node as a leaf without
+rebalancing. Handles root == nullptr by returning a new single-node BST. Duplicate
+values (>= curr->data) are inserted into the right subtree.
 */
 TreeNode *insertInBST(TreeNode *root, int value)
 {

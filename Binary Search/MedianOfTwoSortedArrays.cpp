@@ -1,5 +1,8 @@
 /*
-Problem Description : Given two sorted arrays `arr1` and `arr2`, find the median of the combined sorted array formed by merging both arrays. If the total number of elements is odd, the median is the middle element; if even, it is the average of the two middle elements.
+Problem Description : Given two sorted arrays `arr1` and `arr2`, find the median of
+the combined sorted array formed by merging both arrays. If the total number of
+elements is odd, the median is the middle element; if even, it is the average of the
+two middle elements.
 
 for ex.
 arr1 = [1, 2, 4, 8, 16, 32], arr2 = [1, 3, 9, 27, 81]
@@ -7,7 +10,9 @@ arr1 = [1, 2, 4, 8, 16, 32], arr2 = [1, 3, 9, 27, 81]
 Median of Array1 and Array2 : 8
 (Combined sorted array: [1, 1, 2, 3, 4, 8, 9, 16, 27, 32, 81])
 
-Note : Both input arrays must be sorted in ascending (non-decreasing) order, with at least one non-empty array (`arr1.size() + arr2.size() >= 1`). Duplicate elements are preserved and counted separately.
+Note : Both input arrays must be sorted in ascending (non-decreasing) order, with at
+least one non-empty array (`arr1.size() + arr2.size() >= 1`). Duplicate elements are
+preserved and counted separately.
 */
 
 #include <iostream>
@@ -24,9 +29,20 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Merge Step of Merge Sort)
-Time Complexity : O(N + M), where N = arr1.size() and M = arr2.size()
+Intuition : Use the merge algorithm used in merge sort and track elements at the
+middle indices to check for the median condition. If total combined elements are even,
+the median is the average of the two middle values; otherwise return the middle
+element.
+
+Time Complexity : O(N + M)
+Where N = arr1.size() and M = arr2.size().
+
 Aux. Space Req. : O(1)
-Note : Requires both arrays to be sorted in ascending order. If both arrays are empty, returns -1.0 instead of handling empty input. When N + M is even, `ele1 + ele2` is added in `int` arithmetic before casting to `double`, which can overflow `int` for very large values.
+
+Note : Requires both arrays to be sorted in ascending order. If both arrays are empty,
+returns -1.0 instead of handling empty input. When N + M is even, `ele1 + ele2` is
+added in `int` arithmetic before casting to `double`, which can overflow `int` for very
+large values.
 */
 double getMedian1(vector<int> &arr1, vector<int> &arr2)
 {
@@ -106,9 +122,21 @@ double getMedian1(vector<int> &arr1, vector<int> &arr2)
 
 /*
 Algorithm Used : Binary Search on Partition
-Time Complexity : O(log(min(N, M))), where N = arr1.size() and M = arr2.size()
-Aux. Space Req. : O(1) (at most one recursive swap call when N > M)
-Note : Requires both arrays to be sorted in ascending order. Handles one empty array safely, but if both arrays are empty, returns `(INT_MIN + INT_MAX) / 2.0` (-0.5). When N + M is even, `max(l1, l2) + min(r1, r2)` is added in `int` arithmetic before casting to `double`, which can overflow `int` for very large values.
+Intuition : Apply binary search on the smaller array to partition both arrays such
+that the left half has `(n1 + n2 + 1) / 2` elements and all left elements are <= right
+elements (`l1 <= r2` and `l2 <= r1`). If the partition is valid, compute the median
+using the boundary elements; otherwise adjust the search space.
+
+Time Complexity : O(log(min(N, M)))
+Where N = arr1.size() and M = arr2.size().
+
+Aux. Space Req. : O(1)
+At most one recursive swap call when N > M.
+
+Note : Requires both arrays to be sorted in ascending order. Handles one empty array
+safely, but if both arrays are empty, returns `(INT_MIN + INT_MAX) / 2.0` (-0.5). When
+N + M is even, `max(l1, l2) + min(r1, r2)` is added in `int` arithmetic before casting
+to `double`, which can overflow `int` for very large values.
 */
 double getMedian2(vector<int> &arr1, vector<int> &arr2)
 {

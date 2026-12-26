@@ -1,12 +1,17 @@
 /*
-Problem Description : Given the head of a sorted doubly linked list, remove all duplicate nodes so that each distinct value appears only once, and return the head of the modified list.
+Problem Description : Given the head of a sorted doubly linked list, remove all
+duplicate nodes so that each distinct value appears only once, and return the head of
+the modified list.
 
 for ex.
-list = 1 <-> 1 <-> 1 <-> 2 <-> 3 <-> 3 <-> 3 <-> 4 <-> 4 <-> 5 <-> 5 <-> 5 <-> 6 <-> 6 <-> 7 <-> 7 <-> 7
+list = 1 <-> 1 <-> 1 <-> 2 <-> 3 <-> 3 <-> 3 <-> 4 <-> 4 <-> 5 <-> 5 <-> 5 <->
+       6 <-> 6 <-> 7 <-> 7 <-> 7
 
 output = 1 <-> 2 <-> 3 <-> 4 <-> 5 <-> 6 <-> 7
 
-Note : Assumes the input doubly linked list is sorted (duplicate values are adjacent). Modifies the list in-place, deletes removed duplicate nodes, and handles empty (nullptr) and single-node lists safely.
+Note : Assumes the input doubly linked list is sorted (duplicate values are adjacent).
+Modifies the list in-place, deletes removed duplicate nodes, and handles empty
+(nullptr) and single-node lists safely.
 */
 #include <iostream>
 using namespace std;
@@ -55,9 +60,18 @@ ListNode *arrayToDLL(vector<int> &arr)
 
 /*
 Algorithm Used : Single-Pass Two-Pointer Traversal (In-Place Duplicate Removal)
-Time Complexity : O(N), where N is the number of nodes in the doubly linked list
+Intuition : Keep the first occurrence, skip and delete the duplicate occurrences, and
+make a connection to the next node that is not a duplicate of the current node. Repeat
+this process for all nodes.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the doubly linked list.
+
 Aux. Space Req. : O(1)
-Note : Requires the doubly linked list to be sorted (or have equal values grouped contiguously). Frees duplicate nodes with delete and updates both next and prev pointers in-place; safely returns head unchanged if head is nullptr or has one node.
+
+Note : Requires the doubly linked list to be sorted (or have equal values grouped
+contiguously). Frees duplicate nodes with delete and updates both next and prev
+pointers in-place; safely returns head unchanged if head is nullptr or has one node.
 */
 ListNode *removeDuplicates(ListNode *head)
 {

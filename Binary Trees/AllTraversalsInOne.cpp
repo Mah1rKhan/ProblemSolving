@@ -1,5 +1,6 @@
 /*
-Problem Description : Given the root of a binary tree, compute and print its Preorder, Inorder, and Postorder traversals in a single traversal pass.
+Problem Description : Given the root of a binary tree, compute and print its Preorder,
+Inorder, and Postorder traversals in a single traversal pass.
 
 for ex.
         1
@@ -44,8 +45,19 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Iterative Depth First Search (Single-Stack State Machine)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is processed 3 times)
-Aux. Space Req. : O(N) (O(H) for the explicit stack where H is the tree height, plus O(N) to store the three traversal lists)
+Intuition : Use a stack storing each node with a visit state (1, 2, or 3). Start by
+pushing (root, 1). In state 1, record the node in preorder, increment state to 2,
+push it back, and push its left child with state 1. In state 2, record it in inorder,
+increment state to 3, push it back, and push its right child with state 1. In state 3,
+record it in postorder without pushing it back.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is processed 3 times).
+
+Aux. Space Req. : O(N)
+O(H) for the explicit stack where H is the tree height, plus O(N) to store the three
+traversal lists.
+
 Note : Returns early without printing if root is nullptr.
 */
 void allTraversals(TreeNode *root)

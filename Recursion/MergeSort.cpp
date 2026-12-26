@@ -1,12 +1,16 @@
 /*
-Problem Description : Given an array of integers, sort its elements in ascending (non-decreasing) order using the Merge Sort algorithm.
+Problem Description : Given an array of integers, sort its elements in ascending
+(non-decreasing) order using the Merge Sort algorithm.
 
 for ex.
 arr = [5, 2, 4, 1, 3]
 
 Array after sorting  : 1 2 3 4 5
 
-Note : Sorts the input array in-place. Handles empty arrays, single-element arrays, negative numbers, and duplicate values. This implementation is not stable because merge uses '<' instead of '<=', placing equal elements from the right half before those from the left half.
+Note : Sorts the input array in-place. Handles empty arrays, single-element arrays,
+negative numbers, and duplicate values. This implementation is not stable because merge
+uses '<' instead of '<=', placing equal elements from the right half before those from
+the left half.
 */
 #include <iostream>
 using namespace std;
@@ -73,9 +77,18 @@ void mS(vector<int> &arr, int start, int end)
 
 /*
 Algorithm Used : Merge Sort (Divide and Conquer)
-Time Complexity : O(N log N) in best, average, and worst cases, where N = arr.size()
-Aux. Space Req. : O(N) for the temporary array used during merging (plus O(log N) for the recursion stack)
-Note : Modifies arr in-place. Not stable because merge checks arr[left] < arr[right] rather than <=.
+Intuition : Recursively divide the array at mid into left and right halves until each
+subarray has at most one element, then use two pointers to merge the two sorted halves
+into a temporary array and copy the sorted result back into arr.
+
+Time Complexity : O(N log N)
+In best, average, and worst cases, where N = arr.size().
+
+Aux. Space Req. : O(N)
+For the temporary array used during merging (plus O(log N) for the recursion stack).
+
+Note : Modifies arr in-place. Not stable because merge checks arr[left] < arr[right]
+rather than <=.
 */
 void mergeSort(vector<int> &arr)
 {

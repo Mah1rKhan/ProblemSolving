@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree, check whether the tree is symmetric around its center (i.e., whether its left subtree and right subtree are mirror images of each other).
+Problem Description : Given the root of a binary tree, check whether the tree is
+symmetric around its center (i.e., whether its left subtree and right subtree are
+mirror images of each other).
 
 for ex.
         1
@@ -10,7 +12,9 @@ for ex.
 
 true (Given Tree is symmetric)
 
-Note : Assumes the tree is non-empty (root != nullptr); passing root == nullptr causes a null-pointer dereference because isSymmetric directly accesses root->left and root->right.
+Note : Assumes the tree is non-empty (root != nullptr); passing root == nullptr causes
+a null-pointer dereference because isSymmetric directly accesses root->left and
+root->right.
 */
 
 #include <iostream>
@@ -56,9 +60,21 @@ bool checkSymmeric(TreeNode *root1, TreeNode *root2)
 
 /*
 Algorithm Used : Simultaneous Recursive Mirror DFS (Preorder Comparison)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (visits each node at most once and stops early on the first mismatch)
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
-Note : Does not check for root == nullptr before accessing root->left and root->right, so it fails (null-pointer dereference) on an empty tree.
+Intuition : 1. Symmetric things have the same mirror image.
+2. A mirror flips directions, making right point to left and left point to right.
+Traverse the left half and right half of the tree in preorder symmetrically to check
+for symmetry (i.e., if one goes left, the other goes right).
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (visits each node at most once and
+stops early on the first mismatch).
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for balanced
+trees, O(N) worst case for skewed trees).
+
+Note : Does not check for root == nullptr before accessing root->left and root->right,
+so it fails (null-pointer dereference) on an empty tree.
 */
 bool isSymmetric(TreeNode *root)
 {

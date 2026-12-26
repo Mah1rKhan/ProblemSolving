@@ -1,12 +1,16 @@
 /*
-Problem Description : Given an array of integers and a target sum k, return the 0-based indices of two distinct elements in the array that add up to k.
+Problem Description : Given an array of integers and a target sum k, return the
+0-based indices of two distinct elements in the array that add up to k.
 
 for ex.
 arr = [2, 6, 5, 8, 11, 12], k = 14
 
 output = [1, 3] (since arr[1] + arr[3] = 6 + 8 = 14)
 
-Note : Uses 0-based indexing. Returns {-1, -1} if no valid pair exists or if the array has fewer than 2 elements. An element cannot be used twice, negative numbers and duplicates are supported, and if multiple valid pairs exist, twoSum1 and twoSum2 may return different valid pairs.
+Note : Uses 0-based indexing. Returns {-1, -1} if no valid pair exists or if the array
+has fewer than 2 elements. An element cannot be used twice, negative numbers and
+duplicates are supported, and if multiple valid pairs exist, twoSum1 and twoSum2 may
+return different valid pairs.
 */
 #include <iostream>
 #include <unordered_map>
@@ -24,9 +28,17 @@ void display(vector<int> &arr)
 
 /*
 Algorithm Used : Brute Force (Nested Loops)
-Time Complexity : O(N^2) where N is the size of arr
+Intuition : Check every pair of distinct indices (i, j) with j > i using nested loops
+and return the first pair whose elements sum to k.
+
+Time Complexity : O(N^2)
+Where N is the size of arr.
+
 Aux. Space Req. : O(1)
-Note : Returns the lexicographically first pair of 0-based indices (i, j) with i < j, or {-1, -1} if no pair exists. Sum arr[i] + arr[j] may overflow 32-bit int for large values.
+
+Note : Returns the lexicographically first pair of 0-based indices (i, j) with i < j,
+or {-1, -1} if no pair exists. Sum arr[i] + arr[j] may overflow 32-bit int for large
+values.
 */
 vector<int> twoSum1(vector<int> &arr, int k)
 {
@@ -45,9 +57,17 @@ vector<int> twoSum1(vector<int> &arr, int k)
 
 /*
 Algorithm Used : Hash Map (One-Pass Complement Lookup)
-Time Complexity : O(N) on average (O(N^2) worst case due to hash collisions), where N is the size of arr
+Intuition : Traverse the array and store each seen element's index in a hash map; at
+each element, check if its complement (k - arr[i]) has already been seen.
+
+Time Complexity : O(N)
+On average (O(N^2) worst case due to hash collisions), where N is the size of arr.
+
 Aux. Space Req. : O(N)
-Note : Returns the pair of 0-based indices whose second index appears earliest, or {-1, -1} if no pair exists. Subtraction k - arr[i] may overflow 32-bit int for large values.
+
+Note : Returns the pair of 0-based indices whose second index appears earliest, or
+{-1, -1} if no pair exists. Subtraction k - arr[i] may overflow 32-bit int for large
+values.
 */
 vector<int> twoSum2(vector<int> &arr, int k)
 {

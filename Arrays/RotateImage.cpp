@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an N x N 2D matrix, rotate the matrix by 90 degrees clockwise in-place.
+Problem Description : Given an N x N 2D matrix, rotate the matrix by 90 degrees
+clockwise in-place.
 
 for ex.
 matrix :
@@ -12,7 +13,10 @@ rotated matrix :
 8 5 2
 9 6 3
 
-Note : Assumes the input is an N x N square matrix and asks for an in-place rotation. If the matrix is empty (N = 0), nothing is modified. (In this file, rotate2 prints a separate rotated matrix instead of modifying the input in-place, and rotateMinus90 rotates 90 degrees counter-clockwise.)
+Note : Assumes the input is an N x N square matrix and asks for an in-place rotation.
+If the matrix is empty (N = 0), nothing is modified. (In this file, rotate2 prints a
+separate rotated matrix instead of modifying the input in-place, and rotateMinus90
+rotates 90 degrees counter-clockwise.)
 */
 #include <iostream>
 using namespace std;
@@ -31,9 +35,17 @@ void display(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : Brute Force (Extra Matrix via Column Extraction and Reversal)
-Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Intuition : Extract each column of the matrix from top to bottom, reverse it so it
+becomes the corresponding row of the 90-degree rotated matrix in an extra 2D matrix,
+and copy the result back into the original matrix.
+
+Time Complexity : O(N^2)
+Where N is the dimension of the N x N matrix.
+
 Aux. Space Req. : O(N^2)
-Note : Modifies matrix in-place using an auxiliary N x N matrix; assumes an N x N square matrix.
+
+Note : Modifies matrix in-place using an auxiliary N x N matrix; assumes an N x N
+square matrix.
 */
 void rotate1(vector<vector<int>> &matrix)
 {
@@ -60,9 +72,16 @@ void rotate1(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : Repeated 90-Degree Clockwise Rotation (3x rotate1)
-Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Intuition : Rotate the matrix 90 degrees clockwise three times in a row (270 degrees
+clockwise), which is equivalent to rotating it 90 degrees counter-clockwise.
+
+Time Complexity : O(N^2)
+Where N is the dimension of the N x N matrix.
+
 Aux. Space Req. : O(N^2)
-Note : Rotates 90 degrees counter-clockwise (-90 degrees) instead of clockwise; modifies matrix in-place and assumes an N x N square matrix.
+
+Note : Rotates 90 degrees counter-clockwise (-90 degrees) instead of clockwise;
+modifies matrix in-place and assumes an N x N square matrix.
 */
 void rotateMinus90(vector<vector<int>> &matrix)
 {
@@ -73,9 +92,17 @@ void rotateMinus90(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : Direct Index Mapping (Extra Matrix)
-Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Intuition : Use an extra matrix and map each element matrix[i][j] directly to its new
+rotated position at result[j][n - i - 1], since row i moves to column n - i - 1 and
+column j becomes row j.
+
+Time Complexity : O(N^2)
+Where N is the dimension of the N x N matrix.
+
 Aux. Space Req. : O(N^2)
-Note : Does not modify matrix in-place; prints the rotated matrix directly using display. Assumes an N x N square matrix.
+
+Note : Does not modify matrix in-place; prints the rotated matrix directly using
+display. Assumes an N x N square matrix.
 */
 void rotate2(vector<vector<int>> &matrix)
 {
@@ -94,8 +121,15 @@ void rotate2(vector<vector<int>> &matrix)
 
 /*
 Algorithm Used : Optimal (In-Place Transpose and Row Reversal)
-Time Complexity : O(N^2) where N is the dimension of the N x N matrix
+Intuition : First transpose the matrix in-place by swapping elements across the main
+diagonal (matrix[i][j] with matrix[j][i]), then reverse each row to achieve a
+90-degree clockwise rotation without extra space.
+
+Time Complexity : O(N^2)
+Where N is the dimension of the N x N matrix.
+
 Aux. Space Req. : O(1)
+
 Note : Modifies matrix in-place; assumes an N x N square matrix.
 */
 void rotate3(vector<vector<int>> &matrix)

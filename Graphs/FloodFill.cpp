@@ -18,7 +18,11 @@ image :
 0 5 0 0 1
 0 5 5 0 0
 
-Note : Uses 0-based {row, col} indexing and 4-directional connectivity (top, right, bottom, left; diagonals are not connected). Returns a new copy of the image without modifying the input grid in-place. Assumes image is non-empty and 0 <= startRow < N, 0 <= startCol < M; if newColor equals the starting color, the grid is returned unchanged.
+Note : Uses 0-based {row, col} indexing and 4-directional connectivity (top, right,
+bottom, left; diagonals are not connected). Returns a new copy of the image without
+modifying the input grid in-place. Assumes image is non-empty and 0 <= startRow < N,
+0 <= startCol < M; if newColor equals the starting color, the grid is returned
+unchanged.
 */
 #include <iostream>
 using namespace std;
@@ -61,9 +65,22 @@ void dfs(vector<vector<int>> &image, vector<vector<int>> &ans,
 
 /*
 Algorithm Used : Depth First Search (Recursive 4-Directional Flood Fill)
-Time Complexity : O(N * M), where N is the number of rows (image.size()) and M is the number of columns (image[0].size())
-Aux. Space Req. : O(N * M) for the recursion stack in the worst case (plus O(N * M) for the returned ans copy of image)
-Note : Uses recursive DFS, which may risk stack overflow on very large grids. Assumes non-empty image and valid starting coordinates; if newColor equals the starting color, dfs terminates immediately without revisiting cells.
+Intuition : Make a copy of the image, record the initial color at the starting cell,
+and run recursive DFS from that cell. Color each reached cell with newColor and
+explore its 4-directional neighbors that still have the initial color and have not been
+recolored yet.
+
+Time Complexity : O(N * M)
+Where N is the number of rows (image.size()) and M is the number of columns
+(image[0].size()).
+
+Aux. Space Req. : O(N * M)
+For the recursion stack in the worst case (plus O(N * M) for the returned ans copy of
+image).
+
+Note : Uses recursive DFS, which may risk stack overflow on very large grids. Assumes
+non-empty image and valid starting coordinates; if newColor equals the starting color,
+dfs terminates immediately without revisiting cells.
 */
 
 vector<vector<int>> floodFill(vector<vector<int>> &image, int startRow, int startCol, int newColor)

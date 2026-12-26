@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a binary tree and two nodes p and q, find their lowest (closest) common ancestor (LCA) in the tree. The LCA is the lowest node that has both p and q as descendants.
+Problem Description : Given the root of a binary tree and two nodes p and q, find
+their lowest (closest) common ancestor (LCA) in the tree. The LCA is the lowest node
+that has both p and q as descendants.
 
 for ex.
         1
@@ -13,7 +15,9 @@ p = 4, q = 8
 
 2
 
-Note : A node is allowed to be a descendant of itself (if p is an ancestor of q, p is the LCA). Nodes are matched by pointer rather than value, and both p and q are assumed to exist in the tree. If the tree is empty (root == nullptr), returns nullptr.
+Note : A node is allowed to be a descendant of itself (if p is an ancestor of q, p is
+the LCA). Nodes are matched by pointer rather than value, and both p and q are assumed
+to exist in the tree. If the tree is empty (root == nullptr), returns nullptr.
 */
 #include <iostream>
 using namespace std;
@@ -35,9 +39,21 @@ public:
 
 /*
 Algorithm Used : Recursive Depth First Search (Postorder DFS)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (each node is visited at most once)
-Aux. Space Req. : O(H) for the recursion call stack, where H is the height of the tree (O(log N) for balanced trees, O(N) worst case for skewed trees)
-Note : Assumes both p and q exist in the tree; if only one of p or q exists in the tree, this implementation returns that existing node instead of nullptr because it short-circuits on root == p || root == q. Returns nullptr if root is nullptr.
+Intuition : Use recursive traversal on the left and right subtrees. If the current
+node is nullptr, p, or q, return it directly to signal that p or q exists here. At
+each node, if both left and right return non-null, both nodes exist below it, so the
+current node is the closest/lowest common ancestor; otherwise return the non-null side.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (each node is visited at most once).
+
+Aux. Space Req. : O(H)
+For the recursion call stack, where H is the height of the tree (O(log N) for balanced
+trees, O(N) worst case for skewed trees).
+
+Note : Assumes both p and q exist in the tree; if only one of p or q exists in the
+tree, this implementation returns that existing node instead of nullptr because it
+short-circuits on root == p || root == q. Returns nullptr if root is nullptr.
 */
 TreeNode *getLowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
 {

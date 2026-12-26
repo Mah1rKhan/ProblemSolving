@@ -1,5 +1,7 @@
 /*
-Problem Description : Given the root of a Binary Search Tree (BST) and a 1-based integer k, find and return the kth largest element in the BST. Return -1 if k is out of range.
+Problem Description : Given the root of a Binary Search Tree (BST) and a 1-based
+integer k, find and return the kth largest element in the BST. Return -1 if k is out of
+range.
 
 for ex.
 BST:
@@ -12,7 +14,9 @@ k = 2
 
 2nd largest element = 15 (sorted order: 2, 5, 8, 10, 12, 15, 18)
 
-Note : k is 1-based (k = 1 is the largest element). Returns -1 if the tree is empty, k <= 0, or k > N (number of nodes). Uses -1 as the "not found" sentinel, so a node value of -1 cannot be distinguished from an invalid k.
+Note : k is 1-based (k = 1 is the largest element). Returns -1 if the tree is empty,
+k <= 0, or k > N (number of nodes). Uses -1 as the "not found" sentinel, so a node
+value of -1 cannot be distinguished from an invalid k.
 */
 
 #include <iostream>
@@ -101,9 +105,22 @@ int countNodes1(TreeNode *root)
 
 /*
 Algorithm Used : Recursive Node Count + Recursive Inorder Traversal
-Time Complexity : O(N), where N is the number of nodes in the BST (countNodes1 visits all N nodes, and kthSmallest visits up to N - k + 1 nodes)
-Aux. Space Req. : O(H), where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a skewed BST) for the recursion call stack
-Note : Uses 1-based k. Returns -1 if root == nullptr, k <= 0, or k > N. Uses -1 as the "not found" sentinel (and early-stop check ans != -1 in kthSmallest).
+Intuition : Count the number of nodes n present in the BST, so the kth largest element
+equals the (n - k + 1)th smallest element. Since left < root < right in a BST, inorder
+traversal (left, root, right) visits nodes in sorted order. Traverse inorder and
+decrement the target count at each node; when it reaches zero, we have found the kth
+largest node.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the BST (countNodes1 visits all N nodes, and
+kthSmallest visits up to N - k + 1 nodes).
+
+Aux. Space Req. : O(H)
+Where H is the height of the BST (O(log N) for a balanced BST, O(N) worst case for a
+skewed BST) for the recursion call stack.
+
+Note : Uses 1-based k. Returns -1 if root == nullptr, k <= 0, or k > N. Uses -1 as the
+"not found" sentinel (and early-stop check ans != -1 in kthSmallest).
 */
 int kthLargestElement1(TreeNode *root, int k)
 {
@@ -192,9 +209,19 @@ void inOrder(TreeNode *root, int k, int &ans)
 
 /*
 Algorithm Used : Morris Traversal (Node Count + Inorder Traversal)
-Time Complexity : O(N), where N is the number of nodes in the BST (countNodes2 and inOrder each perform a full Morris traversal)
+Intuition : Do the same as above (count nodes and find the (n - k + 1)th smallest
+element via inorder traversal), but use Morris traversal to avoid auxiliary stack
+space.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the BST (countNodes2 and inOrder each perform a full
+Morris traversal).
+
 Aux. Space Req. : O(1)
-Note : Uses 1-based k. Temporarily threads right pointers of inorder predecessors during traversal and restores them before returning. Returns -1 if root == nullptr, k <= 0, or k > N. Assumes -1 is not needed to distinguish a valid node value from "not found".
+
+Note : Uses 1-based k. Temporarily threads right pointers of inorder predecessors during
+traversal and restores them before returning. Returns -1 if root == nullptr, k <= 0, or
+k > N. Assumes -1 is not needed to distinguish a valid node value from "not found".
 */
 int kthLargestElement2(TreeNode *root, int k)
 {

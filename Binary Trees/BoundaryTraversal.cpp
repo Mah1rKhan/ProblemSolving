@@ -1,5 +1,9 @@
 /*
-Problem Description : Given the root of a binary tree, find and return its anti-clockwise boundary traversal starting from the root: the root (if it is not a leaf), the left boundary from top to bottom (excluding leaves), all leaf nodes from left to right, and the right boundary from bottom to top (excluding leaves and the root).
+Problem Description : Given the root of a binary tree, find and return its
+anti-clockwise boundary traversal starting from the root: the root (if it is not a
+leaf), the left boundary from top to bottom (excluding leaves), all leaf nodes from
+left to right, and the right boundary from bottom to top (excluding leaves and the
+root).
 
 for ex.
 Binary Tree :
@@ -13,7 +17,9 @@ Binary Tree :
 
 Boundary Traversal : [1, 2, 4, 15, 30, 6, 8, 9, 7, 3]
 
-Note : Assumes root is non-null (an empty tree is not handled safely). For a single-node tree, that node is returned once. Leaf nodes on the left or right boundary are included only once during the leaf traversal.
+Note : Assumes root is non-null (an empty tree is not handled safely). For a
+single-node tree, that node is returned once. Leaf nodes on the left or right
+boundary are included only once during the leaf traversal.
 */
 #include <iostream>
 using namespace std;
@@ -117,10 +123,26 @@ void addLeafNodes(TreeNode *root, vector<int> &ans)
 }
 
 /*
-Algorithm Used : Anti-Clockwise Boundary Traversal (Iterative Left/Right Boundary + Recursive DFS for Leaves)
-Time Complexity : O(N), where N is the number of nodes in the binary tree (O(H) for left and right boundaries, O(N) for leaf traversal)
-Aux. Space Req. : O(H) excluding the output vector, where H is the height of the binary tree (for `addLeafNodes` recursion stack and `temp` vector in `addRightBoundary`; O(N) worst case for a skewed tree or including output)
-Note : Assumes `root != nullptr`; passing `nullptr` causes a null-pointer dereference in `isLeaf(root)` and the boundary helpers.
+Algorithm Used : Anti-Clockwise Boundary Traversal (Iterative Left/Right Boundary +
+Recursive DFS for Leaves)
+Intuition : Follow these steps:
+1. Add root if it is not a leaf node.
+2. Add all left boundary nodes from top to bottom excluding leaf nodes.
+3. Add all leaf nodes from left to right.
+4. Add all right boundary nodes from bottom to top (reverse of top to bottom),
+excluding leaf nodes.
+
+Time Complexity : O(N)
+Where N is the number of nodes in the binary tree (O(H) for left and right boundaries,
+O(N) for leaf traversal).
+
+Aux. Space Req. : O(H)
+Excluding the output vector, where H is the height of the binary tree (for
+`addLeafNodes` recursion stack and `temp` vector in `addRightBoundary`; O(N) worst case
+for a skewed tree or including output).
+
+Note : Assumes `root != nullptr`; passing `nullptr` causes a null-pointer dereference
+in `isLeaf(root)` and the boundary helpers.
 */
 vector<int> boundaryTraversal(TreeNode *root)
 {

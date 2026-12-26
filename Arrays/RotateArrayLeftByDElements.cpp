@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an array of size N and a non-negative integer D, rotate the array to the left by D positions in-place.
+Problem Description : Given an array of size N and a non-negative integer D, rotate
+the array to the left by D positions in-place.
 
 for ex.
 arr = {1, 2, 3, 4, 5}, d = 2
@@ -7,7 +8,9 @@ arr = {1, 2, 3, 4, 5}, d = 2
 Output :
 {3, 4, 5, 1, 2}
 
-Note : Rotating left by D >= N positions is equivalent to rotating left by (D % N) positions. Modifies the array in-place. Assumes N > 0 and D >= 0 (an empty array causes division/modulo by zero).
+Note : Rotating left by D >= N positions is equivalent to rotating left by (D % N)
+positions. Modifies the array in-place. Assumes N > 0 and D >= 0 (an empty array causes
+division/modulo by zero).
 */
 #include <iostream>
 using namespace std;
@@ -23,9 +26,18 @@ void display(vector<int> &v)
 
 /*
 Algorithm Used : Temporary Array Shift (Brute Force)
-Time Complexity : O(N), where N is the size of the array (specifically O(N + (d % N)))
-Aux. Space Req. : O(d % N) (up to O(N) in the worst case)
-Note : Modifies the array in-place. Assumes N > 0 and d >= 0 (empty array causes modulo by zero). Bug in the shifting loop: iterates i < n instead of i < n - d, causing out-of-bounds reads (arr[d + i]) when d % N > 0.
+Intuition : Use another array to store the first D elements, shift the remaining
+elements to the left, and append the stored D elements back to the original array.
+
+Time Complexity : O(N)
+Where N is the size of the array (specifically O(N + (d % N))).
+
+Aux. Space Req. : O(d % N)
+Up to O(N) in the worst case.
+
+Note : Modifies the array in-place. Assumes N > 0 and d >= 0 (empty array causes modulo
+by zero). Bug in the shifting loop: iterates i < n instead of i < n - d, causing
+out-of-bounds reads (arr[d + i]) when d % N > 0.
 */
 void leftRotateByDPlaces1(vector<int> &arr, int d)
 {
@@ -53,9 +65,18 @@ void leftRotateByDPlaces1(vector<int> &arr, int d)
 
 /*
 Algorithm Used : Reversal Algorithm
-Time Complexity : O(N), where N is the size of the array
+Intuition : Think of how you can divide the array and reverse the different parts
+(first D elements, remaining elements, then the whole array) to get the result. This
+can also be solved mathematically (it's lengthy, but that's where this solution comes
+from).
+
+Time Complexity : O(N)
+Where N is the size of the array.
+
 Aux. Space Req. : O(1)
-Note : Modifies the array in-place. Assumes N > 0 (empty array causes modulo by zero) and d >= 0 (negative d yields a negative modulo and invalid iterator offset).
+
+Note : Modifies the array in-place. Assumes N > 0 (empty array causes modulo by zero)
+and d >= 0 (negative d yields a negative modulo and invalid iterator offset).
 */
 void leftRotateByDPlaces2(vector<int> &arr, int d)
 {

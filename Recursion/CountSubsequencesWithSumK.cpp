@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an array of integers and an integer K, count the total number of subsequences whose elements sum to K.
+Problem Description : Given an array of integers and an integer K, count the total
+number of subsequences whose elements sum to K.
 
 for ex.
 arr = [1, 2, 1], k = 2
@@ -7,7 +8,10 @@ arr = [1, 2, 1], k = 2
 Number of subsequences with sum 2 : 2
 (The subsequences are [1, 1] and [2])
 
-Note : Works with positive, zero, and negative integers as well as duplicate elements (elements at different indices form distinct subsequences). The empty subsequence has sum 0, so if k == 0 it is included in the count (e.g., an empty array with k == 0 returns 1).
+Note : Works with positive, zero, and negative integers as well as duplicate elements
+(elements at different indices form distinct subsequences). The empty subsequence has
+sum 0, so if k == 0 it is included in the count (e.g., an empty array with k == 0
+returns 1).
 */
 #include <iostream>
 using namespace std;
@@ -46,9 +50,19 @@ int count(int ind, vector<int> &arr, int sum, int k)
 
 /*
 Algorithm Used : Recursion (Pick / Not-Pick Subsequence Enumeration)
-Time Complexity : O(2^N), where N = arr.size()
-Aux. Space Req. : O(N) for the recursion stack
-Note : Does not use early pruning, so it handles negative numbers and zeros accurately, though large N will be slow due to exponential calls.
+Intuition : Use 1. pick (add to sum) and 2. not pick (subtract from sum) to find all
+the subsequences. In the base case, return 1 if the condition (sum == k) is satisfied,
+and return 0 if not. Do this recursively for all the subsequences and return the total
+in the end.
+
+Time Complexity : O(2^N)
+Where N = arr.size().
+
+Aux. Space Req. : O(N)
+For the recursion stack.
+
+Note : Does not use early pruning, so it handles negative numbers and zeros accurately,
+though large N will be slow due to exponential calls.
 */
 int countSubsequences(vector<int> &arr, int k)
 {

@@ -1,13 +1,18 @@
 /*
-Problem Description : Given an array of stall positions along a line and an integer representing the number of cows, place all cows in stalls such that the minimum distance between any two cows is as large as possible. Return this largest minimum distance.
+Problem Description : Given an array of stall positions along a line and an integer
+representing the number of cows, place all cows in stalls such that the minimum
+distance between any two cows is as large as possible. Return this largest minimum
+distance.
 
 for ex.
 stalls = [0, 3, 4, 10, 9, 7], cows = 4
 
 Largest minimum distance : 3
-(Placing cows at stalls 0, 3, 7, 10 gives gaps of 3, 4, 3, so the minimum distance is 3)
+(Placing cows at stalls 0, 3, 7, 10 gives gaps of 3, 4, 3, so the minimum distance is
+3)
 
-Note : Input stall positions may be unsorted. Assumes at least 2 stalls and 2 <= cows <= number of stalls. Both algorithms sort the input array in-place.
+Note : Input stall positions may be unsorted. Assumes at least 2 stalls and
+2 <= cows <= number of stalls. Both algorithms sort the input array in-place.
 */
 
 #include <iostream>
@@ -47,9 +52,19 @@ bool isPossible(vector<int> &arr, int distance, int cows)
 
 /*
 Algorithm Used : Sorting + Brute Force (Linear Search on Answer)
-Time Complexity : O(N log N + N * D), where N = arr.size() and D = max(arr) - min(arr)
-Aux. Space Req. : O(log N) (for std::sort recursion stack)
-Note : Sorts the input array arr in-place. Fails on an empty array. Assumes 2 <= cows <= N (returns 0 if cows > N or if no distance >= 1 is feasible).
+Intuition : Sort the stall positions first. The maximum possible distance between any
+two stalls is max(arr) - min(arr) and the minimum distance is 1. Try every possible
+minimum distance in this range in increasing order; whenever we reach a distance that
+is no longer possible, the previous distance is the answer.
+
+Time Complexity : O(N log N + N * D)
+Where N = arr.size() and D = max(arr) - min(arr).
+
+Aux. Space Req. : O(log N)
+For std::sort recursion stack.
+
+Note : Sorts the input array arr in-place. Fails on an empty array. Assumes
+2 <= cows <= N (returns 0 if cows > N or if no distance >= 1 is feasible).
 */
 int minDistance1(vector<int> &arr, int cows)
 {
@@ -74,9 +89,18 @@ int minDistance1(vector<int> &arr, int cows)
 
 /*
 Algorithm Used : Sorting + Binary Search on Answer
-Time Complexity : O(N log N + N * log D), where N = arr.size() and D = max(arr) - min(arr) (O(N log N) when D = 0)
-Aux. Space Req. : O(log N) (for std::sort recursion stack)
-Note : Sorts the input array arr in-place. Fails on an empty array. Assumes 2 <= cows <= N (returns 0 if cows > N or if no distance >= 1 is feasible).
+Intuition : Sort the stall positions, then use binary search instead of linear search
+over [1, max(arr) - min(arr)] to check the possibility condition. If a distance is
+possible, try a farther distance; if a distance is not possible, try a closer distance.
+
+Time Complexity : O(N log N + N * log D)
+Where N = arr.size() and D = max(arr) - min(arr) (O(N log N) when D = 0).
+
+Aux. Space Req. : O(log N)
+For std::sort recursion stack.
+
+Note : Sorts the input array arr in-place. Fails on an empty array. Assumes
+2 <= cows <= N (returns 0 if cows > N or if no distance >= 1 is feasible).
 */
 int minDistance2(vector<int> &arr, int cows)
 {

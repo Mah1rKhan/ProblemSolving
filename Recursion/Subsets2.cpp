@@ -1,5 +1,6 @@
 /*
-Problem Description : Given an array of integers that may contain duplicates, find and return all unique subsets (subsequences) of the array.
+Problem Description : Given an array of integers that may contain duplicates, find and
+return all unique subsets (subsequences) of the array.
 
 for ex.
 arr = [1, 2, 3, 2]
@@ -17,7 +18,10 @@ arr = [1, 2, 3, 2]
 11 : 2 3
 12 : 3
 
-Note : Includes the empty subset ({}); if the input array is empty, returns [[]]. Sorts the input array in-place to skip duplicate elements at the same recursion level, so elements inside each subset appear in non-decreasing order and the caller's array is mutated.
+Note : Includes the empty subset ({}); if the input array is empty, returns [[]]. Sorts
+the input array in-place to skip duplicate elements at the same recursion level, so
+elements inside each subset appear in non-decreasing order and the caller's array is
+mutated.
 */
 #include <iostream>
 using namespace std;
@@ -70,9 +74,22 @@ void generateSubsequences(int index, vector<int> &arr, vector<int> &currSubseq, 
 
 /*
 Algorithm Used : Sorting with Recursion and Backtracking (Duplicate Skipping)
-Time Complexity : O(N * 2^N) in the worst case (when all elements are distinct), where N = arr.size() (O(N log N) to sort arr, plus generating up to 2^N unique subsets and copying each into ans)
-Aux. Space Req. : O(N) for the recursion stack and currSubseq, plus O(log N) for std::sort (and up to O(N * 2^N) for the returned ans vector)
-Note : Sorts arr in-place as a prerequisite for duplicate skipping, modifying the caller's input order.
+Intuition : Sort the array and use the duplicate-checking condition to avoid
+duplicates. Start from an empty subsequence (size = 0), push the current subsequence
+into ans on every recursive call, and for every element from index to the last index,
+use pick and not-pick (pick arr[i] to form a subsequence of size + 1, recurse, then
+pop it on backtracking) to generate all unique subsequences.
+
+Time Complexity : O(N * 2^N)
+In the worst case (when all elements are distinct), where N = arr.size() (O(N log N)
+to sort arr, plus generating up to 2^N unique subsets and copying each into ans).
+
+Aux. Space Req. : O(N)
+For the recursion stack and currSubseq, plus O(log N) for std::sort (and up to
+O(N * 2^N) for the returned ans vector).
+
+Note : Sorts arr in-place as a prerequisite for duplicate skipping, modifying the
+caller's input order.
 */
 vector<vector<int>> getUniqueSubsets(vector<int> &arr)
 {
