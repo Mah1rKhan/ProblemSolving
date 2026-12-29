@@ -110,6 +110,7 @@ int main()
     // vector<vector<int>> adjacencyList = {{1}, {0, 2}, {1, 3}, {2}, {5, 6}, {4}, {4}, {8, 9}, {7, 9}, {7, 8}};
 
     vector<vector<int>> adjacencyList = {{1}, {0, 2}, {1, 3}, {2}, {5, 6}, {4}, {4}, {8}, {7}};
+
     int V = adjacencyList.size();
 
     bool ans = hasCycle2(V, adjacencyList);

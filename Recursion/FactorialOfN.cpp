@@ -7,10 +7,9 @@ N = 5
 
 120
 
-Note : Assumes N >= 1. Passing N <= 0 (including N = 0, where 0! = 1 mathematically)
-causes infinite recursion because the base case only checks n == 1. Uses 32-bit int,
-so values N >= 13 overflow.
+Note : Assumes N >= 0
 */
+
 #include <iostream>
 using namespace std;
 
@@ -29,7 +28,7 @@ infinite recursion and stack overflow. Return type int overflows for N >= 13.
 */
 int factorial(int n)
 {
-    if (n == 1)
+    if (n == 1 || n == 0)
     {
         return 1;
     }
@@ -38,7 +37,7 @@ int factorial(int n)
 
 int main()
 {
-    int N = 5;
+    int N = 7;
 
     cout << factorial(N);
 
