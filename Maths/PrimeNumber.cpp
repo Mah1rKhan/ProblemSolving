@@ -35,8 +35,12 @@ bool isPrime(int n)
     {
         return false;
     }
+    else if (n == 2)
+    {
+        return true;
+    }
 
-    for (int i = 2; i * i <= n; i++)
+    for (int i = 3; i * i <= n; i += 2)
     {
         if (n % i == 0)
         {
@@ -49,7 +53,10 @@ bool isPrime(int n)
 
 int main()
 {
-    int n = 127;
+    int n;
+
+    cout << "Enter Number : ";
+    cin >> n;
 
     if (isPrime(n))
     {

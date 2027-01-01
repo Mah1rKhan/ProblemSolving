@@ -56,7 +56,7 @@ void replace(vector<vector<char>> &grid)
             dfs(0, j, grid, visited, delRow, delCol);
         }
 
-        if (grid[n - 1][j] == 'O' && !visited[0][j])
+        if (grid[n - 1][j] == 'O' && !visited[n - 1][j])
         {
             // call dfs
             dfs(n - 1, j, grid, visited, delRow, delCol);
